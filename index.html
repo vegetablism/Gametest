@@ -60,6 +60,12 @@ label{font-size:14px;color:#a89880;display:flex;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}#grain{animation:none}}
 #boss{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);pointer-events:none}
 #boss .bar{width:min(320px,40vw);height:7px;margin:0;border-color:#6a2020;background:#200}#boss .bar i{background:linear-gradient(#d03020,#801010)}
+body.isdead #flag{display:none!important}#dead{flex-wrap:wrap}#deadT{flex:0 0 100%;max-width:none!important;margin:0 0 2px;text-align:center;font-size:18px;line-height:1.3;color:#e0cdb0;text-shadow:0 1px 3px #000,0 0 10px #000,0 0 18px #000;padding:0 max(16px,calc(50% - 310px))}
+#inkB{position:fixed;z-index:4;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center}body.drawing #inkB{display:flex}body.drawing #hotbar,body.drawing #invBtn,body.drawing #boss{display:none!important}
+.dye{position:relative;width:44px;height:44px;border:1px solid #5a4848;background:rgba(14,9,10,.85);display:grid;place-items:center;touch-action:none}.dye i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}.dye u{position:absolute;left:0;bottom:0;height:3px;background:#f0c060}.dye.on{border-color:#ffd070;box-shadow:0 0 9px rgba(240,170,60,.55)}#inkB .big2{margin:0;padding:8px 22px;min-height:44px}
+#pie{display:flex;align-items:center;gap:5px;color:#f0d090;font-size:19px;margin-top:4px;text-shadow:0 1px 3px #000}#pie img{width:28px;height:28px}#pie.low{color:#ff8060}
+.job{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #b08a40;background:#241810}.job.done{background:#30300f}.job img{width:52px;height:52px;flex:none}.job>div:nth-child(2){flex:1;min-width:0}.job b{font-weight:normal;font-size:19px;color:#f0dca0}.job p{font-size:15px;line-height:1.25;color:#b9aa92;margin-top:3px}.jr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#d8c4a4;font-size:17px;white-space:nowrap}.jr .g{color:#e8c870}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.jobs small{line-height:1.2}.card .acts{margin:0 0 9px}.kv.tell{color:#b9aa92;font-size:14px;line-height:1.25;border:0}
 #clock{font-size:17px;color:#ead6b0;text-shadow:0 1px 3px #000;margin-top:4px}
 #dead{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px}
 .big2{display:block;margin:12px auto 0;padding:10px 30px;min-height:46px;border:1px solid #a07838;background:rgba(48,32,12,.9);color:#f0dca0;font-size:19px}.big2:disabled{opacity:.4}.big2.evil{border-color:#7a3ac0;background:rgba(34,12,54,.92);color:#d8b8ff}#dead .big2{margin:0}
@@ -89,7 +95,7 @@ body.cut #hud,body.cut #hotbar,body.cut #invBtn,body.cut #flag,body.cut #dead,bo
 .it img{width:42px;height:42px;flex:none}.it span{flex:1;min-width:0}.it small{display:block;font-size:13px;color:#8d8172;margin-top:3px}.it b{font-weight:normal;color:#e8c870;font-size:17px;white-space:nowrap}
 .it:disabled{opacity:.42}.it.mine{border-color:#6a5438;background:#201611}.it.done{border-color:#b08a40;background:#30200f}
 .gr{display:grid;gap:7px;justify-content:center}.gr .slot,.worn .slot{width:52px;height:52px}.gr .slot img,.worn .slot img{width:42px;height:42px}
-.gr.chest{grid-template-columns:repeat(5,52px)}.gr.mine{grid-template-columns:repeat(8,52px)}.slot.hb{border-color:#8a6a40}
+.gr.chest{grid-template-columns:repeat(10,52px)}.gr.mine{grid-template-columns:repeat(10,52px)}.slot.hb{border-color:#8a6a40}
 .k-chest .panel{width:auto;max-width:96vw}
 .k-tax .panel{width:min(320px,90vw);text-align:center;padding-bottom:20px}.due{font-size:44px;color:#e8c870;line-height:1}.when{font-size:19px;color:#b8a888;margin-top:6px}.k-tax .ph{margin:0}
 #inv .panel{width:auto;max-width:96vw;padding:16px}#invClose{position:absolute;right:8px;top:8px;z-index:1}
@@ -103,7 +109,7 @@ body.cut #hud,body.cut #hotbar,body.cut #invBtn,body.cut #flag,body.cut #dead,bo
 .kv{display:flex;justify-content:space-between;gap:10px;color:#8d8172;padding:3px 0}.kv span{color:#e2cfae;white-space:nowrap}.kv.ok,.kv.ok span{color:#9ad07a}.kv u{text-decoration:none;color:#c89a50}
 .acts{display:flex;gap:8px;margin-top:10px}.ab{padding:6px 14px;border:1px solid #8a6030;background:#2a1a10;color:#ead6b0;font-size:16px;min-height:40px}
 .tog{display:flex;align-items:center;gap:8px;font-size:14px;color:#a89a84;margin-top:8px;cursor:pointer;min-height:34px}.tog i{width:30px;height:16px;border:2px solid #5a4848;position:relative;flex:none;background:#140d0e}.tog i:after{content:'';position:absolute;top:2px;left:2px;width:8px;height:8px;background:#6e6252;transition:left .15s}.tog.on i{border-color:#8ed070}.tog.on i:after{left:16px;background:#8ed070}
-@media (max-height:360px){.me canvas{width:72px;height:78px}.gr .slot,.worn .slot{width:46px;height:46px}.bag .gr{grid-template-columns:repeat(3,46px)}.gr.chest{grid-template-columns:repeat(5,46px)}.gr.mine{grid-template-columns:repeat(8,46px)}.card{width:204px;font-size:14px;padding-top:36px}.lr{font-size:13px}}
+@media (max-height:360px){.me canvas{width:72px;height:78px}.gr .slot,.worn .slot{width:46px;height:46px}.bag .gr{grid-template-columns:repeat(3,46px)}.gr.chest{grid-template-columns:repeat(10,46px);gap:5px}.gr.mine{grid-template-columns:repeat(10,46px);gap:5px}.card{width:204px;font-size:14px;padding-top:36px}.lr{font-size:13px}}
 @media (max-height:360px){#hotbar{gap:4px;top:calc(max(8px,env(safe-area-inset-top)) + 42px)}#hotbar .slot{width:38px;height:38px}#hotbar .slot img{width:31px;height:31px}#sp{width:38px;height:44px;margin-top:3px}#sp img{width:34px;height:34px}#rot{background:#050406;justify-content:center}#rot p{font-size:72px;color:#d8c4a4}
 </style>
 </head>
@@ -112,13 +118,14 @@ body.cut #hud,body.cut #hotbar,body.cut #invBtn,body.cut #flag,body.cut #dead,bo
 <canvas id="c"></canvas>
 <div id="grain"></div><div id="scan"></div><div id="vig"></div><div id="vigHurt"></div>
 
-<div id="hud" class="hidden"><div id="hp" class="bar"><i></i></div><div id="mp" class="bar"><i></i></div><div id="clock" class="hidden"></div><div id="keys" class="hidden"><img alt="Keys"><span></span></div></div>
+<div id="hud" class="hidden"><div id="hp" class="bar"><i></i></div><div id="mp" class="bar"><i></i></div><div id="clock" class="hidden"></div><div id="pie" class="hidden"><img alt="Pie"><span></span></div><div id="keys" class="hidden"><img alt="Keys"><span></span></div></div>
 <div id="boss" class="hidden"><div class="bar"><i></i></div></div>
 <div id="banner"></div>
 <button id="invBtn" class="hidden" aria-label="Inventory">☰</button>
 <div id="flag" class="hidden"></div>
 <div id="hotbar" class="hidden"></div>
-<div id="dead" class="hidden"><button class="big2" id="watchBtn"></button><button class="big2" id="leaveBtn">To the castle</button><button class="big2 gold" id="riseBtn">Rise</button><button class="big2 gold" id="raiseBtn"></button></div>
+<div id="inkB"></div>
+<div id="dead" class="hidden"><p id="deadT"></p><button class="big2" id="watchBtn"></button><button class="big2" id="nightBtn"></button><button class="big2 gold" id="riseBtn">Rise</button><button class="big2 gold" id="raiseBtn"></button></div>
 
 <div id="sel" class="ov">
   <h1>Wizardo</h1>
@@ -256,25 +263,25 @@ const pvOf=h=>lookOf(h.key,h.w);
 const ORDER=['knight','ranger','wizard','healer'],KINDS=['sk','arch','shield','colossus','lich','warden','reaper','wyrm','brood','ghoul','spider','ratling','wraith','brute','rat','spirit','hollow'];
 const DOWN_TIME=15,BOW_T=.13; // how long it takes to draw a bow
 let PITCH=0,SA=0,CA=1;
-const HOTN=3,INV=6;   // three things to hand, three more in the pack, and one worn
+const HOTN=3,INV=8;   // three things to hand, five more in the pack, and one worn
 // tomes, one use each except in a wizard's hands, sold by the man in the trench coat: laid on the ground, read aloud, spent
-const TOMES=[{n:'Tome of Return',d:'Takes you home',p:40,c:[.4,.75,1]},{n:'Tome of Raising',d:'Raises a dead ally',p:75,c:[.75,.35,1]},{n:'Tome of Might',d:'+15% damage',p:110,c:[1,.35,.2]},{n:'Tome of Vigor',d:'+25 health',p:100,c:[1,.25,.35]},
-  {n:'Tome of Haste',d:'+8% speed',p:90,c:[.5,1,.4]},{n:'Tome of Iron Skin',d:'+10% block',p:110,c:[.75,.8,.95]},{n:'Tome of Banishing',d:'Burns all around you',p:55,c:[1,.75,.3]},{n:'Tome of Slumber',d:'Sleep falls on the dead',p:45,c:[.45,.45,1]},{n:'Tome of Lamplight',d:'Lights this depth',p:35,c:[1,.9,.55]}];
+const TOMES=[{n:'Tome of Return',d:'Beareth all in the circle home',p:40,c:[.4,.75,1]},{n:'Tome of Raising',d:'Raiseth the dead',p:75,c:[.75,.35,1]},{n:'Tome of Might',d:'+15% harm dealt, to all in the circle',p:110,c:[1,.35,.2]},{n:'Tome of Vigor',d:'+25 health, to all in the circle',p:100,c:[1,.25,.35]},
+  {n:'Tome of Haste',d:'+8% swiftness, to all in the circle',p:90,c:[.5,1,.4]},{n:'Tome of Iron Skin',d:'−10% harm taken, to all in the circle',p:110,c:[.75,.8,.95]},{n:'Tome of Banishing',d:'Burneth all foes within 14 metres',p:55,c:[1,.75,.3]},{n:'Tome of Slumber',d:'Foes within 20 metres sleep 25 sec',p:45,c:[.45,.45,1]},{n:'Tome of Lamplight',d:'Lighteth the whole depth',p:35,c:[1,.9,.55]}];
 // weapon weight: after each attack the hero is held back for a moment, [seconds, speed multiplier].
 // heavier, slower weapons plant the feet longer; the lightest weapon of each class sets the floor
 const SLOW={knight:[[.75,.2,.35],[1.5,.32,.15]],ranger:[[1,.15,.6],[1.6,.24,.45]],wizard:[[1,.3,.3],[1.3,.36,.22]],healer:[[1,.15,.65],[1.2,.2,.55]]};
 function slowOf(c,w){if(w===FIST[c])return[.12,.6];const[[r0,s0,m0],[r1,s1,m1]]=SLOW[c],k=Math.max(-.3,Math.min(1.3,(w.rate-r0)/(r1-r0)));
   return[Math.max(.1,s0+(s1-s0)*k),Math.max(.1,Math.min(.75,m0+(m1-m0)*k))];}
 // what the seamstress mixes: enough in a bottle for about fifteen metres of line
-const INKS=[{n:'Crimson dye',c:'#c21c26',p:6},{n:'Saffron dye',c:'#eaa424',p:6},{n:'Verdigris dye',c:'#3cab6c',p:6},{n:'Royal dye',c:'#3c5ce0',p:6},{n:'Violet dye',c:'#9c4cd4',p:6},{n:'Lampblack ink',c:'#141018',p:5},{n:'Bone ink',c:'#efe6cf',p:5},{n:'Ghost ink',c:'#74ffd6',p:14,glow:1}],INK_LEN=15;
+const INKS=[{n:'Crimson dye',c:'#c21c26',p:6},{n:'Saffron dye',c:'#eaa424',p:6},{n:'Verdigris dye',c:'#3cab6c',p:6},{n:'Royal dye',c:'#3c5ce0',p:6},{n:'Violet dye',c:'#9c4cd4',p:6},{n:'Lampblack ink',c:'#141018',p:5},{n:'Bone ink',c:'#efe6cf',p:5},{n:'Ghost ink',c:'#74ffd6',p:14,glow:1}],INK_LEN=60;
 // one of each in a whole run. Only one man wants them, and what he leaves in the yard in return is there to stay
-const RARES=[{k:'lute',n:'The Silent Lute',g:'A band',u:'Health slowly returns'},{k:'jester',n:"Dead Fool's Cap",g:'A jester',u:'+25% gold found'},{k:'coal',n:'Everburning Coal',g:'Braziers',u:'Lanterns last longer'},{k:'rose',n:'Petrified Rose',g:'Rose beds',u:'+25 health'},{k:'eye',n:"Saint's Glass Eye",g:'Bright banners',u:'+12% damage'},{k:'horse',n:'Silver Horseshoe',g:'A horse',u:'+8% speed'},{k:'moon',n:'Shard of the Moon',g:'A moonlit well',u:'Abilities return faster'},{k:'dog',n:"Royal Hound's Collar",g:'A hound',u:'8% less harm'},{k:'goose',n:'Golden Egg',g:'A goose',u:'Shops 20% cheaper'}];
+const RARES=[{k:'lute',n:'The Silent Lute',g:'A band',u:'+1.1 health each second'},{k:'jester',n:"Dead Fool's Cap",g:'A jester',u:'+25% gold found'},{k:'coal',n:'Everburning Coal',g:'Braziers',u:'Lanterns burn two thirds longer'},{k:'rose',n:'Petrified Rose',g:'Rose beds',u:'+25 health'},{k:'eye',n:"Saint's Glass Eye",g:'Bright banners',u:'+12% harm dealt'},{k:'horse',n:'Silver Horseshoe',g:'A horse',u:'+8% swiftness'},{k:'moon',n:'Shard of the Moon',g:'A moonlit well',u:'Specials return a third sooner'},{k:'dog',n:"Royal Hound's Collar",g:'A hound',u:'8% less harm taken'},{k:'goose',n:'Golden Egg',g:'A goose',u:'Shops ask 20% less'}];
 // ---------- specials: one worn at a time. The first four come with a trade; the rest are what the man in the yard gives
 // for each of the things he asks for, in the same order as RARES ----------
-const SPECS=[{k:'slam',n:'Ground Slam',d:'Throws back everything near',cd:12,cost:0,hd:1/110},{k:'step',n:'Shadow Step',d:'Slip five metres in a blink',cd:6,cost:0,hd:1/130},{k:'bottle',n:'Lightning in a Bottle',d:'Leaps from one to the next',cd:22,cost:40,hd:1/130},{k:'aura',n:'Sanctuary',d:'A circle that halves all harm',cd:18,cost:20,hd:1/45},
-  {k:'lull',n:'Lullaby',d:'Everything near falls asleep',cd:28,cost:0},{k:'vanish',n:'Vanishing Act',d:'Unseen, and quick, for 7 sec',cd:26,cost:0},{k:'nova',n:'Ring of Cinders',d:'Fire bursts out of you',cd:16,cost:0},{k:'thorn',n:'Briar Grasp',d:'Thorns pin the dead down',cd:18,cost:0},{k:'smite',n:'Judgement',d:'The worst thing in sight is struck down',cd:24,cost:0},{k:'charge',n:'Ghost Charge',d:'Ride eight metres through them',cd:9,cost:0},{k:'stars',n:'Starfall',d:'Ten stars, each with a target',cd:25,cost:0},{k:'hound',n:'Ghost Hound',d:'Hunts at your side for 16 sec',cd:32,cost:0},{k:'gild',n:'Midas Hour',d:'For 15 sec the dead pay triple',cd:45,cost:0}];
+const SPECS=[{k:'slam',n:'Ground Slam',d:'It casteth back all foes near thee',cd:12,cost:0,hd:1/110},{k:'step',n:'Shadow Step',d:'Thou slippest five metres in a blink',cd:6,cost:0,hd:1/130},{k:'bottle',n:'Lightning in a Bottle',d:'It leapeth from foe to foe',cd:22,cost:40,hd:1/130},{k:'aura',n:'Sanctuary',d:'A circle that halveth all harm',cd:18,cost:20,hd:1/45},
+  {k:'lull',n:'Lullaby',d:'All that is near falleth asleep',cd:28,cost:0},{k:'vanish',n:'Vanishing Act',d:'Unseen thou art, and quick, 7 sec',cd:26,cost:0},{k:'nova',n:'Ring of Cinders',d:'Fire bursteth forth from thee',cd:16,cost:0},{k:'thorn',n:'Briar Grasp',d:'Thorns hold the dead fast',cd:18,cost:0},{k:'smite',n:'Judgement',d:'The mightiest foe is struck down',cd:24,cost:0},{k:'charge',n:'Ghost Charge',d:'Ride thou clean through them',cd:9,cost:0},{k:'stars',n:'Starfall',d:'Ten stars fall upon thy foes',cd:25,cost:0},{k:'hound',n:'Ghost Hound',d:'He hunteth beside thee 16 sec',cd:32,cost:0},{k:'gild',n:'Midas Hour',d:'For 15 sec the dead shed gold',cd:45,cost:0}];
 const spOf=h=>h&&h.sp?SPECS[h.sp.wi]:null,ownSp=k=>({t:'sp',c:'',wi:ORDER.indexOf(k),lv:0,n:1});
-const PASS={knight:'Wounds close by themselves',ranger:'Sees in the dark · quick',wizard:'Never uses up a tome',healer:'Raises the dead · twice-born'};
+const PASS={knight:'Thy wounds close of themselves: 1.6 health each second',ranger:'Thou seest in the dark, and goest 15% faster',wizard:'No tome is ever spent in thy hands',healer:'Thou raisest the dead from afar, and thyself once each life'};
 
 // ---------- sprites ----------
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);};
@@ -1359,6 +1366,7 @@ PXI.body=k=>{let c=BODY.get(k);if(!c){const f=PX.frame(k,0,'death',4,1),d=f.getC
 ['#c8d4e8','..#####..|.##...##.|##.....##|#.......#|##.....##|#.......#|##.....##|.#.....#.|##.....##'],['#9cc4ff','....#....|....#....|...###...|#########|.#######.|..#####..|..#####..|.###.###.|.#.....#.'],['#7ae0e8','..#...#..|.##...##.|.##...##.|#..###..#|##.###.##|#.#####.#|.#######.|.#######.|..##.##..'],['#ffd040','...###...|..#####..|.##.#.##.|.##.#....|..#####..|....#.##.|.##.#.##.|..#####..|...###...']].forEach(([c,r],i)=>LP.addPix('sp'+i,()=>({c:mk(17,17,g=>{
   const P=(x,y,k)=>{g.fillStyle=k;g.fillRect(x,y,1,1);},own=i<4,M=own?['#5c5048','#8a7a68','#b8a890']:['#6a4a14','#b08430','#f0cc70'];for(let y=0;y<17;y++)for(let x=0;x<17;x++){const d=Math.hypot(x-8,y-8),u=(x+y)/32;if(d<=8.4)P(x,y,d>7.5?'#0a0709':d>6.1?M[u<.35?2:u<.62?1:0]:u<.4?'#241a26':'#171019');}
   r.split('|').forEach((q,y)=>[...q].forEach((k,x)=>{if(k=='#')P(x+4,y+4,c);}));}),ox:8.5,oy:17,u:.017,d:2.2,glow:q=>i>3&&q[0]+q[1]+q[2]>560?.5:0})));
+LP.addPix('pie',()=>({c:mk(17,14,g=>{const M={o:'#1a0e08',k:'#8a4a1c',c:'#c98238',C:'#e8ae5c',w:'#f6d490',s:'#e8e4e0',t:'#6a5a50'};['.....s....s......','....s....s...s...','.....s....s...s..','......s....s.s...','.....ooooooo.....','...ooCwCCCwCoo...','..oCwCkCCkCCwCo..','.oCCCkCCCCkCCCCo.','.ocCCCCkkCCCCCco.','oowcwcwcwcwcwcwoo','okoooooooooooooko','.okkkkkkkkkkkkko.','..ottttttttttto..','...ooooooooooo...'].forEach((r,y)=>[...r].forEach((q,x)=>{if(M[q]){g.fillStyle=M[q];g.fillRect(x,y,1,1);}}));}),ox:8.5,oy:14,u:.02,d:3}));
 
 // ---------- more low-poly things: the man in the coat, tomes, traps, bones, cages and what stands in the dark ----------
 (()=>{const T=LP.T,{K,tube,loft,Yr,box,extrude,gem,flat3,skull,face,plus,at,lerp3,human,W8,ID,GOLD,IRON,WOOD,BONE,BONE2}=T;
@@ -2333,7 +2341,7 @@ function yard(box){const R=RNG(eco.seed||7),at=YSPOT.map(p=>[...p]),bag=YARD.map
   if(boon('dog'))L.npcs.push({k:'dog',x:14.6,z:27,h:.7,hp:60,max:60,roam:1,fx:1,st:1,sp:1.9});
   if(boon('goose'))L.npcs.push({k:'goose',x:12,z:14,h:.75,hp:30,max:30,roam:1,fx:1,st:2,sp:.9});}
 // when the yard changes, everybody in it sees it change
-function refreshCastle(){const w=worlds.get('c');if(!w||!w.L||w.L.sig===castleSig())return;inWorld(w,()=>{const old=L;genCastle();for(const n of L.npcs){const o=old.npcs.find(q=>q.k==n.k&&q.v==n.v&&(!q.roam||!q._u));if(o){o._u=1;for(const k of['x','z','fx','fz','hp','dead','respT','_y','gx','gz','walk'])if(o[k]!==undefined)n[k]=o[k];}}L.ink=old.ink;w.mesh=buildMesh();if(shown()&&GL)GL.upload(w.mesh);});}
+function refreshCastle(){const w=worlds.get('c');if(!w||!w.L||w.L.sig===castleSig())return;inWorld(w,()=>{const old=L;genCastle();for(const n of L.npcs){const o=old.npcs.find(q=>q.k==n.k&&q.v==n.v&&(!q.roam||!q._u));if(o){o._u=1;for(const k of['x','z','fx','fz','hp','dead','respT','_y','gx','gz','walk'])if(o[k]!==undefined)n[k]=o[k];}}L.ink=old.ink;L.inkD=1;w.mesh=buildMesh();if(shown()&&GL)GL.upload(w.mesh);});}
 // ---------- level mesh: floors, walls, roofs and vaults, ramps, doorways and props ----------
 const MATS=['stoneBlue','stoneBlood','brickRed','brickRust','flag','stoneGreen','redRock','skullWall','door','gate','castle','cobble','wood','cloth','trim','blood','banner','arch','iron','crack','vault','rafters','rockRoof','brickRoof','boneRoof','shingle','tiles','lockdoor','books','web','slime','dirt','paper','lit','bonetex','plate','press','loose','circle'];
 const MAT_ID={};MATS.forEach((m,i)=>MAT_ID[m]=i);
@@ -2556,7 +2564,9 @@ function floorPoly(img,pts,o={}){gl.bindTexture(gl.TEXTURE_2D,stex(img,true));ma
   quads([[...pts[0],0,0],[...pts[1],1,0],[...pts[2],1,1],[...pts[3],0,1]],[0,1,0]);}
 // lines of ink, one flat ribbon to a segment, standing a finger's width off the stone. Sorted by colour, rebuilt when they change
 let inkB=[];
-function inkMesh(st){for(const q of inkB)gl.deleteBuffer(q.b);inkB=[];const by={};for(const s of st||[]){const a=by[s.c]||(by[s.c]=[]);let o=null;for(const p of s.p){if(!p){o=null;continue;}if(o&&o[3]==p[3]&&o[4]==p[4]){const nx=p[3],nz=p[4],tx=-nz,tz=nx;let du=(p[0]-o[0])*tx+(p[2]-o[2])*tz,dv=p[1]-o[1];const l=Math.hypot(du,dv)||1;du/=l;dv/=l;const w=.024,e=.012,P=(q,s1,s2)=>{const u=du*e*s1-dv*w*s2,v=dv*e*s1+du*w*s2;return[q[0]+tx*u+nx*.014,q[1]+v,q[2]+tz*u+nz*.014];},c=[[...P(o,-1,-1),0,1],[...P(p,1,-1),1,1],[...P(p,1,1),1,0],[...P(o,-1,1),0,0]];for(const k of[0,1,2,0,2,3])a.push(...c[k],nx,0,nz);}o=p;}}
+let inkN=0;
+function inkMesh(st,add){st=st||[];if(!add||inkB.length>70){for(const q of inkB)gl.deleteBuffer(q.b);inkB=[];inkN=0;}const by={},n0=inkN;inkN=st.length;for(let i=n0;i<st.length;i++){const s=st[i];const a=by[s.c]||(by[s.c]=[]);let o=null;for(const p of s.p){if(!p){o=null;continue;}if(o&&!p[3]&&!p[4]&&!o[3]&&!o[4]){let dx=p[0]-o[0],dz=p[2]-o[2];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const w=.03,e=.014,P=(q,s1,s2)=>[q[0]+dx*e*s1-dz*w*s2,q[1]+.022,q[2]+dz*e*s1+dx*w*s2],c=[[...P(o,-1,-1),0,1],[...P(p,1,-1),1,1],[...P(p,1,1),1,0],[...P(o,-1,1),0,0]];for(const k of[0,1,2,0,2,3])a.push(...c[k],0,1,0);}
+  else if(o&&Math.abs(o[3]-p[3])<.01&&Math.abs(o[4]-p[4])<.01){const nx=p[3],nz=p[4],tx=-nz,tz=nx;let du=(p[0]-o[0])*tx+(p[2]-o[2])*tz,dv=p[1]-o[1];const l=Math.hypot(du,dv)||1;du/=l;dv/=l;const w=.03,e=.014,P=(q,s1,s2)=>{const u=du*e*s1-dv*w*s2,v=dv*e*s1+du*w*s2;return[q[0]+tx*u+nx*.014,q[1]+v,q[2]+tz*u+nz*.014];},c=[[...P(o,-1,-1),0,1],[...P(p,1,-1),1,1],[...P(p,1,1),1,0],[...P(o,-1,1),0,0]];for(const k of[0,1,2,0,2,3])a.push(...c[k],nx,0,nz);}o=p;}}
   for(const c in by){if(!by[c].length)continue;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(by[c]),gl.STATIC_DRAW);inkB.push({b,n:by[c].length/8,c:+c});}}
 function drawInkMesh(cols){for(const q of inkB){const k=cols[q.c];gl.bindTexture(gl.TEXTURE_2D,stex(SPR.dot,true));mat({at:0,tint:[...k.c,1],em:k.g?1.1:.06});bind(q.b);gl.drawArrays(gl.TRIANGLES,0,q.n);}}
 function glow(x,y,z,s,col,a){const R=[cam.cy,0,-cam.sy];gl.bindTexture(gl.TEXTURE_2D,stex(SPR.glow,true));mat({flat:1,at:0,tint:[col[0],col[1],col[2],1],a,add:1});
@@ -2568,7 +2578,7 @@ function blended(on){gl.depthMask(!on);}
 // what the player holds is drawn last, over a cleared depth buffer, so it never pokes into a wall
 const handsPass=()=>gl.clear(gl.DEPTH_BUFFER_BIT);
 function resize(W,H,r){cvs.width=Math.round(W*r);cvs.height=Math.round(H*r);}
-return{gl,upload,frame,sky,skyPic,drawLevel,sprite,flatQuad,floorPoly,imgQuad,inkMesh,drawInkMesh,glow,texQuad,additive,blended,resize,stex,mesh,model,handsPass,cvs,wtex,atlas,lost:()=>gl.isContextLost()};
+return{gl,upload,frame,sky,skyPic,drawLevel,sprite,flatQuad,floorPoly,imgQuad,inkMesh,inkCount:()=>inkN,drawInkMesh,glow,texQuad,additive,blended,resize,stex,mesh,model,handsPass,cvs,wtex,atlas,lost:()=>gl.isContextLost()};
 })();
 // ---------- state ----------
 // mode: 'solo' (this device runs everything), 'host' (runs the game and sends snapshots), 'client' (sends input, draws snapshots)
@@ -2605,7 +2615,7 @@ const newBless=()=>({dmg:1,hp:0,spd:1,def:0});
 // or, when they are dead, the friend they are watching over the shoulder of
 let specI=-1;
 const canWatch=h=>h&&h!==P&&up(h)&&h.wid===P.wid&&!h.eaten;
-const watched=()=>{if(!P||!P.out||place!='dungeon')return null;let h=party[specI];if(canWatch(h))return h;h=heroes.filter(canWatch).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0))[0];specI=h?party.indexOf(h):-1;return h||null;};
+const watched=()=>{if(!P||!P.out||place!='dungeon'&&!P.ghost)return null;let h=party[specI];if(canWatch(h))return h;h=heroes.filter(canWatch).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0))[0];specI=h?party.indexOf(h):-1;return h||null;};
 const eyes=()=>watched()||P;
 // how strong the dead are at each depth
 const lvAt=d=>Math.max(0,d-1)*2.2;
@@ -2643,51 +2653,44 @@ const ARTS=[['Tarnished chalice',7],["Saint's fingerbone",11],['Jeweled reliquar
 const relicModel=n=>'relic'+(/idol|icon|shard|flute/.test(n)?1:/skull|bone/i.test(n)?2:0);
 const KNAME={sk:'skeletons',arch:'bone archers',shield:'shield-bearers',ghoul:'ghouls',spider:'crypt spiders',ratling:'crypt rats',wraith:'wraiths',hollow:'hollow ones'};
 const SHOPW=c=>WEAPONS[c].map((w,i)=>i).filter(i=>(WEAPONS[c][i].tier||0)<=1),SHOPA=()=>ARMORS.map((a,i)=>i).filter(i=>(ARMORS[i].tier||0)<=1);
-const GEAR_PRICE={w:[25,70],a:[30,75]},PRICE={hp:18,mp:18,torch:14,oil:8,watch:30,ink:6};
+const GEAR_PRICE={w:[25,70],a:[30,75]},PRICE={hp:5,mp:18,torch:14,oil:8,watch:30,ink:6};
 // kill somebody in the castle and the shops put their prices up for a while; a goose in the yard brings them down
 const hike=()=>(eco.heat>0?eco.heat>240?2:1.5:1)*(boon('goose')?.8:1),costOf=(k,wi,c)=>Math.max(1,Math.round(priceOf(k,wi,c)*hike()));
 const priceOf=(k,wi,c)=>k=='ink'?(INKS[wi]||INKS[0]).p:k in PRICE?PRICE[k]:GEAR_PRICE[k][(k=='w'?WEAPONS[c][wi].tier:ARMORS[wi].tier)||0];
 const TIER_GOLD=[6,15,35,80,160,320];
-const valueOf=o=>!o?0:o.t=='r'?o.wi:o.t=='gold'||o.t=='u'?0:o.t=='sp'?(o.wi<4?25:120):o.t=='ink'?Math.round(fuelOf(o)/50):isPot(o)?4*(o.n||1):o.t=='head'?0:o.t=='tome'?Math.round(TOMES[o.wi].p*(o.lv?.12:.3)):isTool(o)?3*(o.n||1):o.t=='torch'?4:o.t=='watch'?12:Math.round(TIER_GOLD[itemTier(o)]*(1+.15*(o.lv||0)));
+const valueOf=o=>!o?0:o.t=='r'?o.wi:o.t=='gold'||o.t=='u'?0:o.t=='sp'?(o.wi<4?25:120):o.t=='ink'?Math.round(fuelOf(o)/50):isPot(o)?(o.t=='hp'?2:4)*(o.n||1):o.t=='head'?HEADPAY:o.t=='tome'?Math.round(TOMES[o.wi].p*(o.lv?.12:.3)):isTool(o)?3*(o.n||1):o.t=='torch'?4:o.t=='watch'?12:Math.round(TIER_GOLD[itemTier(o)]*(1+.15*(o.lv||0)));
 const quotaOf=day=>{const d=day-1;return Math.round((40+20*d+5*d*d)*(1+.5*Math.max(0,humans()-1))/5)*5;};
 const bossKind=b=>b=='twins'?'lich':b,bossName=(b,d)=>bossTitle(bossKind(b),b=='twins'?2:1,d);
-const CHN=10,LOSTFEE=20;
+const CHN=20,HEADPAY=50;
 // gold is carried like anything else, in a slot of its own
 const goldIn=h=>h.inv.reduce((n,o)=>n+(o&&o.t=='gold'?o.n:0),0);
 function payGold(h,n){if(goldIn(h)<n)return false;for(let i=INV-1;i>=0&&n>0;i--){const o=h.inv[i];if(!o||o.t!='gold')continue;const k=Math.min(n,o.n);o.n-=k;n-=k;if(!o.n)h.inv[i]=null;}return true;}
 // hand somebody gold: into the slot, or onto the ground at their feet when there is no room for it
 function giveGold(h,n){if(n<=0)return;eco.stats.earned+=n;const left=stow(h,{t:'gold',n});if(left)spawnItem(h.x,h.z,'gold','',-1,0,left,hidx(h),.6);}
-// what the King's man is owed: the day's dues, anything he let slide, and twenty more for every comrade who never came back up
-const due=()=>Math.max(0,eco.tax.quota+(eco.tax.carry||0)+LOSTFEE*(eco.tax.lost||0)-eco.tax.paid);
-function lostOne(h){if(due()>0||eco.tax.paid==0)eco.tax.lost=(eco.tax.lost||0)+1;else eco.tax.next=(eco.tax.next||0)+1;ev('flag',hidx(h),'−'+LOSTFEE+' gold');for(const o of heroes)if(o!==h&&!o.bot)ev('flag',hidx(o),nameOf(h)+' is lost: −'+LOSTFEE+' gold');}
+// what the King's man is owed. Once it is set it stays as it is, night after night, until it is paid.
+const due=()=>Math.max(0,eco.tax.quota+(eco.tax.carry||0)-eco.tax.paid);
+// the quota after this one, before and after what is taken off for being early
+const nextQ=off=>Math.round(quotaOf(eco.met+2)*(1-off)/5)*5;
 function newEco(){return{day:1,grace:0,met:0,heat:0,gate:0,rares:[],seed:rnd(1e6),tax:{quota:quotaOf(1),paid:0},contracts:[],board:[],chest:Array(CHN).fill(null),stats:{paid:0,deep:0,done:0,earned:0},boardDay:0,fired:0};}
 let eco=newEco();
 const cid=()=>++kid+Math.floor(Math.random()*1e4)*1000;
-function makeContract(day){
-  const dmax=Math.min(6,1+Math.floor((day+1)/2)),d=1+rnd(dmax),r=Math.random(),j=x=>Math.round(x*(.9+Math.random()*.2)/5)*5;
-  if(r<.24){const b=BOSS_ORDER[rnd(BOSS_ORDER.length)];return{id:cid(),t:'slay',boss:b,depth:d,need:1,have:0,reward:j(70+d*45),title:bossName(b,d),icon:'skull'};}
-  if(r<.46){const n=LOST[rnd(LOST.length)];return{id:cid(),t:'find',item:n,depth:d,need:1,have:0,reward:j(35+d*22),title:n[0].toUpperCase()+n.slice(1),icon:'lost'};}
-  if(r<.7){const lily=Math.random()<.5,n=lily?3+rnd(3):4+rnd(4);return{id:cid(),t:'collect',item:lily?'lily':'dust',depth:d,need:n,have:0,reward:j((lily?24:20)+n*(lily?6:5)+d*9),title:lily?'Bone lilies':'Grave dust',icon:lily?'lily':'dust'};}
-  if(r<.78)return{id:cid(),t:'cull',kind:'rat',depth:d,need:1,have:0,reward:j(75+d*40),title:'The Great Rat',icon:'rat'};
-  const ks=['arch','shield','ghoul','spider','ratling'],kind=ks[rnd(ks.length)],n=4+rnd(4);
-  return{id:cid(),t:'cull',kind,depth:d,need:n,have:0,reward:j(20+n*6+d*9),title:KNAME[kind][0].toUpperCase()+KNAME[kind].slice(1),icon:kind};}
-function refreshBoard(){if(eco.boardDay==eco.day&&eco.board.length)return;eco.boardDay=eco.day;eco.board=[];for(let k=0;eco.board.length<5&&k<40;k++){const c=makeContract(eco.day);if(!eco.board.concat(eco.contracts).some(o=>o.title==c.title))eco.board.push(c);}}
 const ready=c=>c.have>=c.need;
 function bump2(c,n=1){if(ready(c))return;c.have+=n;for(const h of heroes)if(!h.bot)ev('flag',hidx(h),c.title+' '+c.have+'/'+c.need);ecoChanged();}
 // off: how much less the next bill is, for having paid this one early
 const offNow=()=>OFF*(1-Math.min(1,dayT/DAY_LEN));
-function newDay(off=0,quiet){const carry=due();if(!carry)eco.met++;eco.day++;dayT=0;eco.tax={quota:Math.round(quotaOf(eco.day)*(1-off)/5)*5,carry,paid:0,lost:eco.tax.next||0};refreshBoard();
+function newDay(off=0,quiet){if(!due()){eco.tax={quota:nextQ(off),carry:0,paid:0};eco.met++;dawn();}eco.day++;dayT=0;refreshBoard();
   // the crypt shifts overnight: any depth nobody is standing in is new by morning
-  for(const[id,w]of worlds)if(id!='c'&&w!==CW&&w!==VW&&!party.some(h=>h.wid===id))worlds.delete(id);
+  for(const[id,w]of worlds)if(id!='c'&&!party.some(h=>h.wid===id&&!h.fresh)){if(w!==CW&&w!==VW&&!party.some(h=>h.wid===id))worlds.delete(id);else w.stale=1;}
   if(!quiet)everywhere(()=>ev('banner','Day '+eco.day,-1));refreshCastle();ecoChanged();saveGame();}
 const everywhere=fn=>{for(const w of[...worlds.values()])if(party.some(h=>h.wid===w.id))inWorld(w,fn);};
 function dayTick(dt){const a=clockH();dayT=Math.min(DAY_LEN,dayT+dt);const b=clockH(),hit=h=>a<h&&b>=h;
+  pieTick(dt);
   if(eco.heat>0){const q=hike();eco.heat=Math.max(0,eco.heat-dt);if(hike()!=q)ecoChanged();}
   if(hit(TAX_AT))everywhere(()=>{ev('bell',2);ev('banner','The tax collector is here',-1);if(place=='castle')ev('puff',4.5,21.6);});
   if(hit(11.2)&&due()>0)everywhere(()=>ev('bell',3));
   if(dayT>=DAY_LEN&&!visitor){everywhere(()=>ev('bell',12));if(due()>0)startVisit();else newDay();}}
-function payTax(h){const amt=Math.min(due(),goldIn(h));if(amt<=0||!payGold(h,amt))return;eco.tax.paid+=amt;if(!due()){eco.stats.paid++;const h0=clockH(),off=offNow();visitor=null;newDay(off,1);everywhere(()=>ev('scene',r2(h0),due(),Math.round(off*100)));}ecoChanged();}
-// ---- midnight, and nobody has paid: he comes to you, wherever you are. Twice he lets it ride onto the next bill ----
+function payTax(h){const amt=Math.min(due(),goldIn(h));if(amt<=0||!payGold(h,amt))return;eco.tax.paid+=amt;if(!due()){eco.stats.paid++;const h0=clockH(),off=offNow(),was=nextQ(0);visitor=null;newDay(off,1);everywhere(()=>ev('scene',r2(h0),due(),was,eco.tax.quota));}ecoChanged();}
+// ---- midnight, and nobody has paid: he comes to you, wherever you are. Twice he lets it ride another night ----
 let visitor=null;
 const taxIn=()=>clockH()>=TAX_AT&&!visitor;
 function startVisit(){const c=party.filter(h=>!h.bot&&up(h)&&!h.eaten);if(!c.length){grace();return;}const h=c[rnd(c.length)];visitor={who:hidx(h),wid:'',x:0,z:0,y:0,fx:0,fz:1,st:'in',t:0,walk:0,say:''};}
@@ -2705,8 +2708,8 @@ function stepVisitor(dt){const v=visitor;if(!v)return;let h=party[v.who];if(!h||
     else{ev('puff',r2(v.x),r2(v.z));v.done=1;}});
   if(v.done&&visitor){visitor=null;newDay();}}
 // not paid: let off, or out on your ear
-function noPay(){const v=visitor;if(!v||v.st!='ask')return;if(eco.grace>=GRACES){visitor=null;fired();return;}eco.grace++;v.st='out';v.t=0;v.say=eco.grace<GRACES?'Next time, then.':'That was the last time.';ecoChanged();}
-function grace(){if(eco.grace>=GRACES){fired();return;}eco.grace++;newDay();}
+function noPay(){const v=visitor;if(!v||v.st!='ask')return;if(eco.grace>=GRACES){visitor=null;fired();return;}eco.grace++;v.st='out';v.t=0;v.say=eco.grace<GRACES?'On the morrow, then.':'That was the last time.';ecoChanged();}
+function grace(){if(nobody()){passNight();return;}if(eco.grace>=GRACES){fired();return;}eco.grace++;newDay();}
 // one thing off the shelf, into the buyer's hands (armor goes straight on when nothing is worn)
 function buy(h,id){const[k,n]=String(id).split(':'),wi=+n;
   if(k=='ink'&&!INKS[wi]||k=='w'&&!SHOPW(h.key).includes(wi)||k=='a'&&!SHOPA().includes(wi)||!(k in PRICE)&&k!='w'&&k!='a'||k=='mp'&&!h.cls.mp)return;
@@ -2714,23 +2717,23 @@ function buy(h,id){const[k,n]=String(id).split(':'),wi=+n;
   // paying may empty the gold's own slot, which leaves room for what was bought
   const was=invSave(h);payGold(h,p);if(k=='a'&&!h.arm)h.arm=o;else if(stow(h,o)>0){h.inv=was;ev('flag',hidx(h),'Full');return;}
   syncGear(h);ecoChanged();}
-function sellAt(h,z,s){const o=getZ(h,z,s);if(!o||z=='c'||o.t=='gold'||o.t=='u')return;const v=valueOf(o);if(z=='a')h.arm=null;else if(z=='s')h.sp=null;else h.inv[s]=null;syncGear(h);giveGold(h,v);ecoChanged();}
-function takeContract(id){const i=eco.board.findIndex(c=>c.id==id);if(i<0||eco.contracts.length>=3)return;eco.contracts.push(eco.board.splice(i,1)[0]);
+function sellAt(h,z,s){const o=getZ(h,z,s);if(!o||z=='c'||o.t=='gold'||o.t=='u')return;const v=valueOf(o);if(o.t=='head'){const w=party[o.wi];if(w&&w.out){w.sold=1;for(const q of party)if(!q.bot)inWorld(worlds.get(q.wid),()=>ev('flag',hidx(q),q===w?'Thy head was sold':'Sold: the head of '+nameOf(w)));}}if(z=='a')h.arm=null;else if(z=='s')h.sp=null;else h.inv[s]=null;syncGear(h);giveGold(h,v);ecoChanged();}
+function takeContract(id){const i=eco.board.findIndex(c=>c.id==id);if(i<0||eco.contracts.length)return;eco.contracts.push(eco.board.splice(i,1)[0]);
   for(const w of[...worlds.values()])if(w.id!='c')inWorld(w,()=>seedContracts());ecoChanged();}
-function dropContract(id){eco.contracts=eco.contracts.filter(c=>c.id!=id||ready(c));ecoChanged();}
-function turnIn(h,id){const c=eco.contracts.find(q=>q.id==id);if(!c||!ready(c))return;eco.contracts=eco.contracts.filter(q=>q!==c);giveGold(h,c.reward);eco.stats.done++;ecoChanged();}
-function fired(){eco.fired=1;if(mode!='client')store.del('bc_save');if(mode=='host')sendAll({k:'fired',eco});showFired();}
+function dropContract(id){eco.contracts=eco.contracts.filter(c=>c.id!=id||ready(c));for(const h of party)h.pet=0;for(const w of[...worlds.values()])inWorld(w,()=>{for(const p of pickups.filter(p=>p.k=='goose'))ev('pick',p.id,0);});fillBoard();ecoChanged();}
+function turnIn(h,id){const c=eco.contracts.find(q=>q.id==id);if(!c||!ready(c))return;eco.contracts=eco.contracts.filter(q=>q!==c);giveGold(h,c.reward);eco.stats.done++;fillBoard();ecoChanged();}
+function fired(){eco.fired=1;if(mode!='client'){store.del('bc_save');if(mode=='solo')store.del('bc_ink');}if(mode=='host')sendAll({k:'fired',eco});showFired();}
 let ecoDirty=false;
 function ecoChanged(){ecoDirty=true;if(mode=='solo'&&P&&P.wid=='c')saveGame();if(panelOpen)renderPanel();if(invOpen)renderInv();}
 const invSave=h=>h.inv.map(o=>o?{...o}:null);
 // alone, the whole run is kept, down to where everybody was standing and what was coming for them
-function saveGame(){if(mode!='solo'||eco.fired||!P||state!='play'||!P.wid)return;const w=P.wid!='c'&&worlds.get(P.wid);
-  store.set('bc_save',JSON.stringify({v:5,eco,dayT,cls:P.key,heroes:party.map(h=>({k:h.key,inv:invSave(h),arm:h.arm,sp:h.sp||0,lit:h.lit,up:h.up,keys:h.keys,sel:h.sel,rez:h.rez||0,ab:r2(h.ab||0),at:w&&h.wid===w.id?[r2(h.x),r2(h.z),Math.round(h.hp),Math.round(h.mp),h.out?1:0,r2(Math.max(0,h.downed)),h.ghost||0,r2(h.fx),r2(h.fz),h._from!==undefined?1:0]:0})),w:w?packWorld(w):0}));}
+function saveGame(){if(mode!='solo'||eco.fired||!P||state!='play'||!P.wid)return;
+  store.set('bc_save',JSON.stringify({v:5,eco,dayT,cls:P.key,heroes:party.map(h=>({k:h.key,inv:invSave(h),arm:h.arm,sp:h.sp||0,lit:h.lit,up:h.up,keys:h.keys,sel:h.sel,rez:h.rez||0,pet:h.pet||0,sold:h.sold||0,ab:r2(h.ab||0),at:h.wid!='c'||h.out&&h.ghost?[r2(h.x),r2(h.z),Math.round(h.hp),Math.round(h.mp),h.out?1:0,r2(Math.max(0,h.downed)),h.ghost||0,r2(h.fx),r2(h.fz),h._from!==undefined?1:0,h.wid]:0})),ws:[...worlds.values()].filter(w=>w.id!='c'&&w.L&&party.some(h=>h.wid===w.id)).map(packWorld)}));saveMarks();}
 const plain=o=>{const q={};for(const k in o){const v=o[k];if(k[0]!='_'&&(typeof v=='number'&&isFinite(v)||typeof v=='string'||typeof v=='boolean'))q[k]=typeof v=='number'?r2(v):v;}return q;};
-function packWorld(w){let q=null;inWorld(w,()=>{q={id:w.id,depth,seed:levelSeed,arena:w.arena?1:0,pt:w.pt||0,bl:bless,mobs:w.mobs,mimT:w.mimT||0,seeded:[...w.seeded],items:items.map(plain),picks:pickups.map(plain),foes:enemies.filter(e=>!e.dead).map(plain),dr:L.doors.map(d=>d.lock?2:d.want?1:0).join(''),br:L.breaks.map(b=>b.b?1:0).join(''),tp:L.traps.map(q=>[q.s,Math.min(9e8,r2(q.t||0))]),sc:L.secrets.map(c=>(c.open?1:0)+(c.taken?2:0)),sh:L.shrine?L.shrine.used:0,sd:L.shady?{x:L.shady.x,z:L.shady.z,yaw:L.shady.yaw,st:L.shady.st}:0,po:L.portal?[L.portal.on,Math.min(99,r2(L.portal.t))]:0,lb:L.bright||0,ink:L.ink||[]};});return q;}
+function packWorld(w){let q=null;inWorld(w,()=>{q={id:w.id,depth,seed:levelSeed,arena:w.arena?1:0,pt:w.pt||0,bl:bless,mobs:w.mobs,mimT:w.mimT||0,seeded:[...w.seeded],items:items.map(plain),picks:pickups.map(plain),foes:enemies.filter(e=>!e.dead).map(plain),dr:L.doors.map(d=>d.lock?2:d.want?1:0).join(''),br:L.breaks.map(b=>b.b?1:0).join(''),tp:L.traps.map(q=>[q.s,Math.min(9e8,r2(q.t||0))]),sc:L.secrets.map(c=>(c.open?1:0)+(c.taken?2:0)),sh:L.shrine?L.shrine.used:0,sd:L.shady?{x:L.shady.x,z:L.shady.z,yaw:L.shady.yaw,st:L.shady.st}:0,po:L.portal?[L.portal.on,Math.min(99,r2(L.portal.t))]:0,lb:L.bright||0};});return q;}
 // grow the same depth from the same seed and put everything back where it was
 function unpackWorld(q){const w=blank(q.id);worlds.set(q.id,w);inWorld(w,()=>{place='dungeon';depth=q.depth;levelSeed=q.seed;w.arena=!!q.arena;w.pt=q.pt;bless=q.bl||newBless();w.mobs=q.mobs;w.mimT=q.mimT;w.seeded=new Set(q.seeded);genDungeon(levelSeed,depth,w.arena,w.pt);
-    [...q.sc||[]].forEach((v,i)=>{const c=L.secrets[i];if(!c)return;if(v&1)FXF.secret(i);c.taken=!!(v&2);});if(L.shrine)L.shrine.used=q.sh;if(q.sd)setShady(q.sd);L.doors.forEach((d,i)=>{const v=+q.dr[i];d.lock=v==2?1:0;d.want=v==1;d.open=v==1?1:0;});L.breaks.forEach((b,i)=>b.b=+q.br[i]||0);L.traps.forEach((p,i)=>{if(q.tp[i])[p.s,p.t]=q.tp[i];});if(L.portal&&q.po)[L.portal.on,L.portal.t]=q.po;L.bright=q.lb;L.ink=q.ink||[];L.inkD=1;
+    [...q.sc||[]].forEach((v,i)=>{const c=L.secrets[i];if(!c)return;if(v&1)FXF.secret(i);c.taken=!!(v&2);});if(L.shrine)L.shrine.used=q.sh;if(q.sd)setShady(q.sd);L.doors.forEach((d,i)=>{const v=+q.dr[i];d.lock=v==2?1:0;d.want=v==1;d.open=v==1?1:0;});L.breaks.forEach((b,i)=>b.b=+q.br[i]||0);L.traps.forEach((p,i)=>{if(q.tp[i])[p.s,p.t]=q.tp[i];});if(L.portal&&q.po)[L.portal.on,L.portal.t]=q.po;L.bright=q.lb;if(q.ink&&q.ink.length&&!marks[q.id])marks[q.id]={seed:levelSeed,arena:w.arena,pt:w.pt,ink:q.ink};inkBack(q.id);
     items=q.items;pickups=q.picks;for(const o of items)iid=Math.max(iid,o.id);for(const o of pickups)kid=Math.max(kid,o.id);for(const o of items)o.t0=t-9;
     enemies=q.foes.map(e=>{eid=Math.max(eid,e.id);e.lx=undefined;e.wind=0;e.stag=Math.max(0,e.stag||0);if(!(e.mim>0)&&e.kind!='hollow')e.act='';if(e.kind=='hollow'){hide(e);e.next=8;}if(e.boss){const r=L.rooms[e.room];e.arena=r&&r.id===e.room?r:L.rooms.find(o=>o.id===e.room)||L.arena;}return e;}).filter(e=>!e.boss||e.arena);
     w.mesh=buildMesh();});return w;}
@@ -2743,6 +2746,61 @@ function bagSave(s){const e=s.eco,over=(e.chest||[]).slice(CHN);e.chest=Array.fr
 // a save from when there was one purse for everybody: it goes into the first hero's pocket
 function purseSave(s){const e=s.eco,n=newEco(),pu=e.purse||0;delete e.purse;s.eco={...n,...e,met:(e.stats||{}).paid||0,tax:{quota:quotaOf(e.day),carry:0,paid:0,lost:(e.tax||{}).lost||0}};s.eco.chest=Array.from({length:CHN},(_,i)=>(e.chest||[])[i]||null);s.dayT=(s.dayT||0)/720*DAY_LEN;
   s.heroes.forEach((h,i)=>{h.inv=Array.from({length:INV},(_,k)=>(h.inv||[])[k]||null);if(!i){const k=h.inv.indexOf(null);if(k>=0)h.inv[k]={t:'gold',c:'',wi:-1,lv:0,n:Math.max(30,pu)};}});s.v=5;return s;}
+// ---------- Wizardo's commissions: one at a time ----------
+// what is wanted, how it is put, and what counts toward it. Old saves may hold more than one; those may be finished
+const j5=x=>Math.max(5,Math.round(x*(.9+Math.random()*.2)/5)*5);
+const DEEDS={
+  smash:(d,n=8+rnd(5))=>({need:n,reward:j5(22+n*2+d*8),title:"The Abbot's crockery",icon:'urn'}),
+  dark:(d,n=3+rnd(3))=>({need:n,reward:j5(28+n*6+d*10),title:'Blind man\'s bluff',icon:'lanternLow'}),
+  fists:(d,n=2+rnd(2))=>({need:n,reward:j5(30+n*9+d*10),title:'Honest fisticuffs',icon:'fist:knight'}),
+  special:(d,n=3+rnd(3))=>({need:n,reward:j5(26+n*6+d*9),title:'Show me thy trick',icon:'sp0'}),
+  clean:(d,n=4+rnd(2))=>({need:n,reward:j5(34+n*7+d*12),title:'Not a scratch',icon:'a9'}),
+  blood:d=>({need:1,reward:j5(38+d*14),title:'A drink for the circle',icon:'hp'}),
+  scrawl:(d,n=12+rnd(9))=>({need:n,reward:j5(26+n+d*10),title:'Wizardo was here',icon:'ink0'}),
+  pie:d=>({depth:d+1,need:1,lim:d*110,left:0,reward:j5(40+d*26),title:"The hermit's hot pie",icon:'pie'}),
+  goose:d=>({need:1,reward:j5(50+d*24),title:'The runaway goose',icon:'goose'}),
+  trap:d=>({need:2,reward:j5(48+d*12),title:'Mind thy step',icon:'snare'})};
+const low=c=>'on depth '+c.depth+' or below';
+const TOLD={
+  smash:c=>`Break ${c.need} pots, urns or barrels ${low(c)}. The Abbot knoweth what he did.`,
+  dark:c=>`Slay ${c.need} foes ${low(c)} with thy lantern unlit. They cannot see thee blush.`,
+  fists:c=>`Slay ${c.need} foes ${low(c)} with thy bare hands. Put thy weapon away first, thou rogue.`,
+  special:c=>`Slay ${c.need} foes ${low(c)} within 5 seconds of using thy special.`,
+  clean:c=>`Slay ${c.need} foes in a row ${low(c)}. If thou art struck, thou beginnest anew.`,
+  blood:c=>`Feed thine own blood to a circle in the floor ${low(c)}, till it waketh. Not every depth hath one.`,
+  scrawl:c=>`Draw ${c.need} metres of dye or ink upon the walls ${low(c)}. My name, if thou canst spell it.`,
+  pie:c=>`Bear a hot pie to depth ${c.depth} within ${c.lim} seconds of entering the crypt. Should it grow cold, come home and set forth again.`,
+  goose:c=>`My goose hath fled to depth ${c.depth}. Find her, touch her, and she will follow thee. Bring her home alive, and die not on the way.`,
+  trap:c=>`Let ${c.need} foes perish upon spikes or in a bone snare ${low(c)}. Work not up a sweat.`,
+  slay:c=>`Slay ${c.title.replace('The ','the ')} on depth ${c.depth}, and bring me the skull.`,
+  find:c=>`Seek ${c.title[0].toLowerCase()+c.title.slice(1)} in the farthest corner of depth ${c.depth}.`,
+  collect:c=>c.item=='lily'?`Gather ${c.need} bone lilies ${low(c)}. They grow where none do walk.`:`Slay the dead ${low(c)}, and gather ${c.need} heaps of the dust they leave.`,
+  cull:c=>c.kind=='rat'?`Slay the Great Rat ${low(c)}. Let it not drag thee off.`:`Slay ${c.need} ${KNAME[c.kind]} ${low(c)}.`};
+const tellOf=c=>TOLD[c.t]?TOLD[c.t](c):'';
+function makeContract(day,fresh){
+  const dmax=Math.min(6,1+Math.floor((day+1)/2)),d=1+rnd(dmax),r=Math.random();
+  if(fresh){const ks=Object.keys(DEEDS),k=ks[rnd(ks.length)],e=1+rnd(Math.min(4,dmax));return{id:cid(),t:k,depth:e,have:0,...DEEDS[k](e)};}
+  if(r<.26){const b=BOSS_ORDER[rnd(BOSS_ORDER.length)];return{id:cid(),t:'slay',boss:b,depth:d,need:1,have:0,reward:j5(70+d*45),title:bossName(b,d),icon:'skull'};}
+  if(r<.5){const n=LOST[rnd(LOST.length)];return{id:cid(),t:'find',item:n,depth:d,need:1,have:0,reward:j5(35+d*22),title:n[0].toUpperCase()+n.slice(1),icon:'lost'};}
+  if(r<.72){const lily=Math.random()<.5,n=lily?3+rnd(3):4+rnd(4);return{id:cid(),t:'collect',item:lily?'lily':'dust',depth:d,need:n,have:0,reward:j5((lily?24:20)+n*(lily?6:5)+d*9),title:lily?'Bone lilies':'Grave dust',icon:lily?'lily':'dust'};}
+  if(r<.8)return{id:cid(),t:'cull',kind:'rat',depth:d,need:1,have:0,reward:j5(75+d*40),title:'The Great Rat',icon:'rat'};
+  const ks=['arch','shield','ghoul','spider','ratling'],kind=ks[rnd(ks.length)],n=4+rnd(4);
+  return{id:cid(),t:'cull',kind,depth:d,need:n,have:0,reward:j5(20+n*6+d*9),title:KNAME[kind][0].toUpperCase()+KNAME[kind].slice(1),icon:kind};}
+function fillBoard(){for(let k=0;eco.board.length<6&&k<60;k++){const c=makeContract(eco.day,eco.board.filter(o=>DEEDS[o.t]).length<4);if(!eco.board.concat(eco.contracts).some(o=>o.title==c.title))eco.board.push(c);}}
+function refreshBoard(){if(eco.boardDay==eco.day&&eco.board.length)return;eco.boardDay=eco.day;eco.board=[];fillBoard();}
+// something was done down here that may count toward what he wants
+function deed(k,n=1){for(const c of eco.contracts)if(c.t==k&&!ready(c)&&depth>=c.depth&&place=='dungeon')bump2(c,Math.min(n,c.need-c.have));}
+function deedKill(e,h){if(!h||h.bot)return;if(!h.lit)deed('dark');if(h.w<0)deed('fists');if(t-(h.spT??-99)<5)deed('special');deed('clean');}
+function deedHurt(h){if(h.bot)return;for(const c of eco.contracts)if(c.t=='clean'&&c.have&&!ready(c)){c.have=0;ev('flag',hidx(h),'Struck! Begin anew');ecoChanged();}}
+let inkM=0;function deedInk(m){const c=eco.contracts.find(c=>c.t=='scrawl');if(!c||depth<c.depth)return;inkM+=m;const n=Math.floor(inkM);if(n){inkM-=n;deed('scrawl',n);}}
+// the pie cools from the moment it goes underground
+const pieOf=()=>eco.contracts.find(c=>c.t=='pie'&&!ready(c));
+function pieTick(dt){const c=pieOf();if(!c||!(c.left>0))return;c.left-=dt;if(c.left<=0){c.left=0;if(mode!='client'){for(const h of party)if(!h.bot)inWorld(worlds.get(h.wid),()=>ev('flag',hidx(h),'The pie is cold. Go home for another'));ecoChanged();}}}
+function pieGo(h){const c=pieOf();if(c&&!h.bot){c.left=c.lim;ecoChanged();}}
+function pieAt(h){const c=pieOf();if(c&&!h.bot&&c.left>0&&depth>=c.depth)bump2(c);}
+// the goose: once found she keeps to one pair of heels, until they get her home or fall over
+const gooseOf=()=>eco.contracts.find(c=>c.t=='goose'&&!ready(c));
+function gooseHome(h){if(!h.pet)return;h.pet=0;const c=gooseOf();if(c&&!h.out)bump2(c);}
 // ---------- the collector of one-offs, and what he leaves behind ----------
 const boon=k=>eco.rares.includes(k);
 // a rarity nobody has yet: not handed over, not in a pocket, not in the chest
@@ -2760,8 +2818,8 @@ function recast(h,k){const was=h.key;for(const o of h.inv)if(o&&o.t=='w'&&o.c==w
 // ---------- making worlds, and the ways between them ----------
 function getWorld(id){let w=worlds.get(id);if(w)return w;w=blank(id);worlds.set(id,w);
   inWorld(w,()=>{if(id=='c'){place='castle';depth=0;genCastle();}
-    else{place='dungeon';depth=+id.slice(1);levelSeed=Math.floor(Math.random()*1e9);w.arena=depth>=2||Math.random()<.5;w.pt=depth==1||depth==eco.gate||depth%3==0||Math.random()<.55?1:0;genDungeon(levelSeed,depth,w.arena,w.pt);eco.stats.deep=Math.max(eco.stats.deep,depth);placeLoot(depth);if(Math.random()<.55)hideShady();populate(depth);w.mobs=enemies.length;w.mimT=Math.random()<.1+depth*.03?70+rnd(170):0;}
-    w.mesh=buildMesh();});return w;}
+    else{place='dungeon';depth=+id.slice(1);const m=marks[id];/* a depth somebody has drawn on never shifts again */levelSeed=m?m.seed:Math.floor(Math.random()*1e9);w.arena=m?m.arena:depth>=2||Math.random()<.5;w.pt=m?m.pt:depth==1||depth==eco.gate||depth%3==0||Math.random()<.55?1:0;genDungeon(levelSeed,depth,w.arena,w.pt);eco.stats.deep=Math.max(eco.stats.deep,depth);placeLoot(depth);if(Math.random()<.55)hideShady();populate(depth);w.mobs=enemies.length;w.mimT=Math.random()<.1+depth*.03?70+rnd(170):0;}
+    inkBack(id);w.mesh=buildMesh();});return w;}
 // put this screen in a world
 function setView(w){if(CW)stash(CW);const nw=w!==VW;VW=w;load(w);w.fx=fx=[];w.texts=texts=[];if(GL&&w.mesh)GL.upload(w.mesh);if(nw)fade=1;closePanel();if(invOpen)toggleInv(false);}
 // stand a hero at the way in of the loaded world
@@ -2774,16 +2832,17 @@ function go(hs,id){moves.push([hs,id]);}
 function flushMoves(){while(moves.length){const[hs,id]=moves.shift();if(state!='play')return;const w=getWorld(id),home=id=='c';let mine=false;
   for(const h of hs){const from=worlds.get(h.wid);if(from&&from!==w)inWorld(from,()=>{for(const e of enemies)if(e.held===h)e.held=null;});if(from)from.left=t;h.wid=id;if(h===P)mine=true;}
   who();inWorld(w,()=>{who();hs.forEach((h,k)=>arrive(h,hs.length==1&&h.bot?k+1:k,home&&h._from!==undefined));
-    if(home){for(const h of hs){if(h.out&&h._from!==undefined&&(h.bot||humans()>1))lostOne(h);dropHeads(h,true);if(h.out)h.rez=0;h.out=0;h.ghost=0;h.downed=0;h.rev=0;h.phoenix=0;refreshHp(h);h.hp=h.maxHp;h.mp=h.maxMp;if(h.bot){if(!potCount(h,'hp'))stow(h,{t:'hp',n:1});if(h.cls.mp&&!potCount(h,'mp'))stow(h,{t:'mp',n:1});}}
+    if(home){for(const h of hs){gooseHome(h);if(h.out&&h.ghost&&!h.fresh)continue;/* only watching */dropHeads(h,true);if(h.out)h.rez=0;if(h.fresh)anew(h);h.sold=0;h.out=0;h.ghost=0;h.downed=0;h.rev=0;h.phoenix=0;refreshHp(h);h.hp=h.maxHp;h.mp=h.maxMp;if(h.bot){if(!potCount(h,'hp'))stow(h,{t:'hp',n:1});if(h.cls.mp&&!potCount(h,'mp'))stow(h,{t:'mp',n:1});}}
       refreshBoard();}
-    else{seedContracts();if(w.left&&t-w.left>45)restock(w);for(const h of hs){refreshHp(h);if(!h.bot)ev('banner','Depth '+depth,hidx(h));}}});
+    else{seedContracts();if(w.left&&t-w.left>45)restock(w);for(const h of hs){refreshHp(h);if(!h.bot)ev('banner','Depth '+depth,hidx(h));pieAt(h);}}});
   if(mine){setView(w);yaw=Math.atan2(P.fx,P.fz);look0=home?-.2:0;}
   if(mode=='host')for(const h of hs)if(h.ctl=='net')sendLvl(h);
+  for(const[k,q]of worlds)if(q.stale&&q!==VW&&!party.some(h=>h.wid===k))worlds.delete(k);
   who();ecoChanged();if(home)saveGame();}}
 // the ally's human: the one they set out with, or else whoever is alive nearby
 function leaderOf(b){const o=party[b.lead||0];if(o&&!o.bot&&o.wid===b.wid&&up(o))return o;let n=null,nd=1e9;for(const h of heroes)if(!h.bot&&up(h)){const d=dist(h,b);if(d<nd){nd=d;n=h;}}return n;}
-const pack=h=>{const alone=!party.some(o=>o!==h&&!o.bot&&o.wid===h.wid);return[h,...party.filter(b=>b.bot&&b.wid===h.wid&&(alone||party[b.lead||0]===h))];};
-function enterCrypt(h){for(const o of pack(h))o._from=1;go(pack(h),'d1');}
+const pack=h=>{const alone=!party.some(o=>o!==h&&!o.bot&&o.wid===h.wid);return[h,...party.filter(b=>b.bot&&!b.out&&b.wid===h.wid&&(alone||party[b.lead||0]===h))];};
+function enterCrypt(h){for(const o of pack(h))o._from=1;pieGo(h);go(pack(h),'d1');}
 const goHome=h=>go(pack(h),'c'),goDown=h=>go(pack(h),'d'+(depth+1));
 
 // ---------- filling a depth ----------
@@ -2809,6 +2868,7 @@ function placeLoot(d){const S=spots(),sc=rich(),at=(a,fn)=>{const i=pickSpot(a);
 function seedContracts(){const S=spots(),d=depth;if(!CW.seeded)CW.seeded=new Set();
   for(const c of eco.contracts){if(ready(c)||CW.seeded.has(c.id))continue;
     if(c.t=='find'&&c.depth==d){let far=-1,fd=-1;for(const i of S.de.concat(S.rm))if(!used.has(i)&&S.D[i]>fd){fd=S.D[i];far=i;}if(far>=0){used.add(far);addPick('lost',far,{n:c.title,cid:c.id});CW.seeded.add(c.id);}}
+    if(c.t=='goose'&&c.depth==d&&!party.some(h=>h.pet)&&![...worlds.values()].some(w=>(w===CW?pickups:w.pickups).some(p=>p.k=='goose'))){const f=S.de.concat(S.rm).filter(i=>S.D[i]>=12&&!used.has(i)).sort((a,b)=>S.D[b]-S.D[a]),i=f[rnd(Math.max(1,f.length>>1))];if(i!=null){used.add(i);addPick('goose',i,{n:'Goose',cid:c.id});CW.seeded.add(c.id);}}
     if(c.t=='collect'&&c.item=='lily'&&d>=c.depth){for(let k=0;k<c.need-c.have+2;k++){const i=pickSpot(Math.random()<.5?S.cor:S.de);if(i>=0)addPick('lily',i,{cid:c.id});}CW.seeded.add(c.id);}
     if(c.t=='cull'&&d>=c.depth){const c2=S.cor.concat(S.de,S.rm).filter(i=>S.D[i]>=10);const have=enemies.filter(e=>e.kind==c.kind).length;for(let k=have;k<c.need-c.have+1&&c2.length;k++){const p=pc(c2[rnd(c2.length)]);spawnAt(p.x,p.z,c.kind,lvAt(d),-1,false);if(c.kind=='rat')break;}CW.seeded.add(c.id);}
     if(c.t=='slay'&&c.depth==d){const r=L.arena||L.rooms.filter(r=>r.type!='foyer'&&!r.lock).sort((a,b)=>b.w*b.h-a.w*a.h)[0];if(!r||enemies.some(e=>e.boss&&e.aggro))continue;enemies=enemies.filter(e=>!(e.boss||e.minion));spawnBoss(r,c);CW.seeded.add(c.id);}}}
@@ -2857,19 +2917,29 @@ function wakeBoss(){const bs=enemies.filter(e=>e.boss&&!e.aggro);if(!bs.length)r
   ev('banner',bossName(bs[0].bk,depth),-1);ev('bump',.5,-1);}
 
 // ---------- the dead watch. They go where the friend they are watching goes, and can be raised there ----------
-function follow(h,o){if(!h.out||!o||o===h||!up(o)||o.wid=='c')return;if(o.wid!==h.wid){h.ghost=1;go([h],o.wid);}}
-// a death below: what was carried for the business spills where they fell, to be fetched by whoever dares
-function onOut(h){h.outAt=t;h.eaten=0;h.ghost=0;
-  h.inv.forEach((o,i)=>{if(o&&(o.t=='r'||o.t=='gold'||o.t=='u')){spawnItem(h.x,h.z,o.t,o.c,o.wi,0,o.n);h.inv[i]=null;}});
-  for(;h.keys>0;h.keys--)spawnItem(h.x,h.z,'key');
+function follow(h,o){if(!h.out||!o||o===h||!up(o)||h.fresh)return;if(o.wid!==h.wid){h.ghost=1;go([h],o.wid);}}
+// a death below: everything they had is left where they fell, for whoever dares to fetch it. It remembers whose it was
+function onOut(h){h.outAt=t;h.eaten=0;h.ghost=0;if(h.pet){h.pet=0;const c=gooseOf();if(c){dropAt('goose',h,{n:'Goose',cid:c.id},2);ev('snd','honk',r2(h.x),r2(h.z),1.4);}}
+  const i=hidx(h),lay=(o,w)=>{if(!o)return;const q=spawnItem(h.x,h.z,o.t,o.c,o.wi,o.lv,o.n,undefined,1.5);q.ow=i;q.os=w;};
+  h.inv.forEach((o,k)=>lay(o,String(k)));lay(h.arm,'a');lay(h.sp,'s');h.inv.fill(null);h.arm=h.sp=null;for(;h.keys>0;h.keys--)spawnItem(h.x,h.z,'key');
   // the head rolls free; carried to the circle, it is enough to bring them back
-  spawnItem(h.x,h.z,'head',h.key,hidx(h),0,1,undefined,1.6);h.lit=0;syncGear(h);}
-function dropHeads(h,all){const k=hidx(h),f=()=>{items=items.filter(o=>!(o.t=='head'&&o.wi===k));};if(all)for(const w of[...worlds.values()])inWorld(w,f);else f();for(const o of party)if(o.inv.some(q=>q&&q.t=='head'&&q.wi===k)){o.inv=o.inv.map(q=>q&&q.t=='head'&&q.wi===k?null:q);syncGear(o);}}
-const raise=o=>{o.ghost=0;o.rez=0;if(o.out)dropHeads(o);o.out=0;o.downed=0;o.rev=0;};
+  spawnItem(h.x,h.z,'head',h.key,i,0,1,undefined,1.6);h.lit=0;h.sel=0;syncGear(h);refreshHp(h);}
+// back on their feet, they gather up what was theirs by walking over it, each thing to its old place
+function regain(h){const i=hidx(h);for(const it of items){if(it.ow!==i||Math.hypot(it.x-h.x,it.z-h.z)>1.25)continue;const o={t:it.t,c:it.c,wi:it.wi,lv:it.lv||0,n:it.n||1},k=+it.os;
+    if(it.os=='a'&&!h.arm)h.arm=o;else if(it.os=='s'&&!h.sp)h.sp=o;else if(k>=0&&!h.inv[k])h.inv[k]=o;else{const l=stow(h,o);if(l>0){it.n=l;delete it.ow;continue;}}it.gone=1;ev('act',i,'interact');}
+  if(items.some(q=>q.gone)){items=items.filter(q=>!q.gone);syncGear(h);refreshHp(h);if(invOpen&&h===P)renderInv();}}
+const isDead=h=>h.out&&(h.wid!='c'||h.ghost),nobody=()=>!party.some(h=>!h.bot&&!isDead(h));
+// the quota is met: all the dead wake at the surface with what a newcomer has, and nothing more
+function dawn(){for(const h of party)if(isDead(h)){h.fresh=1;go([h],'c');}}
+function anew(h){const n=mkHero(h.key,h.ctl,h.name);for(const k of['inv','arm','sp','up','sel','keys','fuel'])h[k]=n[k];h.fresh=h.lit=h.pet=h.ab=0;h.tomeT={};h._from=undefined;syncGear(h);ev('flag',hidx(h),'Thou art risen, to begin anew');}
+// no player is left alive to pay it. The night goes by, he lets it pass if he still will, and everybody starts over up above
+function passNight(){visitor=null;if(eco.grace>=GRACES){fired();return;}eco.grace++;dawn();for(const h of party)if(h.bot&&!h.out&&h.wid!='c')go([h],'c');newDay();}
+function dropHeads(h,all){const k=hidx(h),f=()=>{items=items.filter(o=>!(o.t=='head'&&o.wi===k));};if(all)for(const w of[...worlds.values()])inWorld(w,f);else f();if(eco.chest.some(q=>q&&q.t=='head'&&q.wi===k))eco.chest=eco.chest.map(q=>q&&q.t=='head'&&q.wi===k?null:q);for(const o of party)if(o.inv.some(q=>q&&q.t=='head'&&q.wi===k)){o.inv=o.inv.map(q=>q&&q.t=='head'&&q.wi===k?null:q);syncGear(o);}}
+const raise=o=>{o.ghost=0;o.rez=0;o.sold=0;if(o.out)dropHeads(o,true);o.out=0;o.downed=0;o.rev=0;};
 
 function mkHero(k,ctl,name){const c=CLASSES[k],bot=ctl=='bot';
   return{key:k,cls:c,ctl,bot,name:name||'',wid:'c',lead:0,sp:ownSp(k),rez:0,arm:null,lit:0,sel:0,ghost:0,eaten:0,x:0,z:0,y:0,hp:c.hp,maxHp:c.hp,mp:c.mp,maxMp:c.mp,cd:0,fx:0,fz:1,hurt:0,walk:0,ward:0,downed:0,out:0,rev:0,atk:0,atkT:.2,glow:0,phoenix:0,push:0,slowT:0,slowM:1,stuck:0,
-         side:Math.random()<.5?1:-1,ab:0,abBank:0,w:0,wl:0,a:-1,al:0,inv:[{t:'w',c:k,wi:0,lv:0,n:1},{t:'hp',n:bot?1:2},bot?null:{t:'gold',n:30},c.mp?{t:'mp',n:bot?1:2}:null,null,null],inp:null,inpT:-9,tx:0,tz:0,keys:0,fuel:1,up:{dmg:1,hp:0,spd:1,def:0}};}
+         side:Math.random()<.5?1:-1,ab:0,abBank:0,w:0,wl:0,a:-1,al:0,inv:[{t:'w',c:k,wi:0,lv:0,n:1},{t:'hp',n:bot?1:2},bot?null:{t:'gold',n:30},c.mp?{t:'mp',n:bot?1:2}:null,...Array(INV-4).fill(null)],inp:null,inpT:-9,tx:0,tz:0,keys:0,fuel:1,up:{dmg:1,hp:0,spd:1,def:0}};}
 // roster: [{key,ctl,name,pid,inv,arm}]; ctl is 'local', 'net', 'bot' or (on clients) 'remote'
 function beginPlay(roster,idx){
   party=roster.map(r=>{const h=mkHero(r.key,r.ctl,r.name);h.pid=r.pid;if(r.inv)h.inv=Array.from({length:INV},(_,i)=>r.inv[i]?{n:1,...r.inv[i]}:null);if(r.arm)h.arm=r.arm;if(r.lit)h.lit=r.lit;if(r.up)h.up=r.up;if(r.keys)h.keys=r.keys;if(r.sp!==undefined)h.sp=r.sp||null;if(r.sel!=null)h.sel=r.sel;return h;});
@@ -2880,18 +2950,21 @@ function beginPlay(roster,idx){
 const anyClass=()=>ORDER[rnd(4)];
 function startSolo(k,save){
   k=k||anyClass();
-  dropScene();mode='solo';eco=save?save.eco:newEco();dayT=save?save.dayT||0:0;
+  dropScene();mode='solo';if(save){const e=save.eco;e.chest=Array.from({length:Math.max(CHN,(e.chest||[]).length)},(_,i)=>(e.chest||[])[i]||null);}eco=save?save.eco:newEco();marks=save?loadMarks():{};inkDirty=!save;dayT=save?save.dayT||0:0;
   const roster=save&&save.heroes?save.heroes.map((h,i)=>({key:h.k,ctl:i==0?'local':'bot',inv:h.inv,arm:h.arm,lit:h.lit,up:h.up,keys:h.keys,sp:h.sp,sel:h.sel})):[{key:k,ctl:'local'},...ORDER.filter(o=>o!=k).map(o=>({key:o,ctl:'bot'}))];
   beginPlay(roster,0);firstDue();
-  if(save&&save.w&&save.heroes[0].at){getWorld('c');const w=unpackWorld(save.w);party.forEach((h,i)=>{const s=save.heroes[i],a=s.at;h.rez=s.rez||0;h.ab=s.ab||0;if(a){h.wid=w.id;h.lx=undefined;[h.x,h.z,h.hp,h.mp,h.out,h.downed,h.ghost,h.fx,h.fz]=a;if(a[9])h._from=1;}});
-    inWorld(w,()=>{who();for(const h of heroes){const hp=h.hp;refreshHp(h);h.hp=Math.min(hp,h.maxHp);h.y=floorH(h.x,h.z);h.outAt=t;}});inWorld(worlds.get('c'),()=>{who();heroes.forEach((h,k)=>arrive(h,k+1));});setView(w);yaw=Math.atan2(P.fx,P.fz);look0=0;who();banner('Depth '+w.depth);requestFS();return;}
-  go(party.slice(),'c');flushMoves();if(save)party.forEach((h,i)=>h.rez=(save.heroes[i]||{}).rez||0);requestFS();
+  const ws=save?save.ws||(save.w?[save.w]:[]):[],home=[];if(ws.length)getWorld('c');for(const q of ws)unpackWorld(q);
+  party.forEach((h,i)=>{const s=save&&save.heroes[i],a=s&&s.at;if(!s){home.push(h);return;}h.rez=s.rez||0;h.pet=s.pet||0;h.sold=s.sold||0;h.ab=s.ab||0;const w=a&&worlds.get(a[10]||ws[0].id);if(!w){home.push(h);return;}h.wid=w.id;h.lx=undefined;[h.x,h.z,h.hp,h.mp,h.out,h.downed,h.ghost,h.fx,h.fz]=a;if(a[9])h._from=1;});
+  for(const w of worlds.values())inWorld(w,()=>{who();for(const h of heroes)if(!home.includes(h)){const hp=h.hp;refreshHp(h);h.hp=Math.min(hp,h.maxHp);h.y=floorH(h.x,h.z);h.outAt=t;}});
+  if(home.includes(P)){const z=party.map(h=>h.rez);go(home,'c');flushMoves();party.forEach((h,i)=>h.rez=z[i]);}
+  else{inWorld(getWorld('c'),()=>{who();home.forEach((h,k)=>arrive(h,k+1));});setView(worlds.get(P.wid));yaw=Math.atan2(P.fx,P.fz);look0=0;who();if(place!='castle')banner('Depth '+depth);}
+  requestFS();
 }
 // the first bill is reckoned once it is known how many are paying
 function firstDue(){visitor=null;specI=-1;inkS=-1;if(eco.day==1&&!eco.tax.paid)eco.tax.quota=quotaOf(1);}
 function requestFS(){try{document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});}catch(e){}}
 let bT;function banner(s){const b=$('banner');b.textContent=s;b.style.opacity=1;clearTimeout(bT);bT=setTimeout(()=>b.style.opacity=0,1900);}
-function hidePlay(){['hud','invBtn','hotbar','flag','inv','boss','panel','dead'].forEach(i=>$(i).classList.add('hidden'));}
+function hidePlay(){document.body.classList.remove('isdead','drawing');['hud','invBtn','hotbar','flag','inv','boss','panel','dead'].forEach(i=>$(i).classList.add('hidden'));}
 function showFired(){
   state='end';releaseSticks();closePanel();hidePlay();
   $('endT').textContent="You're fired";$('endS').textContent=`Day ${eco.day} · Depth ${eco.stats.deep}`;
@@ -2908,7 +2981,7 @@ function buyTome(h,k){const s=L.shady;if(!s||!up(h)||Math.hypot(s.x-h.x,s.z-h.z)
 const GATE_T=3.4;
 function bloodGate(h){const p=L.portal,i=hidx(h);if(!p||Math.hypot(p.x-h.x,p.z-h.z)>4.2)return;
   if(!p.on){const c=Math.round(h.maxHp*.35);if(h.hp<=c+1){ev('flag',i,'Not enough blood');return;}h.hp-=c;h.hurt=.25;p.on=1;p.t=0;ev('act',i,'interact');ev('bump',.5,i);ev('sparks',r2(p.x),r2(p.z),.8,'#a00c14',30,1.6);say(h.x,h.z,'-'+c,'#ff5040',2.2,1);ev('snd','chant',r2(p.x),r2(p.z),1.6);
-    if(depth>1&&depth>eco.gate)eco.gate=depth;ecoChanged();return;}
+    if(!h.bot)deed('blood');if(depth>1&&depth>eco.gate)eco.gate=depth;ecoChanged();return;}
   if(p.t<GATE_T)return;const to=depth==1?eco.gate:1;if(!to||to==depth){ev('flag',i,'It leads nowhere yet');return;}
   ev('riteEnd',r2(p.x),r2(p.z),-1);const g=pack(h);for(const o of g)o._gate=1;go(g,'d'+to);}
 // ---------- the one who watches. You see it for an instant, at the edge of the light, and it is gone. For minutes ----------
@@ -2940,22 +3013,46 @@ function mimicThink(e,dt){const c=heroes.filter(h=>!h.bot&&up(h));if(!c.length){
   if(e.mim<2.2){e.fx=(h.x-e.x)/(d||1);e.fz=(h.z-e.z)/(d||1);}if(e.mim<=0)unmask(e);}
 function unmask(e){e.mim=0;e.act='';e.aggro=true;e.cd=0;e.sp1=0;ev('snd','shriek',r2(e.x),r2(e.z),1.5);ev('snd','stinger',null,null,.8);ev('sparks',r2(e.x),r2(e.z),1.3,'#b070ff',18,3);if(e.tg&&up(e.tg)&&dist(e,e.tg)<2.6)hurtHero(e.tg,e.dmg*1.4,e);}
 // ---------- marks on the walls ----------
-let inkS=-1,inkP=null,inkQ=[],inkT=0;
+// With a bottle out the view is held still and the whole screen is something to draw on: every wall and floor in sight
+let inkS=-1,inkP=null,inkQ=[],inkT=0,inkId=null,inkX=0,inkY=0;
 const inkIn=()=>P&&inkS>=0&&P.inv[inkS]&&P.inv[inkS].t=='ink'?P.inv[inkS]:null;
+function inkOut(s){if(s<0||!P||!up(P)||P.eaten){inkEnd();inkS=-1;inkId=null;}else{releaseSticks();inkS=s;showFlag('Draw upon any wall or floor');}inkBar();}
+// what was drawn, by depth, with what it takes to grow the same walls again. Kept for as long as the run is
+let marks={},inkDirty=false;
+function inkBack(id){const m=marks[id];if(m){L.ink=m.ink;L.inkD=1;}}
+const nrmOf=a=>a==999?[0,0]:[Math.round(Math.sin(a/100)*1000)/1000,Math.round(Math.cos(a/100)*1000)/1000];
+function saveMarks(){if(!inkDirty)return;inkDirty=false;const o={};let n=0;for(const id in marks){const m=marks[id];o[id]=[m.seed,m.arena?1:0,m.pt,m.ink.map(s=>{const q=[s.c];for(const p of s.p){if(!p)q.push(null);else q.push(Math.round(p[0]*100),Math.round(p[1]*100),Math.round(p[2]*100),p[3]||p[4]?Math.round(Math.atan2(p[3],p[4])*100):999);n++;}return q;})];}
+  // a phone gives a page only so much room: past about 60,000 points the very oldest go unsaved
+  for(const id in o)while(n>60000&&o[id][3].length>1)n-=o[id][3].shift().length>>2;store.set('bc_ink',JSON.stringify(o));}
+function loadMarks(){const m={};try{const o=JSON.parse(store.get('bc_ink')||'{}');for(const id in o){const[seed,ar,pt,l]=o[id];m[id]={seed,arena:!!ar,pt,ink:l.map(q=>{const p=[];for(let i=1;i<q.length;){if(q[i]===null){p.push(0);i++;continue;}p.push([q[i]/100,q[i+1]/100,q[i+2]/100,...nrmOf(q[i+3])]);i+=4;}return{c:q[0],p};})};}}catch(e){}return m;}
 // where a point on the screen meets stone: walked out along the line of sight, then brought back to the surface
-function inkRay(sx,sy){const vx=(sx-W/2)/F,vy=(H/2-sy)/F,R=cam.R,U=cam.U,D=cam.D,d=[0,1,2].map(i=>D[i]+R[i]*vx+U[i]*vy),l=Math.hypot(...d),q=d.map(v=>v/l);let a=.1,x=0,y=0,z=0;const inn=s=>{x=CXp+q[0]*s;y=CYp+q[1]*s;z=CZp+q[2]*s;return solidAt(x,z);};
-  for(;a<5;a+=.05){if(inn(a))break;if(y<floorH(x,z)||y>floorH(x,z)+(L.open?WALLH:L.CH[tileOf(x,z)]||CORH))return null;}if(a>=5)return null;let lo=a-.05,hi=a;for(let k=0;k<9;k++){const m=(lo+hi)/2;inn(m)?hi=m:lo=m;}inn(hi);const i=tileOf(x,z);inn(lo);const j=tileOf(x,z);let n;
+const INK_FAR=15;
+function inkRay(sx,sy){const vx=(sx-W/2)/F,vy=(H/2-sy)/F,R=cam.R,U=cam.U,D=cam.D,d=[0,1,2].map(i=>D[i]+R[i]*vx+U[i]*vy),l=Math.hypot(...d),q=d.map(v=>v/l),f=v=>Math.round(v*1000)/1000;let a=.1,x=0,y=0,z=0;const at=s=>{x=CXp+q[0]*s;y=CYp+q[1]*s;z=CZp+q[2]*s;},inn=s=>{at(s);return solidAt(x,z);},low=s=>{at(s);return y<floorH(x,z);};let flo=false;
+  for(;a<INK_FAR;a+=.05){if(inn(a))break;const g=floorH(x,z);if(y<g){flo=true;break;}if(y>g+(L.open?WALLH:L.CH[tileOf(x,z)]||CORH))return null;}if(a>=INK_FAR)return null;let lo=a-.05,hi=a;
+  if(flo){for(let k=0;k<9;k++){const m=(lo+hi)/2;low(m)?hi=m:lo=m;}at(lo);const g=floorH(x,z);if(Math.abs(g-y)<.12)return[f(x),f(g),f(z),0,0];
+    // the riser of a step
+    return[f(x),f(y),f(z),...(Math.abs(q[0])>Math.abs(q[2])?[-Math.sign(q[0]),0]:[0,-Math.sign(q[2])])];}
+  for(let k=0;k<9;k++){const m=(lo+hi)/2;inn(m)?hi=m:lo=m;}inn(hi);const i=tileOf(x,z);inn(lo);const j=tileOf(x,z);let n;
   if(i>=0&&L.T[i]==DIAG&&i===j){const p=diagTri(i),e=[p[2][0]-p[0][0],p[2][1]-p[0][1]],k=Math.hypot(...e);n=[-e[1]/k,e[0]/k];if(n[0]*q[0]+n[1]*q[2]>0)n=n.map(v=>-v);}
-  else{const w=L.w;inn(hi);const tx=Math.floor(x/TS),tz=Math.floor(z/TS);inn(lo);const ux=Math.floor(x/TS),uz=Math.floor(z/TS);n=tx!=ux&&(tz==uz||Math.abs(q[0])>Math.abs(q[2]))?[-Math.sign(tx-ux),0]:[0,-Math.sign(tz-uz)];}
-  const f=v=>Math.round(v*1000)/1000;return[f(x),f(y),f(z),f(n[0]),f(n[1])];}
-function inkMove(sx,sy,dot){if(!inkIn()){inkS=-1;return;}const p=inkRay(sx,sy);if(!p){inkP=null;return;}
-  if(dot){inkQ.push(p,[p[0]+p[4]*.03,p[1]+.02,p[2]-p[3]*.03,p[3],p[4]],0);inkFlush();return;}
-  const o=inkP;if(o&&(o[3]!=p[3]||o[4]!=p[4]||Math.hypot(o[0]-p[0],o[1]-p[1],o[2]-p[2])>1.6)){inkQ.push(0);inkQ.push(p);inkP=p;return;}
-  if(!o){inkQ.push(p);inkP=p;return;}if(Math.hypot(o[0]-p[0],o[1]-p[1],o[2]-p[2])<.03)return;inkQ.push(p);inkP=p;if(performance.now()-inkT>80)inkFlush();}
-function inkEnd(){inkFlush();inkP=null;}
+  else{inn(hi);const tx=Math.floor(x/TS),tz=Math.floor(z/TS);inn(lo);const ux=Math.floor(x/TS),uz=Math.floor(z/TS);n=tx!=ux&&(tz==uz||Math.abs(q[0])>Math.abs(q[2]))?[-Math.sign(tx-ux),0]:[0,-Math.sign(tz-uz)];}
+  return[f(x),f(y),f(z),f(n[0]),f(n[1])];}
+function inkDown(sx,sy){inkP=null;inkX=sx;inkY=sy;inkMove(sx,sy);}
+// a quick finger skips across the glass: fill in what lay between, so the line follows the stone
+function inkTo(sx,sy){const n=Math.min(40,Math.max(1,Math.ceil(Math.hypot(sx-inkX,sy-inkY)/7))),x0=inkX,y0=inkY;for(let k=1;k<=n;k++)inkMove(x0+(sx-x0)*k/n,y0+(sy-y0)*k/n);inkX=sx;inkY=sy;}
+function inkDot(sx,sy){const p=inkRay(sx,sy);if(!p||!inkIn())return;inkP=null;inkQ=[p,p[3]||p[4]?[p[0]+p[4]*.03,p[1]+.02,p[2]-p[3]*.03,p[3],p[4]]:[p[0]+.03,p[1],p[2]+.02,0,0],0];inkFlush();}
+function inkMove(sx,sy){if(!inkIn())return;const p=inkRay(sx,sy);if(!p){if(inkP)inkQ.push(0);inkP=null;return;}
+  const o=inkP;if(!o){inkQ.push(p);inkP=p;return;}const g=Math.hypot(o[0]-p[0],o[1]-p[1],o[2]-p[2]);
+  if(Math.hypot(o[3]-p[3],o[4]-p[4])>.01||g>2){inkQ.push(0,p);inkP=p;return;}
+  if(g<.045)return;inkQ.push(p);inkP=p;if(performance.now()-inkT>70||inkQ.length>300)inkFlush();}
+function inkEnd(){inkFlush();inkP=null;inkQ=[];}
 function inkFlush(){inkT=performance.now();if(inkQ.filter(Boolean).length<2){if(!inkP)inkQ=[];return;}act('ink',{s:inkS,p:inkQ});const l=inkQ[inkQ.length-1];inkQ=l&&inkP?[l]:[];}
-function drawInk(h,s,p){const o=h.inv[s];if(!o||o.t!='ink'||!up(h)||!Array.isArray(p)||p.length>400)return;let len=0,a=null;const q=[];for(const v of p){if(!v){q.push(0);a=null;continue;}if(!Array.isArray(v)||v.length!=5||!v.every(Number.isFinite)||Math.hypot(v[0]-h.x,v[2]-h.z)>9)return;if(a)len+=Math.hypot(a[0]-v[0],a[1]-v[1],a[2]-v[2]);a=v;q.push(v);}
-  if(len>30)return;o.wi=fuelOf(o)-len/INK_LEN*100;ev('ink',+o.c||0,q);if(o.wi<=0){h.inv[s]=null;ev('flag',hidx(h),'Empty');syncGear(h);}else if(o.wi<1)o.wi=1;}
+function drawInk(h,s,p){const o=h.inv[s];if(!o||o.t!='ink'||!up(h)||!Array.isArray(p)||p.length>900)return;let len=0,a=null;const q=[];for(const v of p){if(!v){q.push(0);a=null;continue;}if(!Array.isArray(v)||v.length!=5||!v.every(Number.isFinite)||Math.hypot(v[0]-h.x,v[2]-h.z)>INK_FAR+2)return;if(a)len+=Math.hypot(a[0]-v[0],a[1]-v[1],a[2]-v[2]);a=v;q.push(v);}
+  if(len>120)return;if(!marks[CW.id]){L.ink=L.ink||[];marks[CW.id]={seed:levelSeed,arena:CW.arena,pt:CW.pt||0,ink:L.ink};}inkDirty=true;o.wi=fuelOf(o)-len/INK_LEN*100;ev('ink',+o.c||0,q);if(!h.bot)deedInk(len);if(o.wi<=0){h.inv[s]=null;ev('flag',hidx(h),'The bottle is empty');syncGear(h);}else if(o.wi<1)o.wi=1;}
+// the strip along the top while drawing: every bottle you carry, what is left, and the way out
+let inkSig='';
+function inkBar(){const o=inkIn(),on=!!o;if(document.body.classList.contains('drawing')!==on)document.body.classList.toggle('drawing',on);if(!on){inkSig='';return;}const l=P.inv.map((q,i)=>q&&q.t=='ink'?[i,q]:null).filter(Boolean),sig=inkS+'|'+l.map(([i,q])=>i+':'+q.c+':'+Math.ceil(fuelOf(q)/2)).join();if(sig===inkSig)return;inkSig=sig;
+  $('inkB').innerHTML=l.map(([i,q])=>`<button class="dye${i===inkS?' on':''}" data-i="${i}" aria-label="${INKS[+q.c||0].n}"><i style="background:${INKS[+q.c||0].c}"></i><u style="width:${fuelOf(q)}%"></u></button>`).join('')+'<button class="big2" id="inkX">Done</button>';}
+$('inkB').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();const b=e.target.closest('button');if(!b)return;inkEnd();inkId=null;if(b.id=='inkX')inkOut(-1);else{inkS=+b.dataset.i;inkBar();}});
 // ---------- cosmetic events: run here, and on the host also sent to every client ----------
 function sparksFx(x,z,y,col,n,sp){const ps=[],b=gy(x,z);for(let i=0;i<n;i++){const a=Math.random()*7,v=sp*(.5+Math.random());ps.push({x,y:y+b,z,vx:Math.cos(a)*v,vy:1+Math.random()*sp,vz:Math.sin(a)*v,c:col,w:2,f:b});}fx.push({k:'parts',ps,t:.45,T:.45});}
 function bonesFx(x,z,n=7,big=1){const ps=[],b=gy(x,z);for(let i=0;i<n;i++){const a=Math.random()*7,v=(1+Math.random()*2.5)*big;ps.push({x,y:b+(.6+Math.random()*1.1)*big,z,vx:Math.cos(a)*v,vy:1.5+Math.random()*3*big,vz:Math.sin(a)*v,c:'#d6cdb6',w:3,bone:1,f:b});}fx.push({k:'parts',ps,t:1.3,T:1.3});}
@@ -3011,7 +3108,7 @@ const FXF={
   riteEnd:(x,z,k)=>{const c=k<0?[1,.12,.1]:TOMES[k].c,hx='#'+c.map(v=>Math.round(120+v*135).toString(16).padStart(2,'0')).join('');fx.push({k:'burst',x,z,y:gy(x,z),c,t:1.1,T:1.1});for(let j=0;j<4;j++)sparksFx(x,z,.3+j*.5,hx,14,3.5);bump(.4);SFX.play('risen',x,z,1.2);},
   downed:who=>{if(who===myIdx)releaseSticks();},
   visit:i=>{if(i===myIdx&&here())openPanel('visit');},
-  ink:(c,p)=>{if(!L)return;(L.ink=L.ink||[]).push({c,p});L.inkD=1;while(L.ink.length>900)L.ink.shift();},
+  ink:(c,p)=>{if(!L)return;(L.ink=L.ink||[]).push({c,p});},
   npcDie:i=>{const n=L&&L.npcs[i];if(!n)return;n.dead=1;sparksFx(n.x,n.z,.8,'#8a1010',16,2.4);fx.push({k:'puff',x:n.x,z:n.z,y:.8,t:.4});},
   npcBack:i=>{const n=L&&L.npcs[i];if(!n)return;n.dead=0;fx.push({k:'puff',x:n.x,z:n.z,y:.8,t:.4});sparksFx(n.x,n.z,1,'#e8c870',10,1.5);},
   wizGlare:T=>{const n=L&&L.npcs.find(q=>q.k=='wiz');if(n)n.glare=T;},
@@ -3090,7 +3187,7 @@ let hs=0;on('sparks',(x,z,y,c,n)=>{if(t-hs>.07&&(c=='#efe6d8'||c=='#ffd060')){hs
 // Everybody sees it, wherever they are, and the whole game holds its breath meanwhile
 let scene=null,scenePend=null;
 const SC_A=3.9,SC_T=9.2;
-FXF.scene=(h0,q,off)=>{scenePend={h0,q,off};};
+FXF.scene=(h0,q,was,now)=>{scenePend={h0,q,was,now};};
 function beginScene(){const s=scenePend;scenePend=null;if(!P||state!='play')return;closePanel();if(invOpen)toggleInv(false);releaseSticks();
   scene={...s,t:0,ch:s.h0,hand:s.h0,back:VW,yaw,look0,q_:[],step:0};
   let w=worlds.get('c');if(!w||!w.L){w=blank('c');inWorld(w,()=>{place='castle';genCastle();w.mesh=buildMesh();});}
@@ -3109,7 +3206,7 @@ function sceneCam(){const s=scene;if(s.t<SC_A){const u=Math.min(1,s.t/SC_A),k=u*
 const SC_X=13.5,SC_Z=11.2;
 function sceneWords(){const s=scene,b=Math.round(H*.12);ctx.fillStyle='#000';ctx.fillRect(0,0,W,b);ctx.fillRect(0,H-b,W,b);if(s.t<SC_A)return;const v=s.t-SC_A,line=(x,y,z,c,a)=>{if(a<=0)return;ctx.globalAlpha=Math.min(1,a);ctx.font=z+'px Forgore,Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(x,W/2,y);ctx.fillStyle=c;ctx.fillText(x,W/2,y);ctx.globalAlpha=1;},T='I will be back at midnight.',z=Math.round(Math.max(20,Math.min(34,H*.075)));
   line(T.slice(0,Math.max(0,Math.floor((v-.7)*24))),H-b-z*1.75,z,'#ead6b0',1);
-  line('New quota: '+s.q+' gold',H-b-z*.55,Math.round(z*.86),'#e8c870',(v-2.3)*2.5);if(s.off>0)line(s.off+'% less, for paying early',H-b*.36,Math.round(z*.62),'#9ad07a',(v-3)*2.5);}
+  line('New quota: '+s.q+' gold',H-b-z*.55,Math.round(z*.86),'#e8c870',(v-2.3)*2.5);if(s.now<s.was)line('For paying early, '+s.now+' and not '+s.was,H-b*.36,Math.round(z*.62),'#9ad07a',(v-3)*2.5);}
 // ---------- combat (runs on solo and host only) ----------
 function mostHurt(h,range){let b=null,br=1;for(const o of heroes){if(!up(o)||o.hp>=o.maxHp)continue;if(dist(o,h)>range)continue;const r=o.hp/o.maxHp;if(r<br){br=r;b=o;}}return b;}
 function healHero(o,amt,sx,sz,beam,src){
@@ -3125,13 +3222,14 @@ function hurtHero(h,n,att){
   if(inAura(h)){n*=.5;ev('sparks',r2(h.x),r2(h.z),1.3,'#ffe08a',4,1.5);}
   h.hp-=n;h.hurt=.25;if(!h.bot)ev('bump',.25,hidx(h));
   if(ar.jerk&&att&&!att.boss&&att.mark<4){att.mark=4;}
+  deedHurt(h);
   if(h.hp<=0&&h.phoenix>0){h.phoenix--;h.hp=h.maxHp*.5;say(h.x,h.z,'Phoenix!','#ffb060',2.4,1.2);ev('mend',r2(h.x),r2(h.z),hidx(h),0);ev('sparks',r2(h.x),r2(h.z),.5,'#ff9040',18,3);return;}
   if(h.hp<=0){h.hp=0;h.downed=DOWN_TIME;h.rev=0;h.atk=0;ev('downed',hidx(h));}
 }
 function wake(e){if(e.aggro)return;if(e.boss){wakeBoss();return;}e.aggro=true;e.lost=0;e.nap=0;ev('cry',KINDS.indexOf(e.kind),r2(e.x),r2(e.z));
   for(const o of enemies)if(!o.aggro&&!o.boss&&o!==e&&!(o.nap>0)&&dist(o,e)<9&&los(o.x,o.z,e.x,e.z))o.aggro=true;}
 function kill(e,h){
-  if(e.dead)return;e.dead=1;kills++;const sc=rich();if(e.held){e.held.eaten=0;e.held.lostT=20;}
+  if(e.dead)return;e.dead=1;kills++;deedKill(e,h||e._lh);const sc=rich();if(e.held){e.held.eaten=0;e.held.lostT=20;}
   if(e.boss){ev('bones',r2(e.x),r2(e.z),24,1.8);ev('bump',.7,-1);
     if(enemies.some(o=>o.boss&&!o.dead))return;
     {const ks=heroes.filter(h=>!h.bot).map(h=>h.key);dropGear(e.x,e.z,rollGear(.8,ks[rnd(ks.length)]||'','w'));}if(Math.random()<.5)dropGear(e.x,e.z,rollGear(.6,'','a'));spawnItem(e.x,e.z,'tome','',rnd(TOMES.length));for(const o of enemies)if(o.minion&&!o.dead)kill(o,null);
@@ -3158,7 +3256,7 @@ function grab(h,p){
   if(p.k=='chest'){ev('pick',p.id,1);const q={x:p.x+Math.sin(p.yaw||0)*.9,z:p.z+Math.cos(p.yaw||0)*.9};for(let k=0;k<(p.gold?3:1);k++)dropAt('gold',q,{v:Math.round((p.gold?9:5+Math.random()*6)*sc)},k+1);dropRare(q.x,q.z,p.gold?.45:depth>2?.03+depth*.012:0);
     if(p.gold||Math.random()<.24+depth*.07){const a=ARTS[rnd(ARTS.length)];dropRelic(p.x,p.z,a[0],a[1]*sc*(p.gold?1.1:.75));}openTreasure(p);return;}
   if(p.k=='gold'){const v=Math.round(p.v*(boon('jester')?1.25:1)),l=stow(h,{t:'gold',n:v});if(l){ev('flag',hidx(h),'Full');return;}eco.stats.earned+=v;p.v=v;}
-  ev('pick',p.id,0);
+  ev('pick',p.id,0);if(p.k=='goose'){h.pet=1;ev('snd','honk',r2(p.x),r2(p.z),1.5);ev('flag',hidx(h),'She followeth thee. Take her home');ecoChanged();return;}
   if(p.k=='gold')ev('flag',hidx(h),'+'+p.v+' gold');
   else{const c=eco.contracts.find(q=>q.id==p.cid);if(c)bump2(c);}
   ecoChanged();}
@@ -3180,7 +3278,7 @@ function strike(e,base,dx,dz,h,w,splash){
   if(h.key=='ranger'){e.mark=Math.max(e.mark,w.mark);}
   // the healer's bolts mend the most hurt ally on every hit, more when the target burns
   if(h.key=='healer'&&!blocked){const o=mostHurt(h,14);if(o)healHero(o,w.mend+(e.burn>0?d*w.burnHeal:0),e.x,e.z,1,h);}
-  e.hp-=d;haste(h,d);e.hit=.12;const kb=(blocked?1.5:e.stag>0?2:5)*(e.boss?.08:e.big?.2:1);if(e.held)e.grip=(e.grip||0)-d;e.vx=dx*kb;e.vz=dz*kb;
+  e._lh=h;e.hp-=d;haste(h,d);e.hit=.12;const kb=(blocked?1.5:e.stag>0?2:5)*(e.boss?.08:e.big?.2:1);if(e.held)e.grip=(e.grip||0)-d;e.vx=dx*kb;e.vz=dz*kb;
   const combo=!!tag;
   if(blocked){ev('sparks',r2(e.x-dx*.3),r2(e.z-dz*.3),1.1,'#d8c090',5,2);}
   else{say(e.x,e.z,Math.round(d)+'',combo?'#ffd060':'#e8ddd0',eh(e));ev('sparks',r2(e.x),r2(e.z),e.boss?1.6:1,combo?'#ffd060':'#efe6d8',combo?7:4,combo?3:2);if(combo)ev('bump',.12,hidx(h));}
@@ -3316,7 +3414,7 @@ function takeRelic(h,sc){
     for(const o of heroes){raise(o);o.maxHp=hpMax(o);o.hp=o.maxHp;o.phoenix++;ev('mend',r2(sc.x),r2(sc.z),hidx(o),1);}ev('banner',pick.map(b=>b.n).join(' · '),-1);}
 }
 // smash a pot, urn or barrel; it may drop a potion or, rarely, a weapon
-function smash(b){if(b.b)return;b.b=1;ev('smash',b.x,b.z,b.k);if(Math.random()<.02)spawnItem(b.x,b.z,'torch','',20+rnd(50));
+function smash(b){if(b.b)return;b.b=1;deed('smash');ev('smash',b.x,b.z,b.k);if(Math.random()<.02)spawnItem(b.x,b.z,'torch','',20+rnd(50));
   if(Math.random()<.11){gas.push({x:b.x,z:b.z,r:GAS_R,t:GAS_T,tick:.3});ev('gas',b.x,b.z);return;}
   // some hold lamp oil or blasting powder: a short fuse, then they blow (barrels most often)
   if(Math.random()<{pot:.06,urn:.08,barrel:.16}[b.k]){bombs.push({x:b.x,z:b.z,r:BOOM_R,t:BOOM_T,T:BOOM_T});ev('fuse',b.x,b.z);return;}
@@ -3359,10 +3457,10 @@ function useAbility(h,d){
     chains.push({h,x:tg.x,z:tg.z,delay:T,hop:0,hit:new Set(),broke:false,first:true,aim:tg.e});}
   else if(A.k!='aura'){if(!relicPower(h,A.k,am||face))return false;}
   else{h.mp=Math.max(0,h.mp-A.cost);auras.push({x:h.x,z:h.z,r:3.5,t:4,T:4});ev('act',hidx(h),'heal');ev('aura',r2(h.x),r2(h.z),3.5);}
-  h.ab=A.cd;return true;
+  h.spT=t;h.ab=A.cd;return true;
 }
 // ---- the ones that are only to be had for something rare ----
-const scorch=(e,n,h,c)=>{if(e.dead)return;if(e.mim>0)unmask(e);wake(e);if(e.kind=='hollow')e.fled=1;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));if(e.hp<=0)kill(e,h);};
+const scorch=(e,n,h,c)=>{e._lh=h;if(e.dead)return;if(e.mim>0)unmask(e);wake(e);if(e.kind=='hollow')e.fled=1;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));if(e.hp<=0)kill(e,h);};
 function relicPower(h,k,[fx0,fz0]){const x=r2(h.x),z=r2(h.z),i=hidx(h),pw=bless.dmg*upg(h).dmg*(boon('eye')?1.12:1),near=R=>enemies.filter(e=>!e.dead&&!(e.mim>0)&&Math.hypot(e.x-h.x,e.z-h.z)<R+e.r&&Math.abs(e.y-h.y)<2.5),no=()=>{if(!h.bot)ev('flag',i,'No target');return false;};abHit=true;
   try{if(k=='lull'){const l=near(10).filter(e=>!e.boss&&!e.held&&e.kind!='hollow');if(!l.length)return no();for(const e of l){e.aggro=false;e.nap=9;e.act='';e.wind=0;e.hx=e.x;e.hz=e.z;ev('sparks',r2(e.x),r2(e.z),1.4,'#ff9ac0',6,1);}ev('snd','music',x,z,1.8);ev('aura',x,z,10);}
   else if(k=='vanish'){h.shT=7;h.swT=Math.max(h.swT||0,7);ev('puff',x,z);sets.push({k:'music',x,z,y:h.y,t:7,nt:0});}
@@ -3443,28 +3541,32 @@ function useTool(h,s){const o=h.inv[s];if(h.eaten)return;
 function lureFor(e){let b=null,bd=24;for(const q of sets)if(q.k=='music'&&!e.big){const d=Math.hypot(q.x-e.x,q.z-e.z);if(d<bd){bd=d;b=q;}}return b;}
 function updateRites(dt){
   for(const q of sets){q.t-=dt;if(q.k=='hound')houndRun(q,dt);else if(q.k=='music'){q.nt-=dt;if(q.nt<=0){q.nt=4.4;ev('snd','music',q.x,q.z,1.6);for(const e of enemies)if(!e.boss&&!e.big&&!e.aggro&&!(e.nap>0)&&Math.hypot(q.x-e.x,q.z-e.z)<22)e.aggro=true;}}
-    else for(const e of enemies){if(e.dead||e.boss||e.kind=='hollow'||e.fly>.3||Math.hypot(e.x-q.x,e.z-q.z)>.7+e.r*.6)continue;q.t=0;const n=70+depth*18;wake(e);e.stag=e.big?2.5:5;if(e.held){e.held.eaten=0;e.held.lostT=20;e.held=null;e.goal=null;e.act='';e.cd=4;}e.hp-=n;e.hit=.15;ev('snd','spikes',q.x,q.z,1);say(e.x,e.z,String(n),'#ffd060',eh(e));ev('sparks',q.x,q.z,.3,'#a01818',10,2);if(e.hp<=0)kill(e,null);break;}}
+    else for(const e of enemies){if(e.dead||e.boss||e.kind=='hollow'||e.fly>.3||Math.hypot(e.x-q.x,e.z-q.z)>.7+e.r*.6)continue;q.t=0;const n=70+depth*18,hp0=e.hp;wake(e);e.stag=e.big?2.5:5;if(e.held){e.held.eaten=0;e.held.lostT=20;e.held=null;e.goal=null;e.act='';e.cd=4;}e.hp-=n;e.hit=.15;ev('snd','spikes',q.x,q.z,1);say(e.x,e.z,String(n),'#ffd060',eh(e));ev('sparks',q.x,q.z,.3,'#a01818',10,2);if(e.hp<=0){if(q.k=='snare')deed('trap');kill(e,null);}break;}}
   sets=sets.filter(q=>q.t>0);
   // a head set down in the middle of the circle begins it
-  if(L.ritual&&!rites.some(r=>r.k=='head')){const i=items.find(o=>o.t=='head'&&Math.hypot(o.x-L.ritual.x,o.z-L.ritual.z)<1.5);if(i){const h=party[i.wi];if(h&&h.out&&h.wid===CW.id){items=items.filter(o=>o!==i);rites.push({k:'head',who:i.wi,wi:1,x:L.ritual.x,z:L.ritual.z,t:5,T:5});ev('snd','chant',L.ritual.x,L.ritual.z,1.6);}}}
+  if(L.ritual&&!rites.some(r=>r.k=='head')){const i=items.find(o=>o.t=='head'&&Math.hypot(o.x-L.ritual.x,o.z-L.ritual.z)<1.5);if(i){const h=party[i.wi];if(h&&h.out&&!h.sold&&h.wid===CW.id){items=items.filter(o=>o!==i);rites.push({k:'head',who:i.wi,wi:1,x:L.ritual.x,z:L.ritual.z,t:5,T:5});ev('snd','chant',L.ritual.x,L.ritual.z,1.6);}}}
   for(const r of rites){r.t-=dt;if(r.t<=0)endRite(r);}rites=rites.filter(r=>r.t>0);}
 function layHead(h){const s=h.inv.findIndex(o=>o&&o.t=='head');if(s<0){ev('flag',hidx(h),'It wants a head');return;}const o=h.inv[s],w=party[o.wi];h.inv[s]=null;syncGear(h);if(!w||!w.out)return;items.push({id:++iid,x:r2(L.ritual.x),z:r2(L.ritual.z),y:L.ritual.y,t:'head',c:o.c,wi:o.wi,lv:0,n:1,t0:t,by:hidx(h)});ev('act',hidx(h),'interact');}
-const deadHere=h=>heroes.filter(o=>o.out&&o!==h).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)||dist(a,h)-dist(b,h))[0];
+const deadHere=h=>heroes.filter(o=>o.out&&!o.sold&&o!==h).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)||dist(a,h)-dist(b,h))[0];
 function readTome(h,s){const o=h.inv[s],k=o.wi;if(h.eaten||rites.some(r=>r.who===hidx(h)&&r.k=='tome'))return;if(place=='castle'&&(k<2||k>5)){ev('flag',hidx(h),'Not here');return;}if(k==1&&!deadHere(h)){ev('flag',hidx(h),'Nobody to raise');return;}
   // a wizard keeps the book. It has to cool for half a minute, and what it teaches for good sinks in half as far each time
   const wz=h.key=='wizard',rest=(h.tomeT||(h.tomeT={}))[k]-t;if(wz&&rest>0){ev('flag',hidx(h),'Ready in '+Math.ceil(rest)+'s');return;}
-  const p=clearLine(h.x,h.z,h.fx,h.fz,1.9,.3),n=o.lv||0;if(wz){h.tomeT[k]=t+30;if(k>1&&k<6)o.lv=Math.min(9,n+1);}else{h.inv[s]=null;syncGear(h);}rites.push({k:'tome',who:hidx(h),wi:k,rd:n,x:r2(p.x),z:r2(p.z),t:3.4,T:3.4});ev('act',hidx(h),'interact');ev('snd','chant',r2(p.x),r2(p.z),1.5);if(invOpen&&h===P)toggleInv(false);}
+  const p=clearLine(h.x,h.z,h.fx,h.fz,1.9,.3),n=o.lv||0;if(wz){h.tomeT[k]=t+30;if(k>1&&k<6)o.lv=Math.min(9,n+1);}else{h.inv[s]=null;syncGear(h);}rites.push({k:'tome',who:hidx(h),wi:k,rd:n,x:r2(p.x),z:r2(p.z),t:4,T:4});ev('act',hidx(h),'interact');ev('snd','chant',r2(p.x),r2(p.z),1.5);if(invOpen&&h===P)toggleInv(false);}
+const TOME_R=2.4;
 function endRite(r){const h=party[r.who];ev('riteEnd',r.x,r.z,r.wi);
   if(r.k=='head'||r.k=='heal'){if(h&&h.out&&h.wid===CW.id)raiseAt(h,r.x,r.z);return;}
-  if(!h||h.wid!==CW.id)return;const u=upg(h),k=r.wi,m=Math.pow(.5,r.rd||0),cast=(R,fn)=>{for(const e of enemies)if(!e.dead&&Math.hypot(e.x-r.x,e.z-r.z)<R)fn(e);};
-  if(k==0){if(up(h))goHome(h);}
-  else if(k==1){const o=deadHere(h);if(o)raiseAt(o,r.x,r.z);}
-  else if(k==2)u.dmg*=1+.15*m;else if(k==3){const n=Math.round(25*m);u.hp+=n;refreshHp(h);h.hp=Math.min(h.maxHp,h.hp+n);}else if(k==4)u.spd*=1+.08*m;else if(k==5)u.def=1-(1-u.def)*(1-.1*m);
+  if(!h||h.wid!==CW.id)return;const k=r.wi,m=Math.pow(.5,r.rd||0),cast=(R,fn)=>{for(const e of enemies)if(!e.dead&&Math.hypot(e.x-r.x,e.z-r.z)<R)fn(e);};
+  // whoever stands in the circle when the reading ends shares in it, along with whoever read
+  const ring=heroes.filter(o=>up(o)&&!o.eaten&&(o===h||Math.hypot(o.x-r.x,o.z-r.z)<=TOME_R+.2));
+  if(k==0){const g=new Set();for(const o of ring)for(const q of o.bot?[o]:pack(o))g.add(q);if(g.size)go([...g],'c');}
+  else if(k==1){const l=heroes.filter(o=>o.out&&!o.ghost&&!o.sold&&Math.hypot(o.x-r.x,o.z-r.z)<=TOME_R+.2),o=deadHere(h);if(o&&!l.includes(o))l.push(o);l.forEach((o,i)=>raiseAt(o,r.x+i*.7,r.z));}
+  else if(k<6)for(const o of ring){const u=upg(o);if(k==2)u.dmg*=1+.15*m;else if(k==3){const n=Math.round(25*m);u.hp+=n;refreshHp(o);o.hp=Math.min(o.maxHp,o.hp+n);}else if(k==4)u.spd*=1+.08*m;else u.def=1-(1-u.def)*(1-.1*m);
+    ev('flag',hidx(o),m<1?'It teacheth thee a little more':['+15% harm dealt','+25 health','+8% swiftness','−10% harm taken'][k-2]);ev('mend',r.x,r.z,hidx(o),1);}
   else if(k==6){ev('boom',r.x,r.z,9);ev('bump',.8,-1);cast(14,e=>{wake(e);const n=(170+depth*45)*(e.boss?.5:1);e.burn=Math.max(e.burn,6);e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),'#ffd060',eh(e));if(e.hp<=0)kill(e,h);});}
   else if(k==7)cast(20,e=>{if(e.boss||e.kind=='spirit'||e.held)return;e.aggro=false;e.nap=25;e.act='';e.wind=0;e.hx=e.x;e.hz=e.z;});
   else if(k==8)L.bright=1;
-  if(k>=2&&k<=5){ev('flag',hidx(h),m<1?'It teaches you a little more':TOMES[k].d);ev('mend',r.x,r.z,r.who,1);if(place=='castle')ecoChanged();}}
-function raiseAt(h,x,z){raise(h);const p=freeSpot(x,z,.34,2)||{x,z};h.x=p.x;h.z=p.z;h.lx=undefined;h.y=floorH(p.x,p.z);h.hp=h.maxHp*.6;h.mp=h.maxMp*.6;h.ward=5;h.hurt=0;h.eaten=0;h.lostT=0;ev('mend',r2(x),r2(z),hidx(h),0);ev('snd','risen',r2(x),r2(z),1.4);if(h===P)fade=.8;}
+  if(k>=2&&k<=5&&place=='castle')ecoChanged();}
+function raiseAt(h,x,z){raise(h);const p=freeSpot(x,z,.34,2)||{x,z};h.x=p.x;h.z=p.z;h.lx=undefined;h.y=floorH(p.x,p.z);h.hp=h.maxHp*.6;h.mp=h.maxMp*.6;h.ward=5;h.hurt=0;h.eaten=0;h.lostT=0;ev('mend',r2(x),r2(z),hidx(h),0);ev('snd','risen',r2(x),r2(z),1.4);if(h===P)fade=.8;if(!h.bot&&items.some(q=>q.ow===hidx(h)))ev('flag',hidx(h),'Thy gear lieth where thou fellest');}
 // ---- traps: every one can be seen, if you are looking ----
 const bladeA=q=>Math.sin(dayT*2.3+q.ph)*1.05;
 function updateTraps(dt){for(const q of L.traps){
@@ -3473,19 +3575,19 @@ function updateTraps(dt){for(const q of L.traps){
   if(q.s==0){if(trod(q.k=='spike'?.95:q.k=='hole'?1.1:.6)){q.s=1;q.t=q.k=='hole'?.7:q.k=='spike'?.38:.25;ev('snd','click',q.x,q.z,1.2);}continue;}
   q.t-=dt;if(q.t>0)continue;
   if(q.s==1){q.s=2;q.t=q.k=='spike'?1.2:q.k=='gas'?14:q.k=='hole'?9e9:4;
-    if(q.k=='spike'){ev('snd','spikes',q.x,q.z,1.4);on(1.15,h=>{if(h.bot)return;hurtHero(h,38+depth*6,null);ev('bump',.5,hidx(h));ev('sparks',r2(h.x),r2(h.z),.5,'#b01818',14,2.5);});for(const e of enemies)if(!e.dead&&!e.boss&&Math.abs(e.x-q.x)<1.1&&Math.abs(e.z-q.z)<1.1){e.hp-=60;e.hit=.12;e.stag=Math.max(e.stag,1);if(e.hp<=0)kill(e,null);}}
+    if(q.k=='spike'){ev('snd','spikes',q.x,q.z,1.4);on(1.15,h=>{if(h.bot)return;hurtHero(h,38+depth*6,null);ev('bump',.5,hidx(h));ev('sparks',r2(h.x),r2(h.z),.5,'#b01818',14,2.5);});for(const e of enemies)if(!e.dead&&!e.boss&&Math.abs(e.x-q.x)<1.1&&Math.abs(e.z-q.z)<1.1){e.hp-=60;e.hit=.12;e.stag=Math.max(e.stag,1);if(e.hp<=0){deed('trap');kill(e,null);}}}
     else if(q.k=='gas'){gas.push({x:q.x,z:q.z,r:3.3,t:GAS_T,tick:.3});ev('gas',q.x,q.z);ev('snd','puffout',q.x,q.z,1.2);}
     else if(q.k=='dart'){ev('snd','bow',q.x,q.z,1.2);for(const s of[-1,1])for(let k=-1;k<=1;k++){const ax=q.ax,o=1.36*s;eprojs.push({x:q.x+(ax?k*.45:o),z:q.z+(ax?o:k*.45),y:q.y+1.1+k*.12,vx:ax?0:-s*11,vz:ax?-s*11:0,life:.24,dmg:12+depth*2,src:{dead:1}});}}
     else{let hit=null;on(1.35,h=>{if(!h.bot)hit=h;});ev('snd','boom',q.x,q.z,1);if(hit){hurtHero(hit,18,null);ev('bump',.8,-1);if(up(hit))goDown(hit);}else{q.s=0;q.t=0;}}}
   else{q.s=0;q.t=0;}}}
 // ---- the healer's gift: no head, no circle, no distance. Whoever is dead comes back at the healer's feet ----
-const fallen=h=>party.filter(o=>o!==h&&o.out&&o.wid!='c').sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)||hidx(a)-hidx(b));
+const fallen=h=>party.filter(o=>o!==h&&isDead(o)&&!o.sold&&!o.fresh).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)||hidx(a)-hidx(b));
 const raising=o=>{for(const w of worlds.values())if((w===CW?rites:w.rites).some(r=>(r.k=='heal'||r.k=='head')&&r.who===hidx(o)))return true;return false;};
 function raiseDead(h){if(h.key!='healer'||!up(h)||h.eaten)return;const o=fallen(h).find(o=>!raising(o));if(!o)return;ev('act',hidx(h),'heal');
-  if(place=='castle'){o._from=undefined;go([o],'c');ev('snd','risen',r2(h.x),r2(h.z),1);return;}
+  if(place=='castle'){o._from=undefined;o.ghost=0;go([o],'c');ev('snd','risen',r2(h.x),r2(h.z),1);return;}
   if(o.wid!==h.wid){o.ghost=1;go([o],h.wid);}const p=clearLine(h.x,h.z,h.fx,h.fz,1.9,.3);rites.push({k:'heal',who:hidx(o),wi:1,x:r2(p.x),z:r2(p.z),t:2.4,T:2.4});ev('snd','chant',r2(p.x),r2(p.z),1.5);}
 // and once in each life, their own
-function riseAgain(h){if(h.key!='healer'||h.rez||!(h.downed>0||h.out)||place!='dungeon')return;if(h.out)raiseAt(h,h.x,h.z);else{h.downed=0;h.rev=0;h.hp=h.maxHp*.6;h.mp=h.maxMp*.6;h.ward=5;h.hurt=0;ev('mend',r2(h.x),r2(h.z),hidx(h),0);ev('snd','risen',r2(h.x),r2(h.z),1.4);}
+function riseAgain(h){if(h.key!='healer'||h.rez||h.sold||!(h.downed>0||h.out)||place!='dungeon')return;if(h.out)raiseAt(h,h.x,h.z);else{h.downed=0;h.rev=0;h.hp=h.maxHp*.6;h.mp=h.maxMp*.6;h.ward=5;h.hurt=0;ev('mend',r2(h.x),r2(h.z),hidx(h),0);ev('snd','risen',r2(h.x),r2(h.z),1.4);}
   h.rez=1;ev('riteEnd',r2(h.x),r2(h.z),8);}
 // ---------- gear and loot ----------
 // A hero has three things to hand and three in the pack. Any slot takes anything, and the weapon in hand is one of
@@ -3615,7 +3717,7 @@ function doAct(h,k,d){
     else if(k=='cls')changeClass(h,d.c);
     else if(k=='rare')giveRare(h,d.s|0);
     else if(k=='ink')drawInk(h,d.s|0,d.p);
-    else if(k=='leave'){if(h.out&&place=='dungeon')goHome(h);}
+    else if(k=='night'){if(isDead(h)&&nobody())passNight();}
     else if(k=='eco'&&place=='castle'){
       if(d.op=='pay'){if(!visitor)payTax(h);}else if(d.op=='buy')buy(h,d.id);else if(d.op=='sell')sellAt(h,d.z,d.s|0);else if(d.op=='take')takeContract(d.id);else if(d.op=='drop')dropContract(d.id);else if(d.op=='turnin')turnIn(h,d.id);}
     else if(k=='visit'&&visitor&&visitor.st=='ask'&&visitor.wid===h.wid){if(d.op=='pay'){payTax(h);if(visitor&&due()>0&&eco.grace<GRACES)noPay();}else noPay();}
@@ -3801,7 +3903,9 @@ function botThink(h,dt,idx){
   // the healer ally shoots straight through hurt allies to heal them
   let ally=null;if(h.key=='healer'){let ar=.78;for(const o of heroes){if(o===h||!up(o))continue;const rr=o.hp/o.maxHp,dd2=dist(o,h);if(rr<ar&&dd2<11&&dd2>1&&Math.abs(o.y-h.y)<1.5&&los(h.x,h.z,o.x,o.z)){ar=rr;ally=o;}}}
   let mx=0,mz=0,face=true;const quest=!tgt&&!reviving?headQuest(h):null;
-  let want=null;if(!tgt&&!reviving)for(const it of items){if(it.by===idx)continue;const d=Math.hypot(it.x-h.x,it.z-h.z);if(d<10&&wants(h,it)&&(!want||d<want.d))want={x:it.x,z:it.z,d};}
+  let want=null;if(!tgt&&!reviving)for(const it of items){if(it.by===idx)continue;const d=Math.hypot(it.x-h.x,it.z-h.z);if((it.ow===idx?d<45:d<10&&wants(h,it))&&(!want||d<want.d))want={x:it.x,z:it.z,d};}
+  // a friend is reading aloud: into the circle, and stay there
+  if(!reviving&&(!tgt||dist(tgt,h)>5)){const q=rites.find(r=>r.k=='tome'&&r.wi<6&&r.wi!=1&&party[r.who]&&!party[r.who].bot);if(q){const a=idx*2.1,x=q.x+Math.cos(a)*1.3,z=q.z+Math.sin(a)*1.3,d=Math.hypot(x-h.x,z-h.z);if(d>.35){const m=steer(h,x,z);moveHero(h,m[0],m[1],1,dt,true);}return;}}
   if(reviving){if(dd>1.1)[mx,mz]=steer(h,dn.x,dn.z);}
   else if(tgt){
     const dx=tgt.x-h.x,dz=tgt.z-h.z,d=Math.hypot(dx,dz)||1,wd=c.want+(tgt.boss&&!c.melee?2:0);
@@ -3850,7 +3954,7 @@ const toWorld=(sx,sz)=>{const c=Math.cos(yaw),s=Math.sin(yaw);return[sx*c+sz*s,-
 // this device's sticks and keys, turned into world-space move and aim directions
 function localInput(){
   const c=Math.cos(yaw),n=Math.sin(yaw),o={mx:0,mz:0,ml:0,ax:n,az:c,pt:look0,aim:0};
-  if(panelOpen||invOpen)return o;
+  if(panelOpen||invOpen||inkIn())return o;
   let sx=mv.x+(keys.d?1:0)-(keys.a?1:0),sz=mv.z+(keys.w?1:0)-(keys.s?1:0);
   let ml=Math.min(1,Math.hypot(sx,sz));if(keys.shift&&mv.id===null)ml=Math.min(ml,.5);
   if(ml>.15){const[mx,mz]=toWorld(sx,sz),l=Math.hypot(mx,mz);o.mx=mx/l;o.mz=mz/l;o.ml=ml;}
@@ -3902,9 +4006,10 @@ function update(dt){
     if(h.cls.mp)h.mp=Math.min(h.maxMp,h.mp+(h.cls.regen||8)*dt); // the healer recovers mana at half the wizard's rate
     h.cd-=dt;
     if(h.bot){botThink(h,dt,idx);if(place!='castle'){botAbility(h);if(h.key=='healer'&&(h.rzT=(h.rzT||0)-dt)<=0){h.rzT=1;if(fallen(h).some(o=>o.wid===h.wid&&t-(o.outAt||0)>5)&&!enemies.some(e=>e.aggro&&!e.dead&&!(e.mim>0)&&dist(e,h)<7))raiseDead(h);}}if(items.length&&up(h))pickup(h);}
+    if(items.length&&up(h)&&!h.eaten)regain(h);
   }
   if(place=='castle'){updateNpcs(dt);
-    for(const h of heroes)if(h.out){h.outT=(h.outT||0)+dt;if(h.outT>5){h.out=0;h.downed=0;h.rev=0;h.outT=0;h.wizKO=0;h.hp=h.maxHp;h.x=L.start.x+(Math.random()-.5)*2;h.z=L.start.z;h.lx=undefined;unstick(h,.34,3);h.y=floorH(h.x,h.z);if(h===P)fade=1;}}}
+    for(const h of heroes)if(h.out&&!h.ghost){h.outT=(h.outT||0)+dt;if(h.outT>5){h.out=0;h.downed=0;h.rev=0;h.outT=0;h.wizKO=0;h.hp=h.maxHp;h.x=L.start.x+(Math.random()-.5)*2;h.z=L.start.z;h.lx=undefined;unstick(h,.34,3);h.y=floorH(h.x,h.z);if(h===P)fade=1;}}}
   if(L.portal&&L.portal.on)L.portal.t+=dt;mimicComes(dt);
   updateEnemies(dt);
   updateHazards(dt);if(place=='dungeon')updateTraps(dt);updateRites(dt);
@@ -4114,7 +4219,7 @@ function lobbyChanged(){
 }
 const lobbyRoster=()=>[{name:myName(),host:1},...lobby.players.map(p=>({name:p.name}))];
 function hostStart(){
-  dropScene();eco=newEco();dayT=0;
+  dropScene();marks={};eco=newEco();dayT=0;
   // who you are is the luck of the draw, though no two alike while there are four of you or fewer
   const deck=ORDER.slice().sort(()=>Math.random()-.5),roster=[{key:deck[0],ctl:'local',name:myName()},...lobby.players.map((p,i)=>({key:deck[(i+1)%4],ctl:'net',name:p.name,pid:p.id}))];
   if($('fill').checked)for(const k of ORDER){if(roster.length>=4)break;if(!roster.some(r=>r.key==k))roster.push({key:k,ctl:'bot'});}
@@ -4128,7 +4233,7 @@ function sendLvl(h){const w=worlds.get(h.wid);h._ivs='';inWorld(w,()=>sendTo(h.p
 const packIt=o=>o?[o.t,o.c||'',o.t=='torch'?Math.ceil(fuelOf(o)):o.wi??-1,o.lv||0,o.n||1]:0,unpackIt=x=>x?{t:x[0],c:x[1],wi:x[2],lv:x[3],n:x[4]}:null;
 // each world with a remote player in it is described once, then sent to everyone there
 function sendSnap(){
-  const h=party.map(h=>[r2(h.x),r2(h.z),Math.round(h.hp),Math.round(h.maxHp),Math.round(h.mp),r2(h.fx),r2(h.fz),r2(h.atk),r2(h.atkT),r2(h.hurt),r2(h.ward),r2(h.downed),h.out,r2(h.rev),h.w,h.a,r2(h.ab||0),h.bot?1:0,h.phoenix,h.wl,h.al,h.wid,h.lit?1:0,h.ghost||0,h.eaten||0,r2(h.webT||0),ORDER.indexOf(h.key),h.rez||0,r2(h.fuel||0),h.shT>0?1:0,h.lostT>0?1:0,h.wound>0?1:0]);
+  const h=party.map(h=>[r2(h.x),r2(h.z),Math.round(h.hp),Math.round(h.maxHp),Math.round(h.mp),r2(h.fx),r2(h.fz),r2(h.atk),r2(h.atkT),r2(h.hurt),r2(h.ward),r2(h.downed),h.out,r2(h.rev),h.w,h.a,r2(h.ab||0),h.bot?1:0,h.phoenix,h.wl,h.al,h.wid,h.lit?1:0,h.ghost||0,h.eaten||0,r2(h.webT||0),ORDER.indexOf(h.key),h.rez||0,r2(h.fuel||0),h.shT>0?1:0,h.lostT>0?1:0,h.wound>0?1:0,h.pet||0,h.sold||0]);
   const ec=ecoDirty?eco:0;ecoDirty=false;
   for(const w of worlds.values()){const to=party.filter(o=>o.ctl=='net'&&o.wid===w.id);if(!to.length){if(w===CW)outEv=[];else w.outEv=[];continue;}
     inWorld(w,()=>{const d={k:'snap',id:w.id,h,
@@ -4156,7 +4261,7 @@ function clientRecv(d){
 function applySnap(d){
   const jump=CS.jump;CS.jump=false;
   d.h.forEach((a,i)=>{const h=party[i];if(!h)return;const fx0=h.fx,fz0=h.fz;
-    [h.tx,h.tz,h.hp,h.maxHp,h.mp,h.fx,h.fz,h.atk,h.atkT,h.hurt,h.ward,h.downed,h.out,h.rev,h.w,h.a,h.ab,h.bot,h.phoenix,h.wl,h.al,h.wid,h.lit,h.ghost,h.eaten,h.webT,h.ki,h.rez,h.fuel,h.shT,h.lostT,h.wound]=a;h.bot=!!h.bot;if(h===P){h.fx=fx0;h.fz=fz0;}
+    [h.tx,h.tz,h.hp,h.maxHp,h.mp,h.fx,h.fz,h.atk,h.atkT,h.hurt,h.ward,h.downed,h.out,h.rev,h.w,h.a,h.ab,h.bot,h.phoenix,h.wl,h.al,h.wid,h.lit,h.ghost,h.eaten,h.webT,h.ki,h.rez,h.fuel,h.shT,h.lostT,h.wound,h.pet,h.sold]=a;h.bot=!!h.bot;if(h===P){h.fx=fx0;h.fz=fz0;}
     if(ORDER[h.ki]&&ORDER[h.ki]!==h.key){h.key=ORDER[h.ki];h.cls=CLASSES[h.key];h.maxMp=h.cls.mp;h.os=null;h._s=undefined;if(h===P){$('mp').classList.toggle('hidden',!P.cls.mp);hbSig='';if(panelOpen)renderPanel();}}
     if(jump||Math.hypot(h.tx-h.x,h.tz-h.z)>3){h.x=h.tx;h.z=h.tz;}});who();
   if(d.me){P.inv=d.me[0].map(unpackIt);P.arm=unpackIt(d.me[1]);P.sel=d.me[2];P.keys=d.me[3];P.sp=unpackIt(d.me[4]);hbSig='';if(invOpen&&!drag)renderInv();if(panelOpen&&!drag)renderPanel();}
@@ -4188,7 +4293,7 @@ function clientStep(dt){
   sendAcc+=dt;if(sendAcc>=.05&&P){sendAcc=0;const i=localInput();
     send({k:'in',mx:r2(i.mx),mz:r2(i.mz),ml:r2(i.ml),ax:r2(i.ax),az:r2(i.az),pt:r2(i.pt),aim:i.aim});
     if(up(P)){P.fx=i.ax;P.fz=i.az;}}
-  dayT+=dt;
+  dayT+=dt;pieTick(dt);
   const f=Math.min(1,dt*14);
   for(const h of heroes){h.x+=(h.tx-h.x)*f;h.z+=(h.tz-h.z)*f;h.y=floorH(h.x,h.z);h.atk-=dt;if(h.ab>0)h.ab-=dt;}
   if(visitor){const v=visitor;v.x+=(v.tx-v.x)*f;v.z+=(v.tz-v.z)*f;v.y=floorH(v.x,v.z);if(v.mv)v.walk+=dt*4;}if(L.portal&&L.portal.on)L.portal.t+=dt;
@@ -4211,12 +4316,12 @@ function camUpdate(dt){
   if(scene){sceneCam();shake=Math.min(shake,.15);}
   else if(b){
     if(b!==P){const a=Math.atan2(b.fx,b.fz),d=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw));yaw+=d*Math.min(1,dt*7);look0=ease(look0,.03,4,dt);}
-    const sp=Math.hypot(b.x-camPX,b.z-camPZ)/Math.max(dt,.001);camPX=b.x;camPZ=b.z;bobA=ease(bobA,sp<14?Math.min(1,sp/6):0,8,dt);bob+=dt*(4+Math.min(sp,9)*.95);
+    const sp=Math.hypot(b.x-camPX,b.z-camPZ)/Math.max(dt,.001);camPX=b.x;camPZ=b.z;bobA=ease(bobA,sp<14&&!inkIn()?Math.min(1,sp/6):0,8,dt);bob+=dt*(4+Math.min(sp,9)*.95);
     const low=b.downed>0||b.out,eh0=(b.y||0)+(low?.32:b.eaten?.42:1.58);
     if(eyeFor!==b||Math.abs(eyeY-eh0)>2.5){eyeY=eh0;eyeFor=b;}eyeY=ease(eyeY,eh0,low?5:14,dt);
     cam.x=b.x;cam.z=b.z;cam.y=eyeY+(RM?0:Math.abs(Math.sin(bob))*.055*bobA);
     if(low)roll=.55;else if(!RM)roll=Math.sin(bob)*.006*bobA+(b.hurt>0?.05*b.hurt/.25*(b.side||1):0);
-    if(b.eaten){roll+=.22+Math.sin(t*11)*.13;cam.y+=Math.abs(Math.sin(t*14))*.1;}else if(t-(P.takenT??-99)<16&&P.lostT>0)roll+=Math.sin(t*1.1)*.03;leanDown(b,dt);PITCH=Math.min(1.25,look0+autoP);}
+    if(b.eaten){roll+=.22+Math.sin(t*11)*.13;cam.y+=Math.abs(Math.sin(t*14))*.1;}else if(t-(P.takenT??-99)<16&&P.lostT>0)roll+=Math.sin(t*1.1)*.03;if(!inkIn())leanDown(b,dt);PITCH=Math.min(1.25,look0+autoP);}
   else{yaw+=dt*.05;cam.x=13.2;cam.z=19;cam.y=2.3;PITCH=-.02;}
   ROLL=ease(ROLL,roll,12,dt);CY=Math.cos(yaw);SY=Math.sin(yaw);SA=Math.sin(PITCH);CA=Math.cos(PITCH);cam.sa=SA;cam.ca=CA;cam.cy=CY;cam.sy=SY;cam.fx=cam.x;cam.fy=cam.y;cam.fz=cam.z;
   CXp=cam.x;CYp=cam.y;CZp=cam.z;
@@ -4278,7 +4383,7 @@ function enemyPose(e){let nm=e.kind=='shield'&&e.stag>0?'shieldDown':e.kind,an='
   if(!e._hold||e._an!==an||e._ai!==i){e._fa=e._hold?e._an:'w';e._fi=e._hold?e._ai:Math.floor((e.boss?e.anim*2.4:e.anim*3.2/(STRIDE[e.kind]||1)))%8;e._an=an;e._ai=i;e._pt=t;e._hold=1;}
   return[nm,e._fa,e._fi,an,i,Math.min(1,(t-e._pt)/.13)];}
 const enemyLift=e=>e.kind=='wraith'?.12+Math.sin(t*2.2+e.id)*.1:!e.boss?e.act=='leap'?Math.sin(Math.max(0,Math.min(1,e.wind/.45))*Math.PI)*.55:0:e.kind=='lich'?.35+Math.sin(t*2.4)*.12:e.kind=='reaper'?.25+Math.sin(t*2)*.1:(e.fly||0)*(e.kind=='brood'?2.6:1.8)+(e.fly>0?Math.sin(t*3)*.15:0);
-const pickModel=p=>p.k=='chest'||p.k=='open'?(p.gold?'goldchest':'chest'):({gold:'coins',lily:'lily',lost:'lost',skull:'skull',dust:'dust'})[p.k];
+const pickModel=p=>p.k=='chest'||p.k=='open'?(p.gold?'goldchest':'chest'):({gold:'coins',lily:'lily',lost:'lost',skull:'skull',dust:'dust',goose:'goose'})[p.k];
 const hexRGB=c=>{const n=parseInt(c.slice(1,7),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];};
 const TELE_COL={'#c03020':[1,.2,.1],'#8030c0':[.65,.25,1],'#e06020':[1,.45,.1],'#30c0a0':[.2,1,.75]};
 // ---------- 3D pass ----------
@@ -4330,7 +4435,7 @@ function draw3D(){
   GL.frame({m:cam.m,x:CXp,y:CYp,z:CZp,cy:CY,sy:SY,sa:SA,ca:CA,fx:CXp,fy:CYp,fz:CZp,amb:castle?L.amb.map(v=>v*day):amb0,fogC:castle?L.fogC.map(v=>v*day):L.fogC,fog:L.bright?L.fog*.45:night?L.fog*.5:lit?L.fog*(1-.3*lk0):L.fog,
     pl:playing?[CXp+cam.R[0]*-.25+cam.D[0]*.2,CYp+.1,CZp+cam.R[2]*-.25+cam.D[2]*.2,lit?(5.5+14.5*lk0)*(.6+.4*gut):.01]:[0,0,0,.01],pc:lit?[1.5*lum,1.12*lum,.7*lum]:[0,0,0],lights:lightList});
   if(castle){GL.sky(skyTint());const h=clockH();GL.skyPic(SPR.moon(h>9&&t%9>.16?1:0),[.33,.56,-1],14);}
-  GL.drawLevel();if(L.inkD||L!==inkL){inkL=L;L.inkD=0;GL.inkMesh(L.ink);}GL.drawInkMesh(INKC);
+  GL.drawLevel();if(L.inkD||L!==inkL){inkL=L;L.inkD=0;GL.inkMesh(L.ink);}else if(L.ink&&L.ink.length!==GL.inkCount())GL.inkMesh(L.ink,1);GL.drawInkMesh(INKC);
   for(const d of L.doors){const cx=(d.i%L.w+.5)*TS,cz=((d.i/L.w|0)+.5)*TS;if(inView(cx,L.HT[d.i]+1.5,cz,2.4)&&Math.hypot(cx-CXp,cz-CZp)<36)drawDoor(d);}
   for(const s of L.signs){const rx=-s.n[1],rz=s.n[0],w=s.w/2,h=w*.3125,p=(a,b)=>[s.x+rx*a+s.n[0]*.02,s.y+b,s.z+rz*a+s.n[1]*.02];GL.imgQuad(SPR.sign(s.text,s.sub),[p(-w,-h),p(w,-h),p(w,h),p(-w,h)],[s.n[0],0,s.n[1]],{em:.35});}
   if(L.clock){const c=L.clock,q=(z,p)=>p.map(([a,b])=>[c.x-a,c.y+b,c.z+z]),R=c.r;GL.imgQuad(SPR.dial,q(0,[[-R,-R],[R,-R],[R,R],[-R,R]]),[0,0,1],{em:.42});const a=(scene?scene.hand:clockH())/12*Math.PI*2,sn=Math.sin(a),cs=Math.cos(a),h=(u,v)=>[sn*u+cs*v,cs*u-sn*v];
@@ -4346,7 +4451,7 @@ function draw3D(){
       ringAt(q.x,q.z,q.r,c,.6+.3*Math.sin(t*16));if(q.in){for(let k=1;k<5;k++)ringAt(q.x,q.z,q.in+(q.r-q.in)*k/5,c,.1+.5*pg*pg);ringAt(q.x,q.z,q.in,c,.5);continue;}discAt(q.x,q.z,q.r,c,.12);discAt(q.x,q.z,q.r*pg,c,.32);}
     for(const q of bombs){const u=1-q.t/q.T,f=.5+.5*Math.sin(t*(14+u*30));ringAt(q.x,q.z,q.r,[1,.5-u*.3,.15],.35+.45*f);ringAt(q.x,q.z,q.r*u,[1,.35,.1],.35);}
     // an incantation: letters turn on the floor, faster and brighter, and motes climb out of them
-    for(const q of rites){const u=1-q.t/q.T,y=gy(q.x,q.z)+.06,C=TOMES[q.wi].c,big=q.k!='tome'?2.5:1.5;for(const[R,sp,al]of[[big,.6+u*3.5,.35+.6*u],[big*.55,-1-u*5,.3+.6*u]]){const a=t*sp,g=Math.min(1,(q.T-q.t)*2)*R,p=k=>{const w=a+k*1.5708;return[q.x+Math.cos(w)*g*1.414,y,q.z+Math.sin(w)*g*1.414];};GL.floorPoly(SPR.runes,[p(0),p(1),p(2),p(3)],{tint:[...C,1],a:al,add:1});}
+    for(const q of rites){const u=1-q.t/q.T,y=gy(q.x,q.z)+.06,C=TOMES[q.wi].c,big=q.k!='tome'?2.5:TOME_R;for(const[R,sp,al]of[[big,.6+u*3.5,.35+.6*u],[big*.55,-1-u*5,.3+.6*u]]){const a=t*sp,g=Math.min(1,(q.T-q.t)*2)*R,p=k=>{const w=a+k*1.5708;return[q.x+Math.cos(w)*g*1.414,y,q.z+Math.sin(w)*g*1.414];};GL.floorPoly(SPR.runes,[p(0),p(1),p(2),p(3)],{tint:[...C,1],a:al,add:1});}
       for(let k=0;k<16;k++){const v=(t*(.35+u*.5)+k*.618)%1,a=k*2.4+t*.8,rr=big*(.9-.6*v);GL.glow(q.x+Math.cos(a)*rr,y+v*(1.4+u*2),q.z+Math.sin(a)*rr,.13*(1-v)+.04,C,.8*(1-v));}GL.glow(q.x,y+.7,q.z,.5+u*1.3,C,.25+.4*u);GL.additive(true);}
     for(const e of fx)if(e.k=='burst'){const u=1-e.t/e.T;ringAt(e.x,e.z,.4+u*7,e.c,(1-u)*.9,e.y);for(let k=0;k<7;k++)GL.glow(e.x,e.y+k*.6+u*2,e.z,(1.5-u)*(1-k*.09),e.c,(1-u)*.55);GL.additive(true);}
     if(L.ritual&&near(L.ritual.x,L.ritual.z,22)&&!rites.length)ringAt(L.ritual.x,L.ritual.z,2.55,[.9,.12,.08],.12+.08*Math.sin(t*1.7),L.ritual.y);
@@ -4370,6 +4475,7 @@ function draw3D(){
   for(const l of[L.bills,L.bones||[]])for(const b of l)if(near(b.x,b.z,26)){if(b.sw){if(inView(b.x,b.y+.8,b.z,1.4))GL.model(b.m,'w',0,'w',0,0,mtx(b.x+Math.sin(t*.7+b.yaw)*.06,b.y,b.z,b.yaw+Math.sin(t*.4+b.yaw)*.35,1,0,Math.sin(t*.7+b.yaw)*.035));continue;}b.an?inView(b.x,b.y+1,b.z,1.5)&&GL.model(b.m,b.an,1,b.an,1,0,mtx(b.x,b.y,b.z,b.yaw,b.s||1),{tint:b.tint}):put(b.m,b.x,b.y??floorH(b.x,b.z),b.z,b.yaw||0,b.s||1);}
   if(visitor&&CW&&CW.id===visitor.wid){const v=visitor,f=v.walk||0;turnTo(v,Math.atan2(v.fx,v.fz),.14);v.mv?GL.model('tax','w',Math.floor(f)%8,'w',(Math.floor(f)+1)%8,f%1,mtx(v.x,v.y||0,v.z,v._y)):GL.model('tax','id',Math.floor(t*1.1)%4,'id',(Math.floor(t*1.1)+1)%4,(t*1.1)%1,mtx(v.x,v.y||0,v.z,v._y));}
   if(scene&&scene.t>=SC_A){const f=t*1.1;GL.model('tax','id',Math.floor(f)%4,'id',(Math.floor(f)+1)%4,f%1,mtx(SC_X,0,SC_Z,.06));}
+  for(const h of heroes)if(h.pet&&!h.out&&!scene)drawGoose(h);
   drawTraps(near);for(const q of sets)if(near(q.x,q.z)){if(q.k=='hound')drawHound(q);else if(q.k=='music'){put('music',q.x,q.y,q.z,t*2,1.4,{em:.3});GL.glow(q.x,q.y+.4,q.z,.6+.1*Math.sin(t*8),[1,.6,.7],.4);}else put('snareSet',q.x,q.y,q.z,0,1);}
   for(const q of rites){const u=1-q.t/q.T,y=gy(q.x,q.z);if(q.k=='head')put('head:'+party[q.who].key,q.x,y+.5+u*1.5+Math.sin(t*3)*.05,q.z,t*(1+u*7),1,{em:.3+u});else if(q.k=='heal'){const k=party[q.who].key;GL.blended(true);GL.sprite(PX.frame(k,0,'idle',0,2),q.x,y+.02,q.z,HB,{ax:HO.ax,tint:[1,.95,.7,.75],a:.15+.75*u});GL.blended(false);}else GL.model('tomeOpen'+q.wi,'w',Math.floor((t*1.6)%1*5),'w',Math.floor((t*1.6)%1*5)+1,((t*1.6)%1*5)%1,mtx(q.x,y+.04+u*.5,q.z,q.x*3+u*2,1.25),{em:.35+u*.8});}
   for(const e of fx)if(e.k=='fall'&&near(e.x,e.z)){const u=Math.min(1,(e.T-e.t)/.5),q=1-Math.pow(1-u,3),dn=Math.max(0,1.2-e.t)*.8,fl=e.nm=='rat'||e.nm=='spider'||e.nm=='brood'||e.nm=='ratling'||e.nm=='wyrm';GL.model(e.nm,'a',1,'w',2,Math.min(1,u*1.4),mtx(e.x,e.y-dn+(fl?q*(e.nm=='rat'?.95:.25):.12*q),e.z,e.yw+(e.nm=='wyrm'?-Math.PI/2:0),e.s,fl?0:-q*1.5,fl?q*e.sd*(e.nm=='spider'||e.nm=='brood'?2.7:1.5):0),{tint:[.05,.02,.03,.3*q]});}
@@ -4402,7 +4508,7 @@ function draw3D(){
     for(const p of eprojs)if((p.orb||p.web||p.cls&&p.cls!='ranger')&&near(p.x,p.z))GL.glow(p.x,p.y,p.z,p.web?.4:.6,p.web?[.85,.88,.95]:p.cls=='wizard'?[1,.45,.15]:p.cls?[.9,.85,.5]:[.6,.3,1],.7);}
   if(playing&&!castle)drawEyes();
   GL.additive(false);
-  if(playing&&me&&!(P.out&&me===P))drawHands(me);
+  if(playing&&me&&!(P.out&&me===P)&&!inkIn())drawHands(me);
 }
 function drawTraps(near){for(const q of L.traps){if(!near(q.x,q.z,26))continue;
   if(q.k=='blade'){const a=bladeA(q);GL.model('pendulum','w',0,'w',0,0,mtx(q.x,q.y+3.36,q.z,q.ax?Math.PI/2:0,1.02,0,q.ax?-a:a));continue;}
@@ -4463,6 +4569,13 @@ const HP_={};
 function drawHound(q){const m=HP_[q.by]||(HP_[q.by]={x:q.x,z:q.z,w:0,y:q.yaw||0});if(Math.hypot(m.x-q.x,m.z-q.z)>4){m.x=q.x;m.z=q.z;}const dx=(q.x-m.x)*.3,dz=(q.z-m.z)*.3;m.x+=dx;m.z+=dz;m.w+=Math.hypot(dx,dz)*3.2;const y=gy(m.x,m.z),yw=turnTo(m,q.yaw||0,.3),f=m.w,mv=Math.hypot(dx,dz)>.008,k=Math.min(1,q.t);
   if(mv)GL.model('dog','w',Math.floor(f)%8,'w',(Math.floor(f)+1)%8,f%1,mtx(m.x,y,m.z,yw,1.25*k),{tint:[.35,.95,1,.62],em:.5});else GL.model('dog','id',Math.floor(t*2)%4,'id',(Math.floor(t*2)+1)%4,(t*2)%1,mtx(m.x,y,m.z,yw,1.25*k),{tint:[.35,.95,1,.62],em:.5});
   GL.glow(m.x,y+.45,m.z,.95+.1*Math.sin(t*7),[.25,.8,.9],.4*k);}
+// she waddles along behind, and comes round in front to see what the matter is when you stop
+const GS_={};
+function drawGoose(h){const i=hidx(h),m=GS_[i]||(GS_[i]={x:h.x,z:h.z,w:0,_y:0,st:0,hk:t+3,px:h.x,pz:h.z}),dt=1/60;if(Math.hypot(m.x-h.x,m.z-h.z)>9){m.x=h.x-h.fx;m.z=h.z-h.fz;}
+  const mv=Math.hypot(h.x-m.px,h.z-m.pz)>.01;m.px=h.x;m.pz=h.z;m.st=mv?0:m.st+dt;const fw=m.st>.8?1.9:-.9,sd=m.st>.8?.75:.9,gx=h.x+h.fx*fw-h.fz*sd,gz=h.z+h.fz*fw+h.fx*sd,ok=!blockedCirc(gx,gz,.25),tx=ok?gx:h.x-h.fx*.6,tz=ok?gz:h.z-h.fz*.6,dx=tx-m.x,dz=tz-m.z,d=Math.hypot(dx,dz);
+  const go=d>.3,v=go?Math.min(d,Math.min(11,2.4+d*3.2)*dt):0;if(go){m.x+=dx/d*v;m.z+=dz/d*v;m.w+=v*4.2;}const yw=turnTo(m,go?Math.atan2(dx,dz):Math.atan2(h.x-m.x,h.z-m.z),.14),y=gy(m.x,m.z),f=m.w;
+  if(go)GL.model('goose','w',Math.floor(f)%8,'w',(Math.floor(f)+1)%8,f%1,mtx(m.x,y,m.z,yw,1));else{const q=t*1.3;GL.model('goose','id',Math.floor(q)%4,'id',(Math.floor(q)+1)%4,q%1,mtx(m.x,y,m.z,yw,1));}
+  if(t>m.hk){m.hk=t+5+Math.random()*9;SFX.play('honk',m.x,m.z,.8);}}
 // ---------- 2D layer: numbers, bars, eyes, sparks, trails, beams ----------
 function floorPath(x,z,r,y){const n=22,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2,q=pr(x+Math.cos(a)*r,y,z+Math.sin(a)*r);if(q.d<.4)return false;pts.push(q);}
   ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();return true;}
@@ -4620,17 +4733,25 @@ function slotTap(z,s){if(!P)return;
   if(panelOpen&&panelKind=='chest'){act('shift',{z,s});later();return;}
   if(panelOpen&&panelKind=='sell'){const o=getZ(P,z,s);if(o)act('eco',{op:'sell',z,s});later();return;}
   if(invOpen){pick_=getZ(P,z,s)?{z,s}:null;renderInv();return;}
-  const o=P.inv[s];if(!o)return;if(o.t=='ink'){inkS=inkS===s?-1:s;showFlag(inkS<0?'':'Draw');return;}if(isPot(o)||isTool(o)||o.t=='torch'||o.t=='tome'||o.t=='head'||o.t=='w'&&o.c==P.key)act('slot',{s});else showFlag(o.t=='watch'?clockTxt():itemName(o));}
+  const o=P.inv[s];if(!o)return;if(o.t=='ink'){inkOut(inkS===s?-1:s);return;}if(isPot(o)||isTool(o)||o.t=='torch'||o.t=='tome'||o.t=='head'||o.t=='w'&&o.c==P.key)act('slot',{s});else showFlag(o.t=='watch'?clockTxt():itemName(o));}
 const later=()=>{hbSig='';const f=()=>{if(invOpen)renderInv();if(panelOpen)renderPanel();};mode=='client'?setTimeout(f,170):f();};
 
 // ---------- inventory ----------
 let pick_=null,autoPot=false;try{autoPot=localStorage.getItem('wz_auto')=='1';}catch(e){}
 const stat=(n,v)=>`<div class="kv">${n}<span>${v}</span></div>`;
 // what a thing does, in numbers
-function facts(o){if(o.t=='w'){const w=itemObj(o),c=CLASSES[o.c],f=[stat('Hit',Math.round(c.dmg*w.dmg)),stat('Speed',(1/(c.rate*w.rate)).toFixed(1)+'/s')];
-    if(o.c=='healer')f.push(stat('Heal',w.pass));if(o.c=='wizard')f.push(stat('Burn',w.burn+'s'));if(o.c=='ranger')f.push(stat('Mark',w.mark+'s'));if(o.c=='knight')f.push(stat('Stagger',w.stag+'s'));if(P&&o.c!=P.key)f.push(stat(CLASSES[o.c].name,'only'));return f.join('');}
-  if(o.t=='a'){const a=itemObj(o);return stat('Block',Math.round(a.def*100)+'%')+stat('Health','+'+a.hp)+(a.spd!=1?stat('Speed',(a.spd>1?'+':'−')+Math.round(Math.abs(1-a.spd)*100)+'%'):'');}
-  if(isPot(o))return o.t=='hp'?stat('Health','+60'):o.t=='mp'?stat('Mana','+60'):o.t=='swift'?stat('Speed','+35%'):o.t=='fury'?stat('Damage','+50%'):stat('Unseen','12s');if(o.t=='tome')return`<div class="kv">${TOMES[o.wi].d}</div>`;if(o.t=='torch')return stat('Oil',Math.ceil(fuelOf(o))+'%');if(o.t=='sp'){const a=SPECS[o.wi];return stat('Ready every',a.cd+' sec')+(a.cost&&P.cls.mp?stat('Mana',a.cost):'');}if(o.t=='r')return stat('Worth',o.wi+'g');if(o.t=='watch')return stat('Time',clockTxt());return'';}
+function facts(o){const pct=v=>Math.round(v*100)+'%';if(o.t=='w'){const w=itemObj(o),c=CLASSES[o.c],rt=c.rate*w.rate,hit=c.dmg*w.dmg,f=[stat('Rank',TIERS[w.tier||0].n),stat('Harm each blow',Math.round(hit)),stat('Blows a second',(1/rt).toFixed(1)),stat('Harm a second',Math.round(hit/rt))];
+    if(o.c=='knight')f.push(stat('Reach',((c.range||1.9)*(w.reach||1)).toFixed(1)+' m'),stat('Foe reeleth',w.stag+' sec'),stat('Against burning','+'+pct(w.burnBonus)));
+    if(o.c=='ranger')f.push(stat('Mark lasteth',w.mark+' sec'),stat('Against reeling','×'+w.stagMul),stat('Goeth through foes',w.pierce?'Yea':'Nay'));
+    if(o.c=='wizard')f.push(stat('Burst',w.splash+' m'),stat('Burst on marked',(w.splash*w.markMul).toFixed(1)+' m'),stat('Burneth',w.burn+' sec'));
+    if(o.c=='healer')f.push(stat('Hit mendeth',w.mend),stat('And of harm to burning',pct(w.burnHeal)),stat('Passing mendeth',w.pass),stat('Ward',w.ward+' sec'));
+    if(c.cost)f.push(stat('Mana each',c.cost));if(P&&o.c!=P.key)f.push(stat('For the',CLASSES[o.c].name+' only'));return f.join('');}
+  if(o.t=='a'){const a=itemObj(o);return stat('Rank',TIERS[a.tier||0].n)+stat('Harm turned aside',pct(a.def))+stat('Health','+'+a.hp)+stat('Swiftness',a.spd==1?'Same':(a.spd>1?'+':'−')+Math.round(Math.abs(1-a.spd)*100)+'%');}
+  if(o.t=='sp'){const a=SPECS[o.wi];return stat('Ready every',a.cd+' sec')+(a.cost&&P.cls.mp?stat('Mana',a.cost):'');}
+  if(o.t=='tome')return(isWz()?stat('Rest between',(P.tomeT||{})[o.wi]>t?Math.ceil(P.tomeT[o.wi]-t)+' sec yet':'30 sec')+(o.lv?stat('Next reading giveth',pct(Math.pow(.5,o.lv))+' as much'):''):'')+sells(o);
+  if(o.t=='torch'){const s=fuelOf(o)/100*LAMP_LIFE/(boon('coal')?.6:1);return stat('Oil',Math.ceil(fuelOf(o))+'%')+stat('Yet burneth',Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'))+sells(o);}
+  if(o.t=='ink')return stat('Left',(fuelOf(o)/100*INK_LEN).toFixed(1)+' m');if(o.t=='watch')return stat('The hour',clockTxt())+sells(o);return isPot(o)||isTool(o)?stat('Thou hast',(o.n||1)+' of '+STACK[o.t])+sells(o):o.t=='r'?sells(o):'';}
+const sells=o=>stat('Selleth for',valueOf(o)+'g');
 let setOpen=false,sens=1;{const v=parseFloat(store.get('bc_sens'));if(v>=.3&&v<=3)sens=v;}
 const sw=(id,n,on)=>`<div class="tog${on?' on':''}" id="${id}" role="switch" aria-checked="${on}"><i></i>${n}</div>`;
 $('invCog').addEventListener('click',()=>{setOpen=!setOpen;pick_=null;renderInv();});
@@ -4639,9 +4760,9 @@ function renderInv(){
   if(!P||!invOpen)return;const b=$('invBody'),o=pick_?getZ(P,pick_.z,pick_.s):null;if(!o)pick_=null;
   const sl=(a,b,c)=>Array.from({length:b-a},(_,i)=>slotHtml('i',a+i,c)).join(''),hb=`<div class="gr">${sl(0,HOTN,'hb')}</div><div class="gr pk">${sl(HOTN,INV,'')}</div>`;
   let card='';if(o){const acts=[];if(isPot(o))acts.push(['slot','Drink']);else if(o.t=='torch')acts.push(['slot',P.lit?'Put out':'Light']);else if(o.t=='tome')acts.push(['slot','Read']);else if(isTool(o))acts.push(['slot',{oil:'Refill',bomb:'Throw',snare:'Set',music:'Play'}[o.t]]);else if(o.t=='ink')acts.push(['ink','Draw']);else if(o.t=='w'&&o.c==P.key)acts.push(['slot',P.sel===pick_.s?'Put away':'Wield']);else if(o.t=='a'||o.t=='sp')acts.push(pick_.z!='i'?['off',o.t=='sp'?'Set aside':'Take off']:['on',o.t=='sp'?'Learn':'Wear']);if(o.t=='gold'&&o.n>10)acts.push(['drop','Drop 10'],['all','Drop all']);else acts.push(['drop','Drop']);const L2=loreOf(o);
-    card=`<div class="nm" style="color:${tierCol(o)}">${esc(itemName(o))}</div><p class="ds">${L2[0]}</p>${facts(o)}<p class="lr">${L2[1]}</p><div class="acts">${acts.map(([k,n])=>`<button class="ab" data-act="${k}">${n}</button>`).join('')}</div>`;}
+    card=`<div class="nm" style="color:${tierCol(o)}">${esc(itemName(o))}</div><div class="acts">${acts.map(([k,n])=>`<button class="ab" data-act="${k}">${n}</button>`).join('')}</div><p class="ds">${L2[0]}</p>${facts(o)}<p class="lr">${L2[1]}</p>`;}
   else if(setOpen)card=`<label class="sens">Sensitivity<input type="range" id="sens" min="0.3" max="3" step="0.05" value="${sens}"><span id="sensN">${sens.toFixed(2)}</span></label>`+sw('ivAuto','Auto-drink',autoPot)+sw('ivSnd','Sound',!muted);
-  else card=stat('Gold',goldIn(P))+(due()?stat('Dues',due()+' by 12'):'')+eco.contracts.map(c=>`<div class="kv${ready(c)?' ok':''}">${esc(c.title)}<span>${c.have}/${c.need}</span></div>`).join('')+(P.keys?stat('Keys',P.keys):'')+`<div class="kv pas">${PASS[P.key]}</div><button class="ab quit" data-act="quit">${quitT>performance.now()?'Leave them?':'Leave game'}</button>`;$('invCog').classList.toggle('on',setOpen);
+  else card=stat('Gold',goldIn(P))+(due()?stat('Dues',due()+' by midnight'):'')+eco.contracts.map(c=>`<div class="kv${ready(c)?' ok':''}">${esc(c.title)}<span>${ready(c)?'Done':c.have+'/'+c.need}</span></div><div class="kv tell">${ready(c)?'Return thou to Wizardo.':esc(tellOf(c))}</div>`).join('')+(P.keys?stat('Keys',P.keys):'')+`<div class="kv pas">${PASS[P.key]}</div><button class="ab quit" data-act="quit">${quitT>performance.now()?'Leave them?':'Leave game'}</button>`;$('invCog').classList.toggle('on',setOpen);
   b.innerHTML=`<div class="me"><canvas id="ivPort" width="${PX.FW}" height="${PX.FH}"></canvas><div class="vbar hp"><i id="ivHp"></i><em id="ivHpN"></em></div>${P.cls.mp?'<div class="vbar mp"><i id="ivMp"></i><em id="ivMpN"></em></div>':''}<div class="worn">${slotHtml('a',0,'arm')}${slotHtml('s',0,'arm')}</div></div><div class="bag">${hb}</div><div class="card">${card}</div>`;
   b.querySelectorAll('.slot').forEach(el=>{paintSlot(el,getZ(P,el.dataset.z,+el.dataset.s),P);el.classList.toggle('sel',!!pick_&&pick_.z==el.dataset.z&&pick_.s==+el.dataset.s);el.classList.toggle('use',el.dataset.z=='i'&&(P.sel===+el.dataset.s||inkIn()&&inkS===+el.dataset.s));});invLive();
 }
@@ -4651,7 +4772,7 @@ function invLive(){const c=$('ivPort');if(!c||!P)return;putFrame(c.getContext('2
 $('invBody').addEventListener('click',e=>{
   if(e.target.closest('#ivAuto')){autoPot=!autoPot;try{localStorage.setItem('wz_auto',autoPot?'1':'0');}catch(_){}renderInv();return;}
   if(e.target.closest('#ivSnd')){setMute(!muted);renderInv();return;}
-  const b=e.target.closest('button[data-act]');if(!b)return;if(b.dataset.act=='quit'){quitGame();return;}if(!pick_)return;const k=b.dataset.act,p=pick_;if(k=='ink'){inkS=p.s;toggleInv(false);showFlag('Draw');return;}
+  const b=e.target.closest('button[data-act]');if(!b)return;if(b.dataset.act=='quit'){quitGame();return;}if(!pick_)return;const k=b.dataset.act,p=pick_;if(k=='ink'){toggleInv(false);inkOut(p.s);return;}
   if(k=='slot')act('slot',{s:p.s});else if(k=='drop')act('drop',{z:p.z,s:p.s});else if(k=='all')act('drop',{z:p.z,s:p.s,all:1});
   else if(k=='on')act('mv',{a:[p.z,p.s],b:[getZ(P,p.z,p.s).t=='sp'?'s':'a',0]});else if(k=='off'){const i=P.inv.indexOf(null);if(i<0){showFlag('Full');return;}act('mv',{a:[p.z,0],b:['i',i]});}
   if(k!='slot')pick_=null;later();});
@@ -4687,22 +4808,23 @@ function castAbility(){if(!P||!up(P)||scene)return;const A=spOf(P);if(!A){showFl
 
 // ---------- HUD ----------
 const tog=(id,on)=>{const e=$(id);if(e._on!==on){e._on=on;e.classList.toggle('hidden',!on);}};
-let hudT=0;$('keys').firstChild.src=iconSrc('key');
+let hudT=0;$('keys').firstChild.src=iconSrc('key');$('pie').firstChild.src=iconSrc('pie');
 function updateHud(dt){
-  hudT-=dt;if(hudT>0)return;hudT=.1;if(inkS>=0&&!inkIn())inkS=-1;const dead=!!P.out&&place=='dungeon';
+  hudT-=dt;if(hudT>0)return;hudT=.1;if(inkS>=0&&(!inkIn()||P.hurt>0||!up(P)||P.eaten||panelOpen||invOpen)){const on=inkIn()&&P.hurt>0;inkOut(-1);if(on)showFlag('Thy hand is jostled');}inkBar();const dead=!!P.out&&(place=='dungeon'||!!P.ghost);
   $('hp').firstChild.style.width=Math.max(0,P.hp)/P.maxHp*100+'%';if(P.cls.mp)$('mp').firstChild.style.width=(P.mp/P.maxMp*100)+'%';{tog('keys',P.keys>0);if(P.keys>0)$('keys').lastChild.textContent=P.keys>1?P.keys:'';}
   hover=up(P)&&!P.eaten&&!panelOpen&&!invOpen?pickAt(W/2,H/2,true):null;
   hotbarHud();spHud();if(invOpen)invLive();
+  {const c=pieOf(),on=!!c&&c.left>0&&place=='dungeon';tog('pie',on);if(on){const n=Math.ceil(c.left),s=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if($('pie').lastChild.textContent!==s)$('pie').lastChild.textContent=s;$('pie').classList.toggle('low',n<20);}}
   tog('clock',has(P,'watch'));if(has(P,'watch')){const s=clockTxt();if($('clock').textContent!==s)$('clock').textContent=s;}
-  const hl=P.key=='healer',rise=hl&&!P.rez&&place=='dungeon'&&(P.downed>0||dead),lost=hl&&up(P)&&!P.eaten&&!panelOpen&&!invOpen?fallen(P).find(o=>!raising(o)):null;
-  tog('dead',dead||rise||!!lost);tog('leaveBtn',dead);if(!dead)tog('watchBtn',false);tog('riseBtn',!!rise);tog('raiseBtn',!!lost);if(lost){const s='Raise '+nameOf(lost);if($('raiseBtn').textContent!==s)$('raiseBtn').textContent=s;}tog('hotbar',!P.out);
-  if(dead){const w=watched(),n=party.filter(h=>h!==P&&up(h)&&h.wid!='c').length,s=w?nameOf(w)+(n>1?' ▸':''):n?'Watch ▸':'';if($('watchBtn').textContent!==s)$('watchBtn').textContent=s;tog('watchBtn',!!s);}
+  const hl=P.key=='healer',rise=hl&&!P.rez&&!P.sold&&place=='dungeon'&&(P.downed>0||dead),lost=hl&&up(P)&&!P.eaten&&!panelOpen&&!invOpen?fallen(P).find(o=>!raising(o)):null;
+  tog('dead',dead||rise||!!lost);{const no=dead&&nobody();tog('nightBtn',no);tog('deadT',dead);if(document.body.classList.contains('isdead')!==dead)document.body.classList.toggle('isdead',dead);if(dead){const lf=GRACES-eco.grace,m=(P.sold?'Thou art dead, and thy head was sold for '+HEADPAY+' gold. None can raise thee now.':'Thou art dead. All thy gear lieth by thy body.')+' '+(no?(lf>0?'None liveth to pay the quota. Let the night pass, and all shall rise at the surface and start from scratch. The tax collector will allow this '+(lf>1?lf+' times more.':'once more.'):'None liveth to pay the quota, and the tax collector will forgive no more.')+(party.some(h=>h.bot&&up(h)&&h.wid===P.wid)&&!P.sold?' Or wait: thy allies may yet raise thee.':''):'When the quota is met, thou shalt be raised at the surface, and start from scratch.');if($('deadT').textContent!==m)$('deadT').textContent=m;const nb=lf>0?'Let the night pass':'Meet thy end';if($('nightBtn').textContent!==nb)$('nightBtn').textContent=nb;}}if(!dead)tog('watchBtn',false);tog('riseBtn',!!rise);tog('raiseBtn',!!lost);if(lost){const s='Raise '+nameOf(lost);if($('raiseBtn').textContent!==s)$('raiseBtn').textContent=s;}tog('hotbar',!P.out);
+  if(dead){const w=watched(),n=party.filter(h=>h!==P&&up(h)).length,s=w?nameOf(w)+(n>1?' ▸':''):n?'Watch ▸':'';if($('watchBtn').textContent!==s)$('watchBtn').textContent=s;tog('watchBtn',!!s);}
   // a boss's health while it's awake and near
   const bs=enemies.filter(e=>(e.boss||e.kind=='rat')&&e.aggro&&Math.hypot(e.x-P.x,e.z-P.z)<34),bb=$('boss');bb.classList.toggle('hidden',!bs.length);
   if(bs.length){const B=bs.some(e=>e.boss)?bs.filter(e=>e.boss):bs,tot=B.reduce((a,o)=>a+Math.max(0,o.hp),0),mx=B.reduce((a,o)=>a+o.max,0)*(B[0].twin&&B.length==1?2:1);bb.querySelector('i').style.width=(tot/mx*100)+'%';}
 }
 // the dead look out through whoever is left: each tap moves on to the next of them, friends before allies, on any depth
-function nextWatch(){if(!P||!P.out)return;const l=party.map((h,i)=>i).filter(i=>i!==myIdx&&up(party[i])&&party[i].wid!='c').sort((a,b)=>(party[a].bot?1:0)-(party[b].bot?1:0)||a-b);if(!l.length)return;const i=l[(l.indexOf(specI)+1)%l.length];specI=i;fade=.5;eyeFor=null;if(party[i].wid!==P.wid)act('spec',{i});hudT=0;}
+function nextWatch(){if(!P||!P.out)return;const l=party.map((h,i)=>i).filter(i=>i!==myIdx&&up(party[i])).sort((a,b)=>(party[a].bot?1:0)-(party[b].bot?1:0)||a-b);if(!l.length)return;const i=l[(l.indexOf(specI)+1)%l.length];specI=i;fade=.5;eyeFor=null;if(party[i].wid!==P.wid)act('spec',{i});hudT=0;}
 // ---------- the castle's people: Wizardo's commissions, the two shops, the chest, the tax collector ----------
 let panelKind=null,panT=0;
 function openPanel(k){if(invOpen)toggleInv(false);panelKind=k;panelOpen=true;panT=performance.now();releaseSticks();$('panel').className='ov k-'+k;renderPanel();}
@@ -4712,22 +4834,23 @@ const card=(ic,name,sub,price,op,id,dis,cls='')=>`<button class="it ${cls}" data
 const brief=o=>{const x=itemObj(o);return o.t=='w'?Math.round(CLASSES[o.c].dmg*x.dmg)+' hit · '+(1/(CLASSES[o.c].rate*x.rate)).toFixed(1)+'/s':o.t=='a'?[x.def?Math.round(x.def*100)+'% block':'',x.hp?'+'+x.hp+' health':'',!x.def&&x.spd>1?'+'+Math.round((x.spd-1)*100)+'% speed':''].filter(Boolean).join(' · '):'';};
 function renderPanel(){
   if(!panelKind||!P)return;let h='',title='';const g=goldIn(P);
-  if(panelKind=='wiz'){title='Commissions';
-    const row=(c,op,p,dis,cls)=>card(CM[c.icon]||c.icon,esc(c.title)+(c.need>1?' ×'+c.need:''),cls=='mine'?(ready(c)?'Done':c.have+'/'+c.need+' · Depth '+c.depth):'Depth '+c.depth,p,op,c.id,dis,cls+(ready(c)?' done':''));
-    if(eco.contracts.length)h+='<div class="cols">'+eco.contracts.map(c=>ready(c)?row(c,'turnin','+'+c.reward+'g',0,'mine'):row(c,'drop','✕',0,'mine')).join('')+'</div><hr>';
-    h+='<div class="cols">'+eco.board.map(c=>row(c,'take',c.reward+'g',eco.contracts.length>=3,'')).join('')+'</div>';}
+  if(panelKind=='wiz'){title='Commissions';const C=eco.contracts,im=c=>iconSrc(CM[c.icon]||c.icon);
+    // the one in hand, with what is wanted in full; the rest wait until it is done or scrapped
+    for(const c of C)h+=`<div class="job${ready(c)?' done':''}"><img src="${im(c)}" alt=""><div><b>${esc(c.title)}</b><p>${esc(tellOf(c))}</p></div><div class="jr"><span>${ready(c)?'Done':c.have+' / '+c.need}</span>${ready(c)?`<button class="ab" data-op="turnin" data-id="${c.id}">Take ${c.reward}g</button>`:`<span class="g">${c.reward}g</span><button class="ab" data-op="drop" data-id="${c.id}">Scrap</button>`}</div></div>`;
+    h+=C.length?'<div class="when">One at a time. Finish it, or scrap it.</div>':'';
+    h+='<div class="jobs">'+eco.board.map(c=>`<button class="it" data-op="take" data-id="${c.id}"${C.length?' disabled':''}><img src="${im(c)}" alt=""><span>${esc(c.title)}<small>${esc(tellOf(c))}</small></span><b>${c.reward}g</b></button>`).join('')+'</div>';}
   else if(panelKind=='buy'){title='Buy';const it=(id,o)=>card(itemModel(o),esc(itemObj(o).n),brief(o),costOf(o.t,o.wi,P.key)+'g','buy',id,g<costOf(o.t,o.wi,P.key));
     h+='<div class="cols">'+['hp',...(P.cls.mp?['mp']:[]),'torch','oil','watch'].map(k=>it(k,{t:k})).join('')+SHOPW(P.key).map(i=>it('w:'+i,{t:'w',c:P.key,wi:i,lv:0})).join('')+SHOPA().map(i=>it('a:'+i,{t:'a',c:'',wi:i,lv:0})).join('')+'</div>';}
   else if(panelKind=='sell'){title='Sell';const all=P.inv.map((o,i)=>o&&o.t!='gold'&&o.t!='u'?['i',i,o]:null).filter(Boolean);if(P.arm)all.push(['a',0,P.arm]);if(P.sp)all.push(['s',0,P.sp]);
     h+='<div class="cols">'+all.map(([z,i,o])=>`<button class="it" data-op="sell" data-z="${z}" data-s="${i}"><img src="${iconOf(o)}" alt=""><span>${esc(itemName(o))}</span><b>${valueOf(o)}g</b></button>`).join('')+'</div>';}
   else if(panelKind=='chest'){title='Chest';h+=`<div class="gr chest">${Array.from({length:CHN},(_,i)=>slotHtml('c',i)).join('')}</div><hr><div class="gr mine">${Array.from({length:INV},(_,i)=>slotHtml('i',i,i<HOTN?'hb':'')).join('')}${slotHtml('a',0,'arm')}${slotHtml('s',0,'arm')}</div>`;}
-  else if(panelKind=='tax'){const left=due();title='';h+=left?`<div class="due">${left} gold</div><div class="when">by midnight</div>${g>=left?`<div class="early">Pay now: the next is ${Math.round(offNow()*100)}% less</div>`:''}<button class="big2" data-op="pay"${g<=0?' disabled':''}>Pay ${Math.min(left,g)}</button>`:'<div class="due">Paid</div>';}
+  else if(panelKind=='tax'){const left=due();title='';h+=left?`<div class="due">${left} gold</div><div class="when">by midnight. It shall not change.</div>${nextQ(offNow())<nextQ(0)?`<div class="early">Pay it all now, and the next quota is ${nextQ(offNow())}, not ${nextQ(0)}</div>`:''}<button class="big2" data-op="pay"${g<=0?' disabled':''}>Pay ${Math.min(left,g)}</button>`:'<div class="due">Paid</div>';}
   else if(panelKind=='visit'){const left=due(),gr=GRACES-eco.grace;title='';h+=left?`<div class="due">${left} gold</div><div class="when">now</div><div class="row">${g>0?`<button class="big2" data-op="vpay">Pay ${Math.min(left,g)}</button>`:''}<button class="big2${gr>0?'':' evil'}" data-op="vno">${gr>0?'Not yet':"I can't"}</button></div>`:'<div class="due">Paid</div>';}
   else if(panelKind=='seam'){title='Seamstress';h+='<div class="row tr">'+ORDER.map(k=>`<button class="cls${P.key==k?' on':''}" data-op="cls" data-c="${k}"><canvas class="pv" data-k="${k}" width="${PX.FW}" height="${PX.FH}"></canvas>${CLASSES[k].name}</button>`).join('')+'</div><hr><div class="cols ink">'+INKS.map((q,i)=>{const c=costOf('ink',i);return card('ink'+i,q.n,'',c+'g','buy','ink:'+i,g<c);}).join('')+'</div>';}
   // each of his specials has a price of its own: the one thing in the world he wants for it
   else if(panelKind=='rare'){title='Specials';const l=RARES.map((q,i)=>({q,i,a:SPECS[4+i],s:P.inv.findIndex(o=>o&&o.t=='u'&&o.wi==i),got:eco.rares.includes(q.k)}));l.sort((a,b)=>(b.s>=0)-(a.s>=0)||a.got-b.got||a.i-b.i);
     h+='<div class="cols">'+l.map(({q,i,a,s,got})=>s>=0?`<button class="it done" data-op="rare" data-s="${s}"><img src="${iconSrc('sp'+(4+i))}" alt=""><span>${a.n}<small>${a.d}</small></span><b class="wn">Trade<img src="${iconSrc('u'+i)}" alt=""></b></button>`:`<div class="it${got?' mine':' want'}"><img src="${iconSrc('sp'+(4+i))}" alt=""><span>${a.n}<small>${got?q.g+' · '+q.u:a.d}</small></span><b class="wn">${got?'✓':q.n}<img src="${iconSrc('u'+i)}" alt=""></b></div>`).join('')+'</div>';}
-  else if(panelKind=='shady'){const st=L.shady?L.shady.st:[],m=g;h+='<div class="cols">'+st.map(k=>`<button class="it" data-op="tome" data-i="${k}"${m<TOMES[k].p?' disabled':''}><img src="${iconSrc('tome'+k)}" alt=""><span>${TOMES[k].n}<small>${TOMES[k].d}</small></span><b>${TOMES[k].p}g</b></button>`).join('')+'</div>'+(st.length?'':'<div class="when">Sold out</div>');}
+  else if(panelKind=='shady'){const st=L.shady?L.shady.st:[],m=g;h+='<div class="cols">'+st.map(k=>`<button class="it" data-op="tome" data-i="${k}"${m<TOMES[k].p?' disabled':''}><img src="${iconSrc('tome'+k)}" alt=""><span>${TOMES[k].n}<small>${TOMES[k].d}</small></span><b>${TOMES[k].p}g</b></button>`).join('')+'</div>'+(st.length?'':'<div class="when">All is sold</div>');}
   $('panTitle').textContent=title;$('panGold').textContent=panelKind=='chest'||panelKind=='rare'?'':g+'g';const b=$('panBody'),sc=b.scrollTop;b.innerHTML=h;b.scrollTop=sc;
   b.querySelectorAll('canvas.pv').forEach(c=>putFrame(c.getContext('2d'),c.dataset.k,0,'idle',0,1));
   b.querySelectorAll('.slot').forEach(el=>paintSlot(el,getZ(P,el.dataset.z,+el.dataset.s),P));
@@ -4739,7 +4862,7 @@ $('panBody').addEventListener('click',e=>{if(fresh())return;const b=e.target.clo
   if(d.op=='vpay'||d.op=='vno'){act('visit',{op:d.op=='vpay'?'pay':'no'});closePanel();return;}
   if(d.op=='tome'){act('tome',{i:+b.dataset.i});later();return;}
   // giving up a commission takes two taps
-  if(d.op=='drop'&&!b._sure){b._sure=1;b.querySelector('b').textContent='Drop?';return;}
+  if(d.op=='drop'&&!b._sure){b._sure=1;b.textContent='Truly?';return;}
   if(b.dataset.id)d.id=isNaN(+b.dataset.id)?b.dataset.id:+b.dataset.id;if(b.dataset.z)d.z=b.dataset.z;if(b.dataset.s)d.s=+b.dataset.s;act('eco',d);later();});
 $('panClose').addEventListener('click',closePanel);
 $('panel').addEventListener('click',e=>{if(!fresh()&&e.target===$('panel'))closePanel();});
@@ -4764,7 +4887,7 @@ function pickAt(sx,sy,inReach){const b=P;let best=null,bs=1e9;if(!b||!L)return n
   return best;}
 // which creature is under the finger
 function foeAt(sx,sy){let best=null,bd=1e9;for(const e of enemies){if(e.dead||e.mim>0||e.act=='mim')continue;const h=eh(e),q=pr(e.x,e.y+h*.5+(e._lift||0),e.z);if(q.d<.2||q.d>26)continue;if(Math.abs(q.x-sx)<Math.max(26,Math.max(.45,e.r)*q.s)&&Math.abs(q.y-sy)<Math.max(30,h*.6*q.s)&&q.d<bd&&los(CXp,CZp,e.x,e.z)){bd=q.d;best=e;}}return best&&{e:best,d:bd};}
-function tapWorld(sx,sy){if(!P||state!='play'||panelOpen||invOpen||scene)return;if(P.out){if(place=='dungeon')nextWatch();return;}if(inkIn()&&!pickAt(sx,sy)){inkMove(sx,sy,1);return;}
+function tapWorld(sx,sy){if(!P||state!='play'||panelOpen||invOpen||scene)return;if(P.out){if(place=='dungeon'||P.ghost)nextWatch();return;}if(inkIn())return;
   const c=up(P)&&!P.eaten?pickAt(sx,sy):null,f=place=='dungeon'?foeAt(sx,sy):null;
   if(c&&!(f&&f.d<c.d+.3)){if(c.d<=c.reach){if(c.act[0]=='panel'){FXF.act(myIdx,'interact');openPanel(c.act[1]);}else act(c.act[0],c.act[1]);}else if(place!='dungeon'||c.d>c.reach+2.5)return;else c.far=1;if(!c.far)return;}
   // nothing to use there: strike where the finger pointed
@@ -4774,20 +4897,41 @@ function tapWorld(sx,sy){if(!P||state!='play'||panelOpen||invOpen||scene)return;
 let ac=null;const setMute=m=>{muted=m;store.set('bc_mute',m?'1':'0');muteLabel();if(m)bgm&&bgm.pause();else SFX.wake();};function bell(n){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();for(let k=0;k<n;k++){const T=ac.currentTime+.05+k*1.5;for(const[f,v,d]of[[131,.22,4],[262,.12,3],[314,.09,2.4],[392,.06,2],[527,.05,1.2]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.01);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(ac.destination);o.start(T);o.stop(T+d);}}}catch(e){}}
 // ---------- what every thing is, and what is said about it ----------
 const LORE={
- w:{knight:[['A short iron sword','It was blunt when they buried him with it. It has not improved.'],['A heavy axe','Made for coffin lids. It turned out to be good at the occupants, too.'],['A flanged mace','Property of a bishop who swore never to spill blood. He kept his word, technically.'],["A knight's blade",'The name on the pommel has been scratched out by the knight himself.'],['A two-handed maul','They say it hums when there is a full skeleton nearby.'],['A wavy two-hander','Forged in a burning chapel, because the smith would not leave until it was done.'],['A cleaver of dragon bone','The dragon is said to be still alive and still looking for it.'],['A sworn blade','It has never once been drawn against a friend. It has been asked to.'],["A gravedigger's cleaver",'Six feet long and six feet deep are the same thing to it.'],['A blade full of daylight','Quenched at noon on the longest day. It is warm all through winter.'],['A sword from under everything','It was found standing upright at the bottom of a hole nobody had dug.'],['A killer of kings','Four crowns so far. It lies very still whenever His Majesty walks by.'],['A spiked ball on a stick','The man who made it was a baker. Nobody talks about why he stopped.'],["The executioner's own",'He was a gentle man, his widow said. Very good with his hands.'],['A scythe, straightened','It still wants to be used in rows.']],
-  ranger:[['A small quick bow','Every poacher in the valley owns one. None of them have ever seen one.'],['A tall yew bow','Cut from the churchyard. The yew has grown back, facing the other way.'],["A hunter's bow",'Notched forty times down one limb. The last notch is only half cut.'],['A crossbow that reloads itself','The inventor lost an argument with it.'],['A pale, silent bow','The wood floats a little if you let go of it.'],["The gate warden's bow",'Nobody got in. Then again, nobody got out.'],['Strung with lightning','Your hair stands up when you hold it. So does everyone else\'s.'],['It finds the heart','It has only ever missed once, and she married him.'],['A bow like a feather','Lighter on nights with a moon. On nights without, you may lose it.'],['Two horns, one string','The dragon would like these back as well.'],['Strung with nothing','There is no string there. Do not look for it too closely.'],['It shoots down stars','Each arrow is a wish somebody else made.'],['A bow of wing bones','Something large did without them.'],['It cracks skulls','Slow to load, slower to forgive.'],['A harp that kills','She played it at his funeral. The front row did not get up.']],
-  wizard:[['A plain ash staff','Wizardo gives one to everybody. He has a barrel of them.'],['A skull on a stick','It was a professor. It still corrects your pronunciation.'],['A smouldering rod','Do not lean it against anything you like.'],['A staff of warm cinders','Raked out of the last house on Tanner\'s Row.'],['A staff from a pyre','The witch walked away. The staff stayed to watch.'],['It breathes out','There is a very small wyrm in the handle. It is very angry.'],['A sceptre of sunset','Point it at the horizon and evening comes early.'],['The flame never dies','Several people have tried drowning it. The river is still hot.'],['A burning heart, caged','It beats faster near other hearts.'],['A staff for ending things','The box it came in said: once only. Somebody crossed that out.'],['A sceptre from the deep','It is darker inside than outside.'],['The last fire','This is the one everything will burn down with. Mind the carpet.'],['Seven candles','One goes out every time somebody lies to you.'],['A staff of marrow','Crunches a little under the thumb.'],['It calls storms','They are not always in a good mood when they arrive.']],
-  healer:[['A smooth oak rod','For pointing at people who should sit down.'],['A silver censer','The smoke smells of whoever you miss.'],['A willow wand','Bends, forgives, springs back. Stings.'],['A gilded censer','Stolen from a cathedral, then prayed over, then stolen back.'],['A staff with a small sun','It rises whenever you wake up.'],["An abbess's crook",'She fetched a good many sheep back from the dark with it.'],["A saint's thurible",'He is in there. A little of him, anyway.'],['It brings the morning','No night has ever outlasted it. A few have tried.'],['A lantern of mercy','It lights up anything that is still worth saving.'],["A seraph's staff",'Six wings, four faces, one good solid stick.'],['A piece of the first dawn','It remembers when none of this was here.'],['The saints, singing','Off key, all of them. It works regardless.'],['A bell on a staff','Ring it and the hurt stops to listen.'],['A cup, always full','Best not to ask of what, or of whom.'],['A cross that weeps','Salt water. It has never said what is wrong.']]},
- a:[['A thin old cloak','More hole than cloak, but the holes are very well placed.'],['A leather jerkin','Whatever bites it gets a taste for you. And a mark on it.'],['Rings of iron','Every ring was somebody\'s wedding.'],['A coat of studs','The studs spell something if you stand far enough back.'],["The warden's plate",'He never took it off. They had to bury the smith with him.'],['A mantle of shadow','It hangs a moment behind you, as if thinking it over.'],['Mail made of bones','Two hundred and six pieces. It is a very exact fit.'],["A saint's robe",'There is one small hole over the heart, neatly darned.'],['A shield you can wear','It looked into the abyss. The abyss apologised.'],['A coat of wyrm scales','Shed, not taken. The wyrm insists on people knowing that.'],["A lich's bane, buckled",'The buckles do themselves up when one is close.'],['Plate fit for a king','Two kings, in fact. It outlived both of them.']],
- r:{'Tarnished chalice':'A last toast is still drying in the bottom.',"Saint's fingerbone":'It points at sinners. It is pointing at you.','Jeweled reliquary':'The box is worth more than the toe inside it.','Obsidian idol':'It was facing the other way a moment ago.',"Bishop's ring":'It came with some of the bishop.','Gilded skull':'He asked to be remembered. He was asked no more questions.','Censer chain':'Forty links. There were forty monks.','Crown shard':'Four more like it and somebody would have to start a war.','Black rosary':'Each bead is a tooth. Each tooth is a prayer.','Bone flute':'It only knows the one song, and so do you now.','Ember vial':'The last spark of a village. It would like to go home.','Weeping icon':'She has been crying for three hundred years. No one has asked.'},
- tome:['One read and you are home. The way back is your own affair.','It lists every name in the crypt. One of them is written in fresh ink.','The margins are full of push-ups.','Written by a man who ate forty eggs. He lived to write it, just.','The print is so quick that you finish before you start.','The last page is made of iron, and so was the author, by then.','Read it aloud, and stand well back from yourself.','Nobody has got to the end of it awake.','Somebody wrote down one whole summer afternoon.'],
- hp:['A red draught. Closes wounds','Tastes of iron. It is better not to wonder.'],mp:['A blue draught. Clears the head','Bottled from a well that dreams.'],swift:['Quick legs for a while','Drawn from hares, who were not consulted.'],fury:['Hit harder for a while','It was brewed during an argument.'],shade:['Not seen for a while','You will not be able to see your hands, either.'],
- oil:['Fills a lantern','Pressed from olives, according to the label. The label is nervous.'],bomb:['Throw it. Then do not be there','The fuse is as long as the maker\'s patience.'],snare:['A trap for something walking','It has caught nine fingers so far. All of them its owner\'s.'],music:['Draws the dead to it','They used to dance to this. You can see that they remember.'],
- torch:['Light, for as long as the oil lasts','The last man who carried it is also the reason you should.'],watch:['Tells the time','It stopped the night he died. It started again when you picked it up.'],key:['Opens a locked room, once','It is warm, as if someone had just let go.'],gold:['Coin of the realm','His Majesty\'s face, looking as though he already misses it.'],head:['Lay it in the ritual circle','It would like you to hurry.'],
- ink:['Draw on the walls until it is empty',['Beetles, wine, and a little of the seamstress.','Ground from the stamens of flowers that only open for funerals.','Scraped from church bells by moonlight.','A royal blue, for people who are not.','Snails. A very great many snails.','Soot from a lamp that was lit for somebody who never came.','You can probably guess.','It glows. She will not say why, and she washes her hands a lot.']],
- u:['It played at a wedding here once. It has not made a sound since, out of respect.','The bells do not ring. He took the clappers with him, for a joke.','Lit before the castle was built. It has burned through eleven owners.','It was red, until somebody looked at it for the last time.','It winks at the devout, and sometimes at others.','From the horse that knew the way out. It knew alone.','It fell in a field. The field has not slept properly since.','A good dog. The best dog. He is still waiting by some door.','The goose does not know. Best that it stays that way.']};
-LORE.sp=['It is mostly knees.','The trick is to have already left.','Shaken, never stirred.','Somebody is watching over you. They would like a word afterwards.','It was only ever played for children who would not wake.','He left the stage in the middle of his own funeral.','Eleven owners, and every one of them warm to the end.','The rose remembers who picked it.','The eye does not blink. That is the last thing they notice.','You will not feel the hooves. They will.','It fell once before. Nobody was left to complain.','He knows who the good ones are. He is wrong about you, but kindly.','The goose was only the beginning.'];
-const loreOf=o=>o.t=='sp'?[SPECS[o.wi].d,LORE.sp[o.wi]]:o.t=='w'?LORE.w[o.c][o.wi]||['','']:o.t=='a'?LORE.a[o.wi]||['','']:o.t=='r'?['A relic. Somebody will pay for it',LORE.r[o.c]||'']:o.t=='tome'?[P&&P.key=='wizard'?'Yours to read again and again':'Read it once',LORE.tome[o.wi]]:o.t=='ink'?[LORE.ink[0],LORE.ink[1][+o.c||0]]:o.t=='u'?['One of a kind. The collector wants it',LORE.u[o.wi]]:LORE[o.t]||['',''];
+ w:{knight:[['A short iron sword','\'Twas blunt when they buried him with it. It hath not improved.'],['A heavy axe','Made for coffin lids. It proved right good upon the occupants, too.'],['A flanged mace','It belonged to a bishop who swore ne\'er to spill blood. He kept his word, after a fashion.'],['A knight\'s own blade','The name upon the pommel was scratched out by the knight himself.'],['A two-handed maul','They say it hummeth when a whole skeleton standeth nigh.'],['A wavy two-hander','Forged in a burning chapel, for the smith would not leave till it was done.'],['A cleaver of dragon bone','The dragon yet liveth, \'tis said, and yet seeketh it.'],['A sworn blade','Never hath it been drawn against a friend. It hath been asked to.'],['A gravedigger\'s cleaver','Six feet long and six feet deep are all one to it.'],['A blade full of daylight','Quenched at noon upon the longest day. It keepeth warm all winter.'],['A sword from beneath all things','It was found standing upright in a pit that no man had digged.'],['A slayer of kings','Four crowns thus far. It lieth very still when His Majesty walketh by.'],['A spiked ball upon a stick','He that made it was a baker. None will say wherefore he ceased.'],['The headsman\'s own','A gentle man, quoth his widow, and very good with his hands.'],['A scythe beaten straight','It would fain be used in rows.']],
+  ranger:[['A small, quick bow','Every poacher in the vale owneth one. Not one of them hath ever seen one.'],['A tall yew bow','Cut from the churchyard. The yew hath grown back, facing the other way.'],['A hunter\'s bow','Forty notches down one limb. The last is but half cut.'],['A crossbow that loadeth itself','He that devised it lost a quarrel with it.'],['A pale and silent bow','Let go of it, and it floateth a little.'],['The gate warden\'s bow','None got in. Then again, none got out.'],['A bow strung with lightning','Thy hair standeth on end to hold it. So doth everyone\'s.'],['It findeth the heart','But once hath it missed, and she did marry him.'],['A bow light as a feather','Lighter on nights with a moon. On nights without, thou mayest lose it.'],['Two horns and one string','The dragon would have these back as well.'],['A bow strung with nothing','There is no string. Look not for it too closely.'],['It shooteth down stars','Each arrow is a wish that another made.'],['A bow of wing bones','Some great thing did without them.'],['It cracketh skulls','Slow to load, and slower to forgive.'],['A harp that slayeth','She played it at his burying. The front row rose not again.']],
+  wizard:[['A plain ash staff','Wizardo giveth one to every man. He hath a barrel of them.'],['A skull upon a stick','It was a scholar. It mendeth thy speech yet.'],['A smouldering rod','Lean it not against aught thou lovest.'],['A staff of warm cinders','Raked from the last house on Tanner\'s Row.'],['A staff from a pyre','The witch walked away. The staff did stay to watch.'],['It breatheth out','A very small wyrm dwelleth in the haft. It is very wroth.'],['A sceptre of sunset','Point it at the hills, and evening cometh early.'],['The flame that dieth not','Sundry men have tried to drown it. The river is hot still.'],['A burning heart, caged','It beateth faster nigh to other hearts.'],['A staff for ending things','Upon its box was writ: but once. Someone hath struck that out.'],['A sceptre from the deep','\'Tis darker within than without.'],['The last fire','With this shall all things burn at the end. Mind the rug.'],['Seven candles','One goeth out each time a man lieth to thee.'],['A staff of marrow','It cruncheth a little beneath the thumb.'],['It calleth storms','They come not always in good humour.']],
+  healer:[['A smooth oak rod','For pointing at folk who should sit them down.'],['A silver censer','The smoke smelleth of whomsoever thou missest.'],['A willow wand','It bendeth, forgiveth, and springeth back. It stingeth.'],['A gilded censer','Stolen from a cathedral, then prayed over, then stolen back.'],['A staff with a small sun','It riseth whensoever thou wakest.'],['An abbess\'s crook','Many a sheep did she fetch from the dark with it.'],['A saint\'s thurible','He is within. A little of him, at least.'],['It bringeth the morning','No night hath outlasted it, though a few have tried.'],['A lantern of mercy','It shineth upon aught that is yet worth the saving.'],['A seraph\'s staff','Six wings, four faces, and one good stout stick.'],['A piece of the first dawn','It remembereth when none of this was here.'],['The saints a-singing','Out of tune, every one. It serveth nonetheless.'],['A bell upon a staff','Ring it, and the hurt doth stop to hearken.'],['A cup that is ever full','Ask not of what, nor of whom.'],['A cross that weepeth','Salt water. Never hath it said what aileth it.']]},
+ a:[['A thin old cloak','More hole than cloak, yet the holes be very well placed.'],['A leather jerkin','Whatso biteth it getteth a taste for thee, and a mark besides.'],['Rings of iron','Every ring was once a wedding.'],['A coat of studs','Stand far enough off, and the studs spell somewhat.'],['The warden\'s plate','He ne\'er took it off. They must needs bury the smith with him.'],['A mantle of shadow','It hangeth a moment behind thee, as though it pondered.'],['Mail made of bones','Two hundred and six pieces. It fitteth most exactly.'],['A saint\'s robe','There is one small hole above the heart, neatly darned.'],['A shield that is worn','It looked into the abyss. The abyss begged pardon.'],['A coat of wyrm scales','Shed, not taken. The wyrm would have all men know it.'],['A lich\'s bane, with buckles','The buckles do themselves up when one draweth nigh.'],['Plate fit for a king','Two kings, in truth. It outlived them both.']],
+ r:{'Tarnished chalice':'A last toast yet drieth in the bottom.',"Saint's fingerbone":'It pointeth at sinners. It pointeth at thee.','Jeweled reliquary':'The box is worth more than the toe within.','Obsidian idol':'It faced the other way a moment since.',"Bishop's ring":'It came with some of the bishop.','Gilded skull':'He asked to be remembered. No more was asked of him.','Censer chain':'Forty links. There were forty monks.','Crown shard':'Four more such, and there must needs be a war.','Black rosary':'Each bead is a tooth. Each tooth is a prayer.','Bone flute':'It knoweth but one song, and now so dost thou.','Ember vial':'The last spark of a village. It would fain go home.','Weeping icon':'Three hundred years hath she wept. None hath asked her why.'},
+ tome:['One reading, and thou art home. The way back is thine own affair.','It nameth all who lie in the crypt. One name is writ in fresh ink.','The margins are full of feats of strength.','Writ by a man who ate forty eggs. He lived to finish it, barely.','The print is so quick that thou endest ere thou beginnest.','The last page is iron. So was he that wrote it, by then.','Read it aloud, and stand well back from thyself.','None hath come to the end of it awake.','One man set down a whole summer\'s afternoon.'],
+ hp:'It tasteth of iron. \'Tis better not to wonder.',mp:'Bottled from a well that dreameth.',swift:'Drawn from hares, who were not asked.',fury:'It was brewed in the midst of a quarrel.',shade:'Neither shalt thou see thine own hands.',
+ oil:'Pressed from olives, saith the label. The label seemeth uneasy.',bomb:'The fuse is as long as its maker was patient.',snare:'Nine fingers hath it caught thus far, all of them its owner\'s.',music:'They danced to this once. Plain it is that they remember.',
+ torch:'He that bore it last is the reason that thou shouldst.',watch:'It stopped the night he died. It went again when thou didst take it up.',key:'\'Tis warm, as though one had but now let go.',gold:'His Majesty\'s face, and it seemeth to miss the coin already.',head:'It biddeth thee make haste.',
+ ink:['Beetles, wine, and a little of the seamstress.','Ground from flowers that open only for buryings.','Scraped from church bells by moonlight.','A royal blue, for folk who are not.','Snails. A very great many snails.','Soot from a lamp lit for one who never came.','Belike thou canst guess.','It gloweth. She will not say why, and she washeth her hands full oft.'],
+ u:['It played once at a wedding here. Out of respect, it hath made no sound since.','The bells ring not. He took the clappers with him, for a jest.','Lit ere the castle was built. It hath burned through eleven owners.','It was red, till one looked upon it for the last time.','It winketh at the devout, and now and then at others.','From the horse that knew the way out. It alone knew.','It fell in a field. The field hath not slept well since.','A good dog. The best dog. He waiteth yet by some door.','The goose knoweth not. Best it stay so.'],
+ sp:['\'Tis mostly knees.','The art is to have left already.','Shaken, never stirred.','One watcheth over thee. He would have a word hereafter.','It was played only for children who would not wake.','He quit the stage in the midst of his own burying.','Eleven owners, and every one warm unto the end.','The rose remembereth who plucked it.','The eye blinketh not. That is the last thing they mark.','Thou shalt not feel the hooves. They shall.','It fell once before. None was left to complain.','He knoweth the good ones. He is wrong about thee, but kindly.','The goose was but the beginning.']};
+const isWz=()=>P&&P.key=='wizard',RD='It toucheth all who stand in the circle. ';
+// what a thing doth, to the very number
+const DOTH={
+ tome:[RD+'It beareth them home to the castle.','It raiseth the nearest dead friend, and any who lie in the circle, with 60% of their health.',RD+'+15% harm dealt, for ever.',RD+'+25 health, for ever.',RD+'+8% swiftness, for ever.',RD+'−10% harm taken, for ever.','It burneth every foe within 14 metres.','Every foe within 20 metres sleepeth 25 seconds, save great bosses and spirits.','It lighteth the whole of this depth, for all.'],
+ hp:'Drink, and it mendeth 60 of thy health at once. Whilst a boss\'s wound festereth, but 30.',mp:'Drink, and it giveth back 60 mana at once.',swift:'Drink, and thou runnest 35% faster for 25 seconds.',fury:'Drink, and thou smitest 50% harder for 20 seconds.',shade:'Drink, and no foe seeth thee beyond 1.6 metres for 12 seconds. To strike endeth it.',
+ oil:'It filleth thy emptiest lantern to the brim.',bomb:d=>`Cast it, and 1 second later it bursteth: up to ${120+15*d} harm to all within 3.8 metres. Thee also.`,snare:d=>`Set it down. The first foe to tread there taketh ${70+18*d} harm, and is held fast 5 seconds.`,music:'Set it down, and it playeth 12 seconds. The dead within 22 metres come to hearken.',
+ torch:'It lighteth thy way. A full lantern burneth near 4 minutes.',watch:'It showeth thee the hour, that thou mayest know when midnight is nigh.',key:'It openeth one locked room, and is spent.',gold:'Coin, for the shops and the King\'s taxes.',head:'Lay it in the ritual circle, and thy friend shall rise again. Or sell it for 50 gold, and then none can raise him till the quota is met.',ink:'Draw therewith upon wall or floor. Thy sight is held still, and thy finger is the brush. A full bottle runneth 60 metres, and the marks stay for ever.',
+ r:'It doth nothing for thee. Sell it at the pawn man\'s stall.'};
+const SPX=[()=>'It smiteth all within 3.3 metres and casteth them back, reeling.',()=>'Thou slippest up to 5 metres the way thou movest, in a blink.',()=>'It leapeth from foe to foe, taking 40% of each one\'s health: 15% from the great, 10% from bosses.',()=>'A circle 3.5 metres wide, for 4 seconds. All friends within take but half harm.',
+ ()=>'All foes within 10 metres sleep 9 seconds, or till they are struck. Not bosses.',()=>'For 7 seconds none seeth thee, and thou runnest 35% faster. A phantom tune draweth the dead away.',d=>`It dealeth ${70+24*d} harm to all within 5.5 metres, casteth them back, and burneth them 5 seconds.`,d=>`It dealeth ${38+14*d} harm to all within 7.5 metres, and holdeth them fast 4 seconds.`,()=>'It striketh the mightiest foe thou seest within 16 metres. A common foe doth all but perish; the great lose 40%, bosses 9%.',d=>`Thou ridest 8.5 metres through thy foes: ${60+20*d} harm to each, and they reel above a second.`,d=>`Ten stars fall within 13 metres, each dealing ${46+16*d} harm.`,d=>`A hound hunteth beside thee 16 seconds. Each bite dealeth ${26+10*d} harm.`,()=>'For 15 seconds every foe thou slayest letteth fall 4 to 10 gold more, and richer still the deeper thou goest.'];
+const ARMX=o=>{const a=itemObj(o),l=[];if(a.rev&&!(P&&P.key=='healer'))l.push(`Thou raisest a fallen friend in ${a.rev} seconds, not 3.`);if(a.jerk)l.push('Whatso striketh thee is marked 4 seconds, and a marked foe taketh 30% more harm.');if(a.pull)l.push(`The dead within ${a.pull} metres come at thee first.`);return l.join(' ');};
+const WPNX={knight:'A blow maketh foes reel, and biteth deeper into any that burn.',ranger:'An arrow marketh its foe, and a marked foe taketh 30% more harm. It biteth deepest into any that reel.',wizard:'A bolt bursteth and setteth foes alight. Upon a marked foe the burst is wider.',healer:'A bolt that hitteth a foe mendeth thy most hurt friend. One that passeth through a friend mendeth him, and wardeth him from 40% of harm.'};
+// [what it is and doth, what is said of it]
+const loreOf=o=>{const d=P&&P.wid!='c'?depth:1,L2=(a,b)=>[a,b||''];
+  if(o.t=='w'){const q=LORE.w[o.c][o.wi]||['',''];return L2(q[0]+'. '+WPNX[o.c],q[1]);}
+  if(o.t=='a'){const q=LORE.a[o.wi]||['',''];return L2(q[0]+'. '+ARMX(o),q[1]);}
+  if(o.t=='sp')return L2(SPX[o.wi](d),LORE.sp[o.wi]);
+  if(o.t=='u'){const q=RARES[o.wi];return L2(`The collector would have it. He giveth ${SPECS[4+o.wi].n} for it, and ${q.g.toLowerCase()} for the yard: ${q.u.toLowerCase()}, for ever.`,LORE.u[o.wi]);}
+  if(o.t=='r')return L2(DOTH.r,LORE.r[o.c]);
+  if(o.t=='tome')return L2(DOTH.tome[o.wi]+(isWz()?' Thou mayest read it again and again.':' It is spent in the reading.'),LORE.tome[o.wi]);
+  if(o.t=='ink')return L2(DOTH.ink,LORE.ink[+o.c||0]);
+  return L2(typeof DOTH[o.t]=='function'?DOTH[o.t](d):DOTH[o.t]||'',LORE[o.t]);};
 // ---------- title music ----------
 const bgm=$('bgm');let muted=store.get('bc_mute')=='1',mFade=null;
 function music(on){if(!bgm)return;clearInterval(mFade);
@@ -4810,7 +4954,7 @@ let newArm=0;
 $('solo').addEventListener('click',()=>{const s=loadSave(),b=$('solo');
   // with a save on this device, the first tap only asks; a second tap within a few seconds starts over
   if(s&&performance.now()-newArm>4000){newArm=performance.now();b.textContent='Erase Day '+s.eco.day+'?';setTimeout(()=>{b.textContent='New game';},4000);return;}
-  b.textContent='New game';store.del('bc_save');dropNet();startSolo();});
+  b.textContent='New game';store.del('bc_save');store.del('bc_ink');dropNet();startSolo();});
 $('cont').addEventListener('click',()=>{const s=loadSave();if(!s)return;dropNet();startSolo(s.cls,s);});
 $('host').addEventListener('click',()=>{dropNet();connect({t:'host'});});
 $('join').addEventListener('click',()=>{const c=$('code').value.trim().toUpperCase();if(c.length!=4){msg('Enter the 4-letter room code');return;}dropNet();requestFS();connect({t:'join',code:c});});
@@ -4838,7 +4982,7 @@ $('name').value=store.get('bc_name');
 $('srv').value=store.get('bc_srv')||(location.protocol.startsWith('http')&&!/claude/.test(location.hostname)?location.host:'');
 // ---------- input: the left thumb walks, the right one looks, a tap uses or picks up or strikes ----------
 const ptr={},RAD=55;
-function releaseSticks(){mv.id=null;mv.x=mv.z=0;look.id=null;atkHold=0;}
+function releaseSticks(){mv.id=null;mv.x=mv.z=0;look.id=null;atkHold=0;inkId=null;}
 const turnView=(dx,dy)=>{const k=Math.max(.0036,2.6/Math.max(W,H));yaw+=dx*k*1.15*sens;look0=Math.max(-1.25,Math.min(1.25,look0+dy*k*sens));};
 // the right half of the screen: drag to look, tap to use or strike, keep a finger still to go on striking (and drag from
 // there to aim). A second finger tapped beside the first is the class ability; so is the right mouse button
@@ -4849,32 +4993,34 @@ cv.addEventListener('pointerdown',e=>{const id=e.pointerId;if(scene){skipScene()
   if(e.button==2){if(state=='play'&&!panelOpen&&!invOpen)castAbility();return;}
   ptr[id]={x:e.clientX,y:e.clientY,t:performance.now(),m:0,r:right(e)};
   if(state!='play'||panelOpen||invOpen)return;
+  if(inkIn()){if(inkId===null){inkId=id;inkDown(e.clientX,e.clientY);try{cv.setPointerCapture(id);}catch(_){}}return;}
   if(!ptr[id].r){if(mv.id===null){mv.id=id;mv.ox=e.clientX;mv.oy=e.clientY;mv.x=mv.z=0;}}
-  else if(look.id===null){look.id=id;look.lx=e.clientX;look.ly=e.clientY;setTimeout(()=>holdStart(id),place=='castle'?550:330);if(inkIn())inkMove(e.clientX,e.clientY);}
+  else if(look.id===null){look.id=id;look.lx=e.clientX;look.ly=e.clientY;setTimeout(()=>holdStart(id),place=='castle'?550:330); }
   else{ptr[id].ab=1;for(const k of others(id))if(!ptr[k].h)ptr[k].two=1;}
   try{cv.setPointerCapture(id);}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{
   const p=ptr[e.pointerId];if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>(e.pointerType=='mouse'?5:13))p.m=1;
-  if(look.id===e.pointerId){if(p&&p.m&&state=='play'&&!invOpen&&!panelOpen)if(inkIn())inkMove(e.clientX,e.clientY);else turnView(e.clientX-look.lx,e.clientY-look.ly);look.lx=e.clientX;look.ly=e.clientY;}
+  if(inkId===e.pointerId){const l=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of l.length?l:[e])inkTo(q.clientX,q.clientY);return;}
+  if(look.id===e.pointerId){if(p&&p.m&&state=='play'&&!invOpen&&!panelOpen)turnView(e.clientX-look.lx,e.clientY-look.ly);look.lx=e.clientX;look.ly=e.clientY;}
   if(mv.id===e.pointerId){let dx=e.clientX-mv.ox,dy=e.clientY-mv.oy;const l=Math.hypot(dx,dy);if(l<6){mv.x=mv.z=0;return;}if(l>RAD){dx*=RAD/l;dy*=RAD/l;}mv.x=dx/RAD;mv.z=-dy/RAD;}
 });
-const lift=e=>{const p=ptr[e.pointerId];delete ptr[e.pointerId];
-  if(mv.id===e.pointerId){mv.id=null;mv.x=mv.z=0;}if(look.id===e.pointerId){look.id=null;atkHold=0;inkEnd();}
+const lift=e=>{const p=ptr[e.pointerId];delete ptr[e.pointerId];if(inkId===e.pointerId){inkId=null;if(p&&!p.m){inkQ=[];inkDot(p.x,p.y);}inkEnd();return;}
+  if(mv.id===e.pointerId){mv.id=null;mv.x=mv.z=0;}if(look.id===e.pointerId){look.id=null;atkHold=0;}
   if(e.type!='pointerup'||!p||p.m||performance.now()-p.t>=(p.r?420:300))return;
   if(p.ab)castAbility();else if(!p.two&&!p.h)tapWorld(p.x,p.y);};
 for(const n of['touchstart','touchend'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
-$('watchBtn').addEventListener('click',nextWatch);$('leaveBtn').addEventListener('click',()=>act('leave'));$('riseBtn').addEventListener('click',()=>act('rez'));$('raiseBtn').addEventListener('click',()=>act('raise'));
+$('watchBtn').addEventListener('click',nextWatch);$('nightBtn').addEventListener('click',()=>act('night'));$('riseBtn').addEventListener('click',()=>act('rez'));$('raiseBtn').addEventListener('click',()=>act('raise'));
 addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.target.tagName=='INPUT')return;keys[k]=true;if(k.startsWith('arrow')||k==' ')e.preventDefault();
   if(state!='play')return;if(scene){skipScene();return;}
-  if(k=='escape'){if(panelOpen)closePanel();else if(invOpen)toggleInv(false);}
+  if(k=='escape'){if(inkIn())inkOut(-1);else if(panelOpen)closePanel();else if(invOpen)toggleInv(false);}
   if(k=='i'||k=='tab'){e.preventDefault();toggleInv(!invOpen);}
   if(!e.repeat){if(k=='r')castAbility();if((k=='f'||k=='g')&&!panelOpen){const c=pickAt(W/2,H/2,true);if(c)c.act[0]=='panel'?openPanel(c.act[1]):act(c.act[0],c.act[1]);}const dg=/^Digit([1-3])$/.exec(e.code);if(dg){const s=dg[1]-1;if(e.shiftKey)act('drop',{z:'i',s});else if(!invOpen&&!panelOpen)slotTap('i',s);}}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;releaseSticks();});
-const keyLook=dt=>{if(panelOpen||invOpen||P&&P.out&&watched())return;yaw+=((keys.arrowright||keys.e?1:0)-(keys.arrowleft||keys.q?1:0))*2.4*dt;look0=Math.max(-1.25,Math.min(1.25,look0+((keys.arrowdown?1:0)-(keys.arrowup?1:0))*1.6*dt));};
+const keyLook=dt=>{if(panelOpen||invOpen||inkIn()||P&&P.out&&watched())return;yaw+=((keys.arrowright||keys.e?1:0)-(keys.arrowleft||keys.q?1:0))*2.4*dt;look0=Math.max(-1.25,Math.min(1.25,look0+((keys.arrowdown?1:0)-(keys.arrowup?1:0))*1.6*dt));};
 // ---------- boot ----------
 let glScale=1;
 function resize(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);F=H*.86;
