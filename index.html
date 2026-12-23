@@ -71,6 +71,7 @@ body.isdead #flag{display:none!important}#dead{flex-wrap:wrap}
 #chatBtn{position:fixed;top:max(8px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 46px);width:38px;height:38px;padding:0;border:1px solid #5a4848;background:rgba(18,12,12,.75);display:grid;place-items:center;color:#c8b48c}
 #say{position:fixed;z-index:6;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;width:min(440px,64vw)}#say input{flex:1;min-width:0}
 /* ---------- the menu ---------- */
+#build{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));margin:0!important;font-size:15px;color:#a89a84;text-shadow:0 1px 3px #000}#sel>#msg{margin-bottom:auto}
 .mv{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(720px,94vw)}#mDiff{width:min(420px,90vw)}#mDiff button{min-height:46px;font-size:17px}
 #slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.sv{display:flex;align-items:center;gap:6px;min-height:56px;padding:5px 6px 5px 12px;border:1px solid #5a4848;background:#140e0f;text-align:left;font-size:18px;line-height:1.1;color:#d8c4a4}.sv span{flex:1;min-width:0}.sv small{display:block;font-size:13px;color:#8d8172;margin-top:3px}.sv.empty{border-style:dashed;color:#6e6252}.sv .ab{padding:6px 11px;min-height:44px}.sv .del{color:#c07060;border-color:#5a3030;background:#1a0d0d}
 /* ---------- slots ---------- */
@@ -145,6 +146,7 @@ body.lefty #hotbar{right:auto;left:max(12px,env(safe-area-inset-left))}body.left
   <div class="mv hidden" id="mLoad"><div id="slots"></div><div class="row"><button class="go alt" data-back>Back</button></div></div>
   <div class="row hidden" id="net"><input id="name" maxlength="12" placeholder="Name" aria-label="Name"><input id="srv" placeholder="Server" aria-label="Server" autocomplete="off" autocapitalize="off"><span class="row hidden" id="jnRow"><input id="code" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off" autocapitalize="characters"><button class="go" id="join">Join</button><button class="go alt" data-back>Back</button></span></div>
   <p id="msg"></p>
+  <div id="build"></div>
 </div>
 
 <div id="inv" class="ov hidden"><div class="panel"><button id="invCog" class="x" aria-label="Settings"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path fill-rule="evenodd" d="M10.2 2h3.6l.5 2.6 1.8.8 2.2-1.5 2.5 2.5-1.5 2.2.8 1.8 2.6.5v3.6l-2.6.5-.8 1.8 1.5 2.2-2.5 2.5-2.2-1.5-1.8.8-.5 2.6h-3.6l-.5-2.6-1.8-.8-2.2 1.5-2.5-2.5 1.5-2.2-.8-1.8L1.3 14.5v-3.6l2.6-.5.8-1.8-1.5-2.2 2.5-2.5 2.2 1.5 1.8-.8zM12 8.6a3.4 3.4 0 100 6.8 3.4 3.4 0 000-6.8z"/></svg></button><button id="invClose" class="x" aria-label="Close">✕</button><div id="invBody"></div></div></div>
@@ -170,6 +172,9 @@ try{const o=JSON.parse(store.get('wz_set')||'{}');for(const k in OPT0)if(typeof 
 const saveOpt=()=>store.set('wz_set',JSON.stringify(OPT)),buzz=p=>{if(OPT.buzz&&navigator.vibrate)try{navigator.vibrate(p);}catch(e){}};
 let W=innerWidth,H=innerHeight,F=H*.86,resScale=1;
 
+// which build this is: shown on the title screen, and a guest must have the same one as the host, or their walls would not agree.
+// Count it up with every file that is given out
+const BUILD=5,BUILT='22 Dec 2026';
 // ---------- data ----------
 // Every class sets up one effect and pays off another class's effect. Weapons only tune the numbers.
 const CLASSES={
@@ -272,7 +277,7 @@ function bossTitle(kind,n,dp){const base=n>1?'The Twin Liches':BOSSES[kind].name
 const PV={knight:[0,1,1,0,1,0,1,0,1,0,1,0,1,1,1],ranger:[0,1,0,0,1,1,0,1,0,1,0,1,0,0,1],wizard:[0,1,0,1,1,1,0,1,0,1,0,1,0,1,0],healer:[0,1,0,1,0,0,1,0,1,0,1,0,1,0,1]};
 const lookOf=(c,wi)=>wi<0?-1:((PV[c]||[])[wi]||0)+2*[0,0,1,2,3,4][(WEAPONS[c][wi]||{}).tier||0];
 const pvOf=h=>lookOf(h.key,h.w);
-const ORDER=['knight','ranger','wizard','healer'],KINDS=['sk','arch','shield','colossus','lich','warden','reaper','wyrm','brood','ghoul','spider','ratling','wraith','brute','rat','spirit','hollow','dread','mourner','wailer'];
+const ORDER=['knight','ranger','wizard','healer'],KINDS=['sk','arch','shield','colossus','lich','warden','reaper','wyrm','brood','ghoul','spider','ratling','wraith','brute','rat','spirit','hollow','dread','mourner','wailer','gunner'];
 const DOWN_TIME=15,BOW_T=.13; // how long it takes to draw a bow
 let PITCH=0,SA=0,CA=1;
 const HOTN=3,INV=8;   // three things to hand, five more in the pack, and one worn
@@ -284,8 +289,8 @@ const TOMES=[{n:'Tome of Return',d:'Beareth all in the circle home',p:40,c:[.4,.
 const SLOW={knight:[[.75,.2,.35],[1.5,.32,.15]],ranger:[[1,.15,.6],[1.6,.24,.45]],wizard:[[1,.3,.3],[1.3,.36,.22]],healer:[[1,.15,.65],[1.2,.2,.55]]};
 function slowOf(c,w){if(w===FIST[c])return[.12,.6];const[[r0,s0,m0],[r1,s1,m1]]=SLOW[c],k=Math.max(-.3,Math.min(1.3,(w.rate-r0)/(r1-r0)));
   return[Math.max(.1,s0+(s1-s0)*k),Math.max(.1,Math.min(.75,m0+(m1-m0)*k))];}
-// what the seamstress mixes: enough in a bottle for about fifteen metres of line
-const INKS=[{n:'Crimson dye',c:'#c21c26',p:5},{n:'Saffron dye',c:'#eaa424',p:5},{n:'Verdigris dye',c:'#3cab6c',p:5},{n:'Royal dye',c:'#3c5ce0',p:5},{n:'Violet dye',c:'#9c4cd4',p:5},{n:'Lampblack ink',c:'#141018',p:4},{n:'Bone ink',c:'#efe6cf',p:4},{n:'Ghost ink',c:'#74ffd6',p:12,glow:1}],INK_LEN=60;
+// what the seamstress mixes: enough in a bottle for a hundred and fifty metres of line
+const INKS=[{n:'Crimson dye',c:'#c21c26',p:5},{n:'Saffron dye',c:'#eaa424',p:5},{n:'Verdigris dye',c:'#3cab6c',p:5},{n:'Royal dye',c:'#3c5ce0',p:5},{n:'Violet dye',c:'#9c4cd4',p:5},{n:'Lampblack ink',c:'#141018',p:4},{n:'Bone ink',c:'#efe6cf',p:4},{n:'Ghost ink',c:'#74ffd6',p:12,glow:1}],INK_LEN=150;
 // one of each in a whole run. Only one man wants them, and what he leaves in the yard in return is there to stay
 const RARES=[{k:'lute',n:'The Silent Lute',g:'A band',u:'+1.1 health each second'},{k:'jester',n:"Dead Fool's Cap",g:'A jester',u:'+25% gold found'},{k:'coal',n:'Everburning Coal',g:'Braziers',u:'Lanterns burn two thirds longer'},{k:'rose',n:'Petrified Rose',g:'Rose beds',u:'+25 health'},{k:'eye',n:"Saint's Glass Eye",g:'Bright banners',u:'+12% harm dealt'},{k:'horse',n:'Silver Horseshoe',g:'A horse',u:'+8% swiftness'},{k:'moon',n:'Shard of the Moon',g:'A moonlit well',u:'Specials return a third sooner'},{k:'dog',n:"Royal Hound's Collar",g:'A hound',u:'8% less harm taken'},{k:'goose',n:'Golden Egg',g:'A goose',u:'Shops ask 20% less'}];
 // ---------- specials: one worn at a time. The first four come with a trade; the rest are what the man in the yard gives
@@ -753,6 +758,22 @@ function bruteM(P){const F3=K(196,160,136,'flesh'),AP=K(214,190,164,'apron'),TR=
       const c=(a,b)=>plus(plus(H2,mul(d,a)),mul(n,b)),B=K(150,146,144,'rust');const A=[c(8,3),c(30,4),c(31,-11),c(8,-10)];for(const x of[-.7,.7])face(A.map(p=>plus(p,[x,0,0])),B);
       loft(Yr(q.nk[0],q.nk[2]+1,[[q.nk[1]+2,7,7.4],[q.nk[1]+4,5.6,6]]),10,K(120,96,60,'cloth'),{cap:0});}});}
 
+// the man with the shotgun: very tall, a sack over his head, a long black coat, a hat as wide as his shoulders. P.gun: 0 carried
+// low, 1 at the shoulder, 2 kicking, 3 broken open
+function gunnerM(P){const CT=K(44,40,46,'cloth'),HT=K(30,27,30,'leather'),SK=K(120,110,96,'leather'),IR=K(92,92,100,'steel'),G=P.gun||0,EY=K(255,236,190,'flat',2.6);
+  human(P,{leg:K(40,36,40,'cloth'),shin:K(40,36,40,'cloth'),hip:CT,shoeC:K(34,28,26,'leather'),shirt:K(66,56,50,'cloth'),yoke:CT,sleeve:CT,fore:CT,hand:SK,skin:SK,w:.94,hs:1.04,face:'fSack',noNose:1,hair:K(150,130,100,'cloth'),hairLine:0,lean:G==2?-3:G?1.5:3,
+    arms:(g,P)=>G==3?g==1?[[.35,-.92,.1],[-.45,.05,.85]]:[[-.3,-.9,.3],[.75,.25,.6]]:G?g==1?[[.75,-.42,-.3],[-.75,.5,.55]]:[[-.05,-.28,1],[.42,.3,.95]]:g==1?[[.28,-.95,-.22],[-.3,-.42,.85]]:[[-.22,-.9,.4],[.62,-.32,.72]],
+    extra:(P,q)=>{const h=q.hd,hy=q.hy,sw=Math.sin(P.ph||0)*(P.mv?1.6:.2);
+      // the coat, open down the front and dragging behind; a collar turned up
+      loft([{c:[0,hy+28,0],r:[10.6,6.8]},{c:[0,hy+14,-.4],r:[10.4,7.6]},{c:[0,hy-6,-1.2],r:[11,9]},{c:[sw*.6,hy-24,-3],r:[13,11.5]},{c:[sw,hy-39,-5],r:[15,14]}],14,CT,{cap:0,skip:(k,i)=>k?i<2||i>11:i<1||i>12,jag:null});
+      loft(Yr(q.nk[0],q.nk[2],[[q.nk[1]-3,8,7.4],[q.nk[1]+5,8.8,8.6]]),12,CT,{cap:0,skip:(k,i)=>i<2||i>9});
+      // the hat hangs low over two pale eyes
+      loft(Yr(h[0],h[2]-.6,[[h[1]+4.6,16.5,15.5],[h[1]+5.8,16,15],[h[1]+6.4,7.4,7.8]]),16,HT);loft(Yr(h[0],h[2]-.4,[[h[1]+6,7.4,7.8],[h[1]+12,7,7.4],[h[1]+16,5.6,6.6],[h[1]+16.6,3,3.6]]),14,HT);
+      for(const g of[1,-1])gem([h[0]+g*2.5,h[1]+1.7,h[2]+6.9],.72,EY);
+      // the gun: from the hand on the grip through the hand under the barrels
+      const Ra=q.hands[1],La=q.hands[-1],dr=nrm(G==3?[-.5,-.12,.85]:G==2?[-.02,.3,1]:G?[-.02,.02,1]:sub(La,Ra)),b0=plus(Ra,mul(dr,3)),br=G==3?nrm([-.35,-.75,.6]):dr,b1=plus(b0,mul(br,G==3?34:42)),sd=nrm(cross(dr,[0,1,0]));
+      for(const s of[-1.35,1.35])tube(plus(b0,mul(sd,s)),plus(b1,mul(sd,s)),1.45,1.3,7,IR);for(const s of[-1.35,1.35])gem(plus(b1,mul(sd,s)),.95,K(6,5,6,'flat'));
+      tube(plus(b0,mul(br,5)),plus(b0,mul(br,17)),2.3,2,6,WOOD);tube(plus(b0,mul(dr,2)),plus(Ra,mul(dr,-4)),2.6,2.3,6,IR);tube(plus(Ra,mul(dr,-3)),plus(plus(Ra,mul(dr,-19)),[0,-4,0]),1.9,3.3,6,WOOD);}});}
 // ---- three that are worse than the rest ----
 // draw something upright, then turn the whole of it about a point (pitch, yaw, roll)
 function turned(fn,c,rx,ry,rz){const n=F.length,g=GL.length;fn();const T=v=>{let[x,y,z]=sub(v,c),a=Math.cos(rz),b=Math.sin(rz);[x,y]=[x*a-y*b,x*b+y*a];a=Math.cos(rx);b=Math.sin(rx);[y,z]=[y*a-z*b,y*b+z*a];a=Math.cos(ry);b=Math.sin(ry);[x,z]=[x*a+z*b,z*a-x*b];return plus(c,[x,y,z]);};
@@ -864,6 +885,7 @@ def('spider',spiderM,{w:W8(),a:[{rear:1},{rear:.2,ph:.8}]},1.25);
 def('ghoul',ghoulM,{w:W8(),a:[{atk:1,jaw:1,up:1},{atk:2,jaw:.6}],l:[{leap:1,jaw:1}]},1.15);
 def('wraith',wraithM,{w:W8(),a:[{atk:1},{atk:2}]},1.1);
 def('brute',bruteM,{w:W8(),a:[{atk:1},{atk:2}]},1.38);
+def('gunner',gunnerM,{w:W8(),a:[{gun:1},{gun:2},{gun:3}]},1.27);
 def('dread',dreadM,{w:W8(),r:W8({run:1}),a:[{still:1},{run:1,atk:2,ph:.6}]},1.4);
 def('mourner',mournerM,{w:[0,1,2,3].map(q=>({q})),a:[{q:3},{q:3}]},1.16);
 def('wailer',wailerM,{w:W8(),a:[{scr:1},{scr:1,b:1}],s:[{sit:1},{sit:1,b:-2.5,ph:1}]},1.12);
@@ -2706,7 +2728,7 @@ const eyes=()=>watched()||P;
 // ---- how hard it is: what was chosen when the game was made, and how many are playing ----
 // hp, dmg: the dead against the measure in MOB; boss: a boss's health; quota: the King's dues; mobs: more or fewer in every
 // room; grace: how many times the tax collector lets a debt ride before thou art fired
-const DIFF=[{n:'Easy',hp:.7,dmg:.65,boss:.7,quota:.7,mobs:-1,grace:3},{n:'Normal',hp:.85,dmg:.85,boss:1,quota:1,mobs:0,grace:2},{n:'Medium',hp:1.1,dmg:1.1,boss:1.3,quota:1.25,mobs:1,grace:2}];
+const DIFF=[{n:'Easy',hp:.7,dmg:.65,boss:.7,quota:.7,mobs:-2,grace:3},{n:'Normal',hp:.85,dmg:.85,boss:1,quota:1,mobs:0,grace:2},{n:'Medium',hp:1.1,dmg:1.1,boss:1.3,quota:1.25,mobs:2,grace:2}];
 const hard=()=>DIFF[eco.diff]||DIFF[1],GRACES=()=>hard().grace;
 // how strong a company is here: every player counts as one, an AI ally as two fifths of one. Those sent away don't count
 const folk=()=>{let n=0;for(const h of party)if(h.wid!='x')n+=h.bot?.4:1;return Math.max(1,n);};
@@ -2889,7 +2911,7 @@ const TOLD={
   fists:c=>`Slay ${c.need} foes ${low(c)} with thy bare hands. Put thy weapon away first, thou rogue.`,
   special:c=>`Slay ${c.need} foes ${low(c)} within 5 seconds of using thy special.`,
   clean:c=>`Slay ${c.need} foes in a row ${low(c)}. If thou art struck, thou beginnest anew.`,
-  blood:c=>`Feed thine own blood to a circle in the floor ${low(c)}, till it waketh. Not every depth hath one.`,
+  blood:c=>`Feed thine own blood to a circle in the floor ${low(c)}, till it waketh.`,
   scrawl:c=>`Draw ${c.need} metres of dye or ink upon the walls ${low(c)}. My name, if thou canst spell it.`,
   pie:c=>`Bear a hot pie to depth ${c.depth} within ${c.lim} seconds of entering the crypt. Should it grow cold, come home and set forth again.`,
   goose:c=>`My goose hath fled to depth ${c.depth}. Find her, touch her, and she will follow thee. Bring her home alive, and die not on the way.`,
@@ -2948,7 +2970,7 @@ function recast(h,k){const was=h.key;for(const o of h.inv)if(o&&o.t=='w'&&o.c==w
 let cold=new Map();
 function getWorld(id){let w=worlds.get(id);if(w)return w;if(cold.has(id)){const q=cold.get(id);cold.delete(id);return unpackWorld(q);}w=blank(id);worlds.set(id,w);
   inWorld(w,()=>{if(id=='c'){place='castle';depth=0;genCastle();}
-    else{place='dungeon';depth=+id.slice(1);const m=marks[id];levelSeed=m?m.seed:Math.floor(Math.random()*1e9);w.arena=m?m.arena:depth>=FIRST.boss;w.pt=m?m.pt:depth==1||depth==eco.gate||depth%3==0||Math.random()<.55?1:0;genDungeon(levelSeed,depth,w.arena,w.pt);eco.stats.deep=Math.max(eco.stats.deep,depth);placeLoot(depth);if(Math.random()<.55)hideShady();populate(depth);w.mimT=depth>=FIRST.spirit&&Math.random()<.1+depth*.03?70+rnd(170):0;}
+    else{place='dungeon';depth=+id.slice(1);const m=marks[id];levelSeed=m?m.seed:Math.floor(Math.random()*1e9);w.arena=m?m.arena:depth>=FIRST.boss;w.pt=m?m.pt:1;/* one circle on every depth */genDungeon(levelSeed,depth,w.arena,w.pt);eco.stats.deep=Math.max(eco.stats.deep,depth);placeLoot(depth);if(Math.random()<.55)hideShady();populate(depth);w.mimT=depth>=FIRST.spirit&&Math.random()<.1+depth*.03?70+rnd(170):0;}
     inkBack(id);w.mesh=buildMesh();});return w;}
 // put this screen in a world
 function setView(w){if(CW)stash(CW);const nw=w!==VW;VW=w;load(w);if(!w.mesh)w.mesh=buildMesh();w.fx=fx=[];w.texts=texts=[];if(GL&&w.mesh)GL.upload(w.mesh);if(nw)fade=1;closePanel();if(invOpen)toggleInv(false);}
@@ -2966,7 +2988,7 @@ function flushMoves(){while(moves.length){const[hs,id]=moves.shift();if(state!='
   who();inWorld(w,()=>{who();hs.forEach((h,k)=>arrive(h,hs.length==1&&h.bot?k+1:k,home&&h._from!==undefined));
     if(home){for(const h of hs){gooseHome(h);if(h.out&&h.ghost&&!h.fresh)continue;/* only watching */dropHeads(h,true);if(h.out)h.rez=0;if(h.fresh)anew(h);h.sold=0;h.out=0;h.ghost=0;h.downed=0;h.rev=0;h.phoenix=0;h.w2=0;refreshHp(h);h.hp=h.maxHp;h.mp=h.maxMp;if(h.bot){if(!potCount(h,'hp'))stow(h,{t:'hp',n:1});if(h.cls.mp&&!potCount(h,'mp'))stow(h,{t:'mp',n:1});}}
       refreshBoard();}
-    else{seedContracts();for(const h of hs){refreshHp(h);if(!h.bot)ev('banner','Depth '+depth,hidx(h));pieAt(h);}}});
+    else{if(!party.some(h=>h.wid===id&&!hs.includes(h)))enemies=enemies.filter(e=>e.kind!='gunner');seedContracts();for(const h of hs){refreshHp(h);if(!h.bot)ev('banner','Depth '+depth,hidx(h));pieAt(h);}}});
   if(mine){setView(w);yaw=Math.atan2(P.fx,P.fz);look0=home?-.2:0;}
   if(mode=='host')for(const h of hs)if(h.ctl=='net')sendLvl(h);
   // the look of a depth takes a great deal of room and is quickly made again: only what somebody is standing in keeps it
@@ -3025,6 +3047,7 @@ const company=()=>Math.max(1,party.filter(h=>h.wid!='x').length);
 const MOB={sk:{hp:1,dmg:1,sm:1,r:.35,h:1.85},arch:{hp:.65,dmg:.85,sm:.95,r:.35,h:1.85},shield:{hp:1.5,dmg:1.15,sm:.8,r:.35,h:1.85},
   ghoul:{hp:1.1,dmg:1.7,spd:6.6,r:.42,h:1.15,near:1},spider:{hp:.85,dmg:1.1,spd:5.3,r:.55,h:.95,near:1.05},ratling:{hp:.35,dmg:.7,spd:5.9,r:.28,h:.5,near:.95},
   wraith:{hp:1,dmg:1.9,spd:3.6,r:.4,h:2,near:.9},brute:{hp:5.5,dmg:3.4,spd:2.3,r:.62,h:2.5,near:1.2,big:1},rat:{hp:24,dmg:2.6,spd:4.7,r:1.05,h:2.1,near:1.5,big:1},spirit:{hp:1.8,dmg:1.2,spd:5.4,r:.34,h:1.75,near:.9},hollow:{hp:2.6,dmg:2.4,spd:4.6,r:.36,h:2.5,near:1},
+  gunner:{hp:1,dmg:1,spd:2.4,r:.42,h:2.5,near:1,big:1},
   dread:{hp:5,dmg:2.2,spd:2,r:.55,h:2.65,near:1.3,big:1},mourner:{hp:3.4,dmg:2.4,spd:6.4,r:.42,h:1.95,near:1,big:1},wailer:{hp:1.7,dmg:1.9,spd:7.3,r:.36,h:1.8,near:.95}};
 // the ones that are only good in ones and twos: how many a depth may hold
 const SCARE={dread:d=>1+(d>>1),mourner:d=>1+(d>2?1:0),wailer:d=>1+(d>3?1:0)};
@@ -3043,11 +3066,11 @@ function spawnAt(x,z,kind,lv,room,aggro){
     dmg:(13+lv*3.6)*M.dmg*(1+dp*.08)*(elite?1.4:1),stag:0,mark:0,burn:0,bt:0,fx:Math.sin(eid),fz:Math.cos(eid),lunge:0,side:Math.random()<.5?1:-1,room,aggro:!!aggro,wind:0,elite,big:M.big||0,hx:x,hz:z,lost:0,st:Math.random(),wake:kind=='rat'?20:kind=='wailer'?3.2:13,nap:0,act:'',sp1:1+Math.random()*3};
   enemies.push(e);if(aggro)ev('puff',r2(x),r2(z));return e;
 }
-// every room holds a set number: two in a small one, three in a middling one, four in a great one; one more from depth 4 and
-// again from 7; one more for a company of three, five and seven; one fewer on Easy and one more on Medium. The way in, the two
+// every room holds a set number: five in a small one, eight in a middling one, eleven in a great one; one more from depth 4 and
+// again from 7; one more for a company of three, five and seven; two fewer on Easy and two more on Medium. The way in, the two
 // circles and the strongrooms are empty, and so are the passages. Whoever is slain stays slain
 const RAT_ODDS=.07;
-const mobsIn=r=>{const a=r.w*r.h,f=folk();return Math.max(1,(a<=9?2:a<=25?3:4)+Math.min(2,Math.floor((depth-1)/3))+(f>=3?1:0)+(f>=5?1:0)+(f>=7?1:0)+hard().mobs);};
+const mobsIn=r=>{const a=r.w*r.h,f=folk();return Math.max(1,(a<=9?5:a<=25?8:11)+Math.min(2,Math.floor((depth-1)/3))+(f>=3?1:0)+(f>=5?1:0)+(f>=7?1:0)+hard().mobs);};
 const OWN={nest:'spider',sewer:'ratling',ossuary:'sk',cells:'ghoul',graves:'ghoul',torture:'brute',throne:'shield',gibbets:'wraith',den:'ratling'};
 
 function populate(d){const S=spots(),lv=lvAt(d),boss=L.arena&&!eco.slain.includes(d);
@@ -3175,6 +3198,35 @@ function mimicThink(e,dt){const c=heroes.filter(h=>!h.bot&&up(h));if(!c.length){
   // the last thing it does as your friend is turn and look at you
   if(e.mim<2.2){e.fx=(h.x-e.x)/(d||1);e.fz=(h.z-e.z)/(d||1);}if(e.mim<=0)unmask(e);}
 function unmask(e){e.mim=0;e.act='';e.aggro=true;e.cd=0;e.sp1=0;ev('snd','shriek',r2(e.x),r2(e.z),1.5);ev('snd','stinger',null,null,.8);ev('sparks',r2(e.x),r2(e.z),1.3,'#b070ff',18,3);if(e.tg&&up(e.tg)&&dist(e,e.tg)<2.6)hurtHero(e.tg,e.dmg*1.4,e);}
+// ---------- the man with the shotgun. He comes seldom, from the second depth on, and belongs to nobody's count. You hear him whistle
+// first; the torches go out where he walks. He is slow, he never stops, nothing hurts him, and whatever stands in front of the
+// barrels goes down: heroes at a touch, and the dead as well. But he must stand still to aim, and the last moment before he fires he no longer
+// follows you; a wall stops the shot, and after two he has to load. A minute or so, and he has gone ----------
+const GUN_ODDS=.007,GUN_WAIT=300,GUN_R=17;let gunCd=0;
+function gunComes(dt){if(place!='dungeon'||depth<2)return;CW.gunT=(CW.gunT??50+rnd(30))-dt;if(CW.gunT>0)return;CW.gunT=10;
+  if(gunCd>t||Math.random()>GUN_ODDS||enemies.some(e=>e.boss&&e.aggro)||[...worlds.values()].some(w=>(w===CW?enemies:w.enemies).some(e=>e.kind=='gunner')))return;gunSpawn();}
+function gunSpawn(){const c=heroes.filter(h=>!h.bot&&up(h)&&!h.eaten);if(!c.length)return null;const h=c[rnd(c.length)],p=spotHid(h,18,34)||spotHid(h,12,24);if(!p)return null;
+  const e=spawnAt(p.x,p.z,'gunner',0,-1,false);e.hb=0;e.hp=e.max=1;e.aggro=true;e.life=75+rnd(25);e.shells=2;e.wh=5;e.cd=2;e.tg=h;e.act='';ev('snd','whistle',null,null,.5);return e;}
+function gunDown(h,e){if(!up(h))return;h.ward=0;h.hp=0;h.hurt=.6;h.downed=DOWN_TIME;h.rev=0;h.atk=0;h.shot=1;deedHurt(h);const i=hidx(h);ev('downed',i);ev('bump',.8,i);ev('sparks',r2(h.x),r2(h.z),1.2,'#a00c10',34,5);const l=Math.hypot(h.x-e.x,h.z-e.z)||1;moveBy(h,(h.x-e.x)/l*1.6,(h.z-e.z)/l*1.6,.34);}
+function gunFire(e){const inC=(o,r)=>{const x=o.x-e.x,z=o.z-e.z,u=x*e.fx+z*e.fz,v=Math.abs(-x*e.fz+z*e.fx);return u>-.2&&u<GUN_R+2&&v<r+.35+u*.075&&Math.abs(o.y-e.y)<2.6&&los(e.x,e.z,o.x,o.z);};
+  ev('gun',r2(e.x),r2(e.z),r2(e.fx),r2(e.fz));for(const h of heroes)if(up(h)&&!h.eaten&&inC(h,.3))gunDown(h,e);
+  for(const o of enemies)if(o!==e&&!o.dead&&!o.boss&&o.kind!='hollow'&&!(o.mim>0)&&!o.held&&inC(o,o.r))kill(o,null);for(const b of L.breaks)if(!b.b&&inC(b,.2))smash(b);}
+function gunThink(e,dt){e.on=true;e.aggro=true;e.hp=e.max;e.stag=e.mark=e.burn=e.nap=e.hit=0;e.vx=e.vz=0;e.wind=Math.max(0,e.wind-dt);e.life-=dt;e.y=floorH(e.x,e.z);
+  const c=heroes.filter(h=>up(h)&&!h.eaten&&!(h.shT>0&&dist(h,e)>1.6)),gone=()=>{ev('puff',r2(e.x),r2(e.z));e.dead=1;gunCd=t+GUN_WAIT;};
+  e.wh-=dt;if(e.wh<=0){e.wh=13+Math.random()*8;if(e.act!='aim')ev('snd','whistle',r2(e.x),r2(e.z),3);}
+  const face=(x,z,r)=>{const a=Math.atan2(e.fx,e.fz),w=Math.atan2(x-e.x,z-e.z)-a,q=a+Math.max(-r*dt,Math.min(r*dt,Math.atan2(Math.sin(w),Math.cos(w))));e.fx=Math.sin(q);e.fz=Math.cos(q);};
+  if(e.act=='fire'){if(e.wind<=0){if(e.shells>0)e.act='';else{e.act='load';e.wind=3;e.shells=2;ev('snd','rack',r2(e.x),r2(e.z),1.6);}}return;}
+  if(e.act=='load'){if(e.wind<=0){e.act='';ev('snd','rack',r2(e.x),r2(e.z),1.2);}return;}
+  if(e.act=='aim'){const g=e.tg;if(!g||!up(g)||g.eaten){e.act='';return;}if(e.wind>.26)face(g.x,g.z,4.5);if(e.wind<=0){e.act='fire';e.wind=.75;e.shells--;gunFire(e);}return;}
+  // his time is up: he turns his back, and once nobody is looking he isn't there
+  const eyesOn=heroes.some(h=>!h.bot&&up(h)&&dist(h,e)<30&&los(h.x,h.z,e.x,e.z));if(e.life<=0||!heroes.some(h=>!h.bot&&up(h))){if(!eyesOn||e.life<-14){gone();return;}}
+  let go=null;if(e.life<=0){if(!e.gx_&&c.length){const p=spotHid(c[0],14,30);if(p){e.gx_=p.x;e.gz_=p.z;}}if(e.gx_)go={x:e.gx_,z:e.gz_};else return;}
+  else{let b=null,bs=1e9;for(const h of c){const d=dist(h,e),s=d+(los(e.x,e.z,h.x,h.z)?0:14);if(s<bs){bs=s;b=h;}}if(!b)return;e.tg=b;const d=dist(b,e);
+    if(d<GUN_R&&Math.abs(b.y-e.y)<2.4&&los(e.x,e.z,b.x,b.z)){e.act='aim';e.wind=1.15;ev('snd','rack',r2(e.x),r2(e.z),1.8);if(!b.bot&&(b.gunT||0)<t){b.gunT=t+20;ev('dreadSee',hidx(b));}return;}go=b;}
+  const m=steer(e,go.x,go.z),a0=e.anim;ratBarge(e);moveBy(e,m[0]*e.spd*dt,m[1]*e.spd*dt,e.r);face(e.x+m[0],e.z+m[1],5);e.anim+=dt*e.spd*.95;if(Math.floor(e.anim*.7)!=Math.floor(a0*.7))ev('snd','spur',r2(e.x),r2(e.z),1.5);}
+// on every screen: torches die as he passes
+function gunDark(){for(const e of enemies)if(e.kind=='gunner'&&!e.dead)for(const q of L.torches)if((q.wall||q.ring)&&Math.hypot(q.x-e.x,q.z-e.z)<8.5){if(!(q.snuff>t))SFX.play('puffout',q.x,q.z,1.1);q.snuff=Math.max(q.snuff||0,t+4);}}
+const gunNear=()=>enemies.some(e=>e.kind=='gunner'&&Math.hypot(e.x-CXp,e.z-CZp)<15);
 // ---------- marks on the walls ----------
 // With a bottle out the view is held still and the whole screen is something to draw on: every wall and floor in sight
 let inkS=-1,inkP=null,inkQ=[],inkT=0,inkId=null,inkX=0,inkY=0;
@@ -3184,11 +3236,18 @@ function inkOut(s){if(s<0||!P||!up(P)||P.eaten){inkEnd();inkS=-1;inkId=null;}els
 let marks={},inkDirty=false;
 function inkBack(id){const m=marks[id];if(m){L.ink=m.ink;L.inkD=1;}}
 const nrmOf=a=>a==999?[0,0]:[Math.round(Math.sin(a/100)*1000)/1000,Math.round(Math.cos(a/100)*1000)/1000];
-function saveMarks(){if(!inkDirty)return;inkDirty=false;const o={};let n=0;for(const id in marks){const m=marks[id];o[id]=[m.seed,m.arena?1:0,m.pt,m.ink.map(s=>{const q=[s.c];for(const p of s.p){if(!p)q.push(null);else q.push(Math.round(p[0]*100),Math.round(p[1]*100),Math.round(p[2]*100),p[3]||p[4]?Math.round(Math.atan2(p[3],p[4])*100):999);n++;}return q;})];}
-  // a phone gives a page only so much room, and there are five games to keep in it: past about 15,000 points (some six hundred
-  // metres) the very oldest go unsaved
-  if(slot)for(const id in o)while(n>15000&&o[id][3].length>1)n-=o[id][3].shift().length>>2;if(slot)store.set('wz_ink'+slot,JSON.stringify(o));}
-function loadMarks(){const m={};try{const o=JSON.parse(store.get('wz_ink'+slot)||'{}');for(const id in o){const[seed,ar,pt,l]=o[id];m[id]={seed,arena:!!ar,pt,ink:l.map(q=>{const p=[];for(let i=1;i<q.length;){if(q[i]===null){p.push(0);i++;continue;}p.push([q[i]/100,q[i+1]/100,q[i+2]/100,...nrmOf(q[i+3])]);i+=4;}return{c:q[0],p};})};}}catch(e){}return m;}
+// a line is kept as [colour, run, run…]; a run is [which way the stone faces, x, y, z of the first point in centimetres, then the
+// steps from each point to the next], which takes a third of the room
+function saveMarks(){if(!inkDirty)return;inkDirty=false;const o={};let n=0;for(const id in marks){const m=marks[id];o[id]=[m.seed,m.arena?1:0,m.pt,m.ink.map(s=>{const q=[s.c];let r=null,l=null;for(const p of s.p){if(!p){r=null;continue;}const a=[0,1,2].map(i=>Math.round(p[i]*100)),f=p[3]||p[4]?Math.round(Math.atan2(p[3],p[4])*100):999;if(!r||r[0]!==f)q.push(r=[f,...a]);else r.push(a[0]-l[0],a[1]-l[1],a[2]-l[2]);l=a;n++;}return q;})];}
+  // a phone gives a page only so much room, and there are five games to keep in it: past about 45,000 points (two kilometres)
+  // the very oldest go unsaved
+  const size=q=>q.reduce((k,r)=>k+(Array.isArray(r)?(r.length-1)/3:0),0);
+  if(slot)for(const id in o)while(n>45000&&o[id][3].length>1)n-=size(o[id][3].shift());if(slot)store.set('wz_ink'+slot,JSON.stringify(o));}
+function loadMarks(){const m={};try{const o=JSON.parse(store.get('wz_ink'+slot)||'{}');for(const id in o){const[seed,ar,pt,l]=o[id];m[id]={seed,arena:!!ar,pt,ink:l.map(q=>{const p=[];
+    // the older way, every point in full
+    if(!Array.isArray(q[1]))for(let i=1;i<q.length;){if(q[i]===null){p.push(0);i++;continue;}p.push([q[i]/100,q[i+1]/100,q[i+2]/100,...nrmOf(q[i+3])]);i+=4;}
+    else for(const r of q.slice(1)){const f=nrmOf(r[0]);let x=0,y=0,z=0;if(p.length)p.push(0);for(let i=1;i<r.length;i+=3){x+=r[i];y+=r[i+1];z+=r[i+2];p.push([x/100,y/100,z/100,...f]);}}
+    return{c:q[0],p};})};}}catch(e){}return m;}
 // where a point on the screen meets stone: walked out along the line of sight, then brought back to the surface
 const INK_FAR=15;
 function inkRay(sx,sy){const vx=(sx-W/2)/F,vy=(H/2-sy)/F,R=cam.R,U=cam.U,D=cam.D,d=[0,1,2].map(i=>D[i]+R[i]*vx+U[i]*vy),l=Math.hypot(...d),q=d.map(v=>v/l),f=v=>Math.round(v*1000)/1000;let a=.1,x=0,y=0,z=0;const at=s=>{x=CXp+q[0]*s;y=CYp+q[1]*s;z=CZp+q[2]*s;},inn=s=>{at(s);return solidAt(x,z);},low=s=>{at(s);return y<floorH(x,z);};let flo=false;
@@ -3246,6 +3305,10 @@ const FXF={
   combo:(n,i,j,x,z,y,show)=>{fx.push({k:'quake',x,z,y:gy(x,z),r:1.5,col:'#ffd060',t:.35,T:.35});sparksFx(x,z,y*.6,'#ffe08a',9,3);
     // only what this player had a hand in is written up; one name above another when they come together
     const o=myIdx===i?party[j]:myIdx===j?party[i]:null;if(show&&o){let h=y+.8+gy(x,z);for(const q of texts)if(q.co&&q.t>.3)h=Math.max(h,q.y+.32);h=Math.min(h,y+1.6+gy(x,z));texts.push({x,z,y:h,t:1.5,s:n+'! with '+nameOf(o),c:'#ffd870',co:1});}},
+  // both barrels are as good as one: a flash, smoke, and the walls ring with it
+  gun:(x,z,fx0,fz0)=>{const y=gy(x,z),mx=x+fx0*1.7,mz=z+fz0*1.7;fx.push({k:'flash',x:mx,z:mz,y:y+1.75,col:'rgba(255,214,140,.95)',r:2.1,t:.16,T:.16});if(Math.hypot(CXp-x,CZp-z)>7)for(let k=0;k<3;k++)fx.push({k:'puff',x:x+fx0*(1.9+k*.7),z:z+fz0*(1.9+k*.7),y:y+1.7,t:.4});
+    for(let k=1;k<6;k++){const a=(Math.random()-.5)*.16,ux=fx0+fz0*a,uz=fz0-fx0*a;for(let s=2;s<17;s+=.5)if(solidAt(x+ux*s,z+uz*s)){sparksFx(x+ux*(s-.4),z+uz*(s-.4),1+Math.random()*.9,'#ffd9a0',4,2.4);break;}}if(shown()){bump(P&&Math.hypot(P.x-x,P.z-z)<22?.65:.2);SFX.play('shotgun',x,z,3);}},
+  dreadSee:i=>{if(i===myIdx&&here())SFX.play('stinger',null,null,1.1);},
   dread:(i,x,z)=>{if(i===myIdx){bump(.7);buzz([60,30,120]);}},
   zap:(x0,z0,x1,z1)=>{fx.push({k:'zap',x0,z0,x1,z1,y0:gy(x0,z0),y1:gy(x1,z1),t:.25,T:.25,seed:Math.random()*99});sparksFx(x1,z1,1,'#cfeaff',5,2);},
   aura:(x,z,r)=>{fx.push({k:'quake',x,z,y:gy(x,z),r,col:'#ffe08a',t:.6,T:.6});sparksFx(x,z,.4,'#ffe8a0',16,r*.8);},
@@ -3264,7 +3327,7 @@ const FXF={
   bell:n=>{if(shown())bell(n);},
   rise:(x,z)=>{for(let k=0;k<3;k++)sparksFx(x,z,.3+k*.5,'#7a2ad0',12,2);fx.push({k:'puff',x,z,y:gy(x,z)+.9,t:.4});},
   gact:id=>{const e=enemies.find(o=>o.id===id);if(e)e.gt=t;},
-  snd:(n,x,z,v)=>SFX.play(n,x,z,v),
+  snd:(n,x,z,v)=>shown()&&SFX.play(n,x,z,v),
   cry:(k,x,z)=>{if(t-(FXF._c||0)<.25)return;FXF._c=t;SFX.play({ghoul:'shriek',rat:'squeal',wraith:'shriek',hollow:'whisper',brute:'growl',dread:'clank',mourner:'scrape',wailer:'sob',spider:'scrape',ratling:'scrape'}[KINDS[k]]||'groan',x,z,1);},
   // the rat has you: your view is wrenched round toward it
   taken:(i,x,z)=>{const h=party[i];if(h)h.takenT=t;SFX.play('squeal',x,z,1.6);if(i===myIdx&&here()){releaseSticks();yaw=Math.atan2(x-P.x,z-P.z);look0=-.12;fade=.5;SFX.play('stinger',null,null,1);}},
@@ -3311,6 +3374,11 @@ function noise(b,ft,f0,f1,q,a,d,v,dl=0){const T=ac.currentTime+dl,s=ac.createBuf
 // a throat: a rough low note through two resonances
 function throat(b,f0,f1,d,v,F1,F2,rough=26){const T=ac.currentTime,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0,T);o.frequency.linearRampToValueAtTime(f1,T+d);l.frequency.value=rough;lg.gain.value=f0*.35;l.connect(lg).connect(o.frequency);env(g,T,d*.25,v,d*.75);for(const[f,q]of[[F1,5],[F2,8]]){const k=ac.createBiquadFilter();k.type='bandpass';k.frequency.setValueAtTime(f,T);k.frequency.linearRampToValueAtTime(f*.7,T+d);k.Q.value=q;o.connect(k).connect(g);}g.connect(b);o.start(T);l.start(T);o.stop(T+d+.1);l.stop(T+d+.1);noise(b,'bandpass',F2,F1,2,d*.2,d*.7,v*.25);}
 const S={
+ // the shot, the breech, a boot with a spur on it, and a tune somebody whistles between his teeth
+ shotgun:b=>{noise(b,'lowpass',7000,300,.7,.001,.28,2.4);noise(b,'bandpass',1500,250,.8,.002,.5,1.6);tone(b,'sine',120,24,.001,.55,2);noise(b,'lowpass',700,60,1,.02,1.9,.9,.05);},
+ rack:b=>{noise(b,'bandpass',2600,1500,5,.002,.06,1.1);tone(b,'square',420,180,.001,.05,.16);noise(b,'bandpass',1500,3000,5,.002,.08,1.2,.2);tone(b,'square',300,520,.001,.05,.16,.21);},
+ spur:b=>{tone(b,'sine',82,34,.003,.2,1);noise(b,'lowpass',420,90,1,.003,.14,.8);for(let i=0;i<4;i++)tone(b,'triangle',R(3600,5200),R(3400,5000),.002,.07,.05,.05+i*.035);},
+ whistle:b=>{for(const[f,q,l]of[[659,0,.75],[523,.85,.55],[622,1.5,1],[494,2.7,1.3],[466,4.2,.45],[494,4.75,1.7]]){tone(b,'sine',f*.97,f,.09,l,.17,q);tone(b,'sine',f*1.006,f*1.003,.12,l,.07,q+.02);noise(b,'bandpass',f*2,f*2,9,.08,l*.8,.03,q);}},
  swing:b=>noise(b,'bandpass',500,1900,1.4,.05,.13,.5),bow:b=>{tone(b,'triangle',190,90,.004,.16,.5);noise(b,'highpass',2400,900,.7,.003,.09,.25);},fire:b=>{noise(b,'lowpass',2600,300,1,.02,.4,.6);},holy:b=>{for(const f of[660,990,1320])tone(b,'sine',f,f*1.02,.02,.35,.09);},
  hit:b=>{noise(b,'lowpass',1800,200,1,.002,.1,.9);tone(b,'sine',130,50,.002,.12,.7);},hurt:b=>{tone(b,'sine',110,40,.002,.2,1);noise(b,'lowpass',900,120,1,.002,.16,.8);},
  bone:b=>{for(let i=0;i<6;i++)tone(b,'triangle',R(700,1900),R(300,600),.001,R(.03,.07),R(.1,.3),i*R(.02,.06));noise(b,'highpass',1800,900,.6,.002,.2,.2);},
@@ -3407,6 +3475,7 @@ function hurtHero(h,n,att){
 function wake(e){if(e.aggro)return;if(e.boss){wakeBoss();return;}e.aggro=true;e.lost=0;e.nap=0;ev('cry',KINDS.indexOf(e.kind),r2(e.x),r2(e.z));
   for(const o of enemies)if(!o.aggro&&!o.boss&&o!==e&&o.kind!='wailer'&&!(o.nap>0)&&dist(o,e)<9&&los(o.x,o.z,e.x,e.z))o.aggro=true;}
 function kill(e,h){
+  if(e.kind=='gunner'){e.hp=e.max;return;}/* he can't be */
   if(e.dead)return;e.dead=1;kills++;deedKill(e,h||e._lh);const sc=rich();if(e.held){e.held.eaten=0;e.held.lostT=20;}
   if(e.boss){ev('bones',r2(e.x),r2(e.z),24,1.8);ev('bump',.7,-1);
     if(enemies.some(o=>o.boss&&!o.dead))return;
@@ -3423,7 +3492,7 @@ function kill(e,h){
   else if(h&&Math.random()<(e.kind=='ratling'?.02:.07))spawnItem(e.x,e.z,h.cls.mp&&Math.random()<.5?'mp':'hp');
   else if(Math.random()<.004)dropGear(e.x,e.z,rollGear(0));
   // most of them were buried with something
-  if(h&&h.goldT>0)dropAt('gold',e,{v:Math.max(3,Math.round((4+Math.random()*6)*sc))},1);if(e.kind=='hollow')dropAt('gold',e,{v:Math.round(30*sc)});else if(e.kind!='rat'&&(e.elite||e.big||Math.random()<(e.kind=='ratling'?.16:.5)))dropAt('gold',e,{v:Math.max(1,Math.round((2+Math.random()*5)*(e.big?2.6:e.elite?2.2:1)*sc))});
+  if(h&&h.goldT>0)dropAt('gold',e,{v:Math.max(3,Math.round((4+Math.random()*6)*sc))},1);if(e.kind=='hollow')dropAt('gold',e,{v:Math.round(30*sc)});else if(e.kind!='rat'&&(e.elite||e.big||Math.random()<(e.kind=='ratling'?.16:.5)))dropAt('gold',e,{v:Math.max(1,Math.round((2+Math.random()*4)*(e.big?2.6:e.elite?2.2:1)*sc))});
   for(const c of eco.contracts){if(ready(c)||depth<c.depth)continue;
     if(c.t=='cull'&&c.kind==e.kind)bump2(c);
     if(c.t=='collect'&&c.item=='dust'&&Math.random()<.32){dropAt('dust',e,{cid:c.id},1);break;}}
@@ -3451,7 +3520,7 @@ function linkUp(e,h,n,j){const o=party[j];if(!o||o===h||o.wid!==h.wid||t<(h.cbT|
   const show=t>(h.cbS||0)||h.cbN!==n;if(show){h.cbS=t+2.5;h.cbN=n;}ev('combo',n,hidx(h),j,r2(e.x),r2(e.z),r2(eh(e)),show?1:0);}
 // one hit from hero h moving along (dx,dz): shield check, payoffs, then setups
 function strike(e,base,dx,dz,h,w,splash){
-  if(e.dead)return;if(e.mim>0)unmask(e);
+  if(e.dead)return;if(e.kind=='gunner'){ev('sparks',r2(e.x-dx*.3),r2(e.z-dz*.3),1.4,'#8a8078',5,1.8);return;}if(e.mim>0)unmask(e);
   wake(e);if(e.kind=='hollow')e.fled=1;
   let d=base,tag='';
   const blocked=(e.kind=='shield'||e.kind=='warden')&&e.stag<=0&&!splash&&(dx*e.fx+dz*e.fz)<-.25;
@@ -3612,7 +3681,7 @@ function smash(b){if(b.b)return;b.b=1;deed('smash');ev('smash',b.x,b.z,b.k);if(M
 function explode(q){q.t=0;const R=q.r,dm=120+depth*15;
   ev('boom',r2(q.x),r2(q.z),R);ev('sparks',r2(q.x),r2(q.z),.7,'#ffb040',34,9);ev('sparks',r2(q.x),r2(q.z),.5,'#ff5020',20,6);ev('bump',.8,-1);
   for(const h of heroes)if(up(h)&&Math.abs(h.y-gy(q.x,q.z))<2.2){const d=Math.hypot(h.x-q.x,h.z-q.z);if(d<R)hurtHero(h,(100+depth*12)*(1-d/R*.7),null);}
-  for(const e of enemies){if(e.dead)continue;const dx=e.x-q.x,dz=e.z-q.z,d=Math.hypot(dx,dz);if(d>R+e.r)continue;
+  for(const e of enemies){if(e.dead||e.kind=='gunner')continue;const dx=e.x-q.x,dz=e.z-q.z,d=Math.hypot(dx,dz);if(d>R+e.r)continue;
     if(Math.abs(e.y-gy(q.x,q.z))>2.2)continue;const n=dm*(1-Math.min(1,d/R)*.6)*(e.boss?.6:1),kb=e.boss?.4:e.big?2:9;wake(e);e.burn=Math.max(e.burn,3);e.byBurn=-1;e.hp-=n;e.hit=.12;e.vx=dx/(d||1)*kb;e.vz=dz/(d||1)*kb;
     say(e.x,e.z,Math.round(n)+'','#ffa040',eh(e));if(e.hp<=0)kill(e,null);}
   hitBreaks(q.x,q.z,R*.8);
@@ -3649,7 +3718,7 @@ function useAbility(h,d){
   h.spT=t;h.ab=A.cd;return true;
 }
 // ---- the ones that are only to be had for something rare ----
-const scorch=(e,n,h,c)=>{e._lh=h;if(e.dead)return;if(e.mim>0)unmask(e);wake(e);if(e.kind=='hollow')e.fled=1;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));if(e.hp<=0)kill(e,h);};
+const scorch=(e,n,h,c)=>{e._lh=h;if(e.dead||e.kind=='gunner')return;if(e.mim>0)unmask(e);wake(e);if(e.kind=='hollow')e.fled=1;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));if(e.hp<=0)kill(e,h);};
 function relicPower(h,k,[fx0,fz0]){const x=r2(h.x),z=r2(h.z),i=hidx(h),pw=bless.dmg*upg(h).dmg*(boon('eye')?1.12:1),near=R=>enemies.filter(e=>!e.dead&&!(e.mim>0)&&Math.hypot(e.x-h.x,e.z-h.z)<R+e.r&&Math.abs(e.y-h.y)<2.5),no=()=>{if(!h.bot)ev('flag',i,'No target');return false;};abHit=true;
   try{if(k=='lull'){const l=near(10).filter(e=>!e.boss&&!e.held&&e.kind!='hollow');if(!l.length)return no();for(const e of l){e.aggro=false;e.nap=9;e.act='';e.wind=0;e.hx=e.x;e.hz=e.z;ev('sparks',r2(e.x),r2(e.z),1.4,'#ff9ac0',6,1);}ev('snd','music',x,z,1.8);ev('aura',x,z,10);}
   else if(k=='vanish'){h.shT=7;h.swT=Math.max(h.swT||0,7);ev('puff',x,z);sets.push({k:'music',x,z,y:h.y,t:7,nt:0});}
@@ -3690,7 +3759,7 @@ function bottleTarget(h,dx,dz){let best=null,bs=-1e9,near=null,nd=13;
 // three at a time, and holds them reeling. When it runs out of foes it bursts through all it caught: the bigger the
 // crowd, the harder the burst, so seven or more ordinary foes at full health all fall
 const FORKS=3,FORK_R=6.5,BURST_MIN=3,BURST_PER=.09,BURST_MAX=.62;
-const chainHurt=(e,n,h,c)=>{abHit=true;wake(e);e._lh=h;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));abHit=false;if(e.hp<=0)kill(e,h);};
+const chainHurt=(e,n,h,c)=>{if(e.kind=='gunner')return;abHit=true;wake(e);e._lh=h;e.hp-=n;e.hit=.15;say(e.x,e.z,String(Math.round(n)),c,eh(e));abHit=false;if(e.hp<=0)kill(e,h);};
 function chainBurst(c){const n=c.hit.size,f=Math.min(BURST_MAX,n*BURST_PER);let sx=0,sz=0,k=0;
   for(const e of c.hit){if(e.dead)continue;sx+=e.x;sz+=e.z;k++;if(e.boss)continue;
     const x=r2(e.x),z=r2(e.z);ev('zap',r2(e.x+.9),r2(e.z+.5),x,z);ev('flash',x,z,.8,'#cfeaff',1.3,.22);
@@ -3743,7 +3812,7 @@ function useTool(h,s){const o=h.inv[s];if(h.eaten)return;
 function lureFor(e){let b=null,bd=24;for(const q of sets)if(q.k=='music'&&!e.big){const d=Math.hypot(q.x-e.x,q.z-e.z);if(d<bd){bd=d;b=q;}}return b;}
 function updateRites(dt){
   for(const q of sets){q.t-=dt;if(q.k=='hound')houndRun(q,dt);else if(q.k=='music'){q.nt-=dt;if(q.nt<=0){q.nt=4.4;ev('snd','music',q.x,q.z,1.6);for(const e of enemies)if(!e.boss&&!e.big&&!e.aggro&&!(e.nap>0)&&Math.hypot(q.x-e.x,q.z-e.z)<22)e.aggro=true;}}
-    else for(const e of enemies){if(e.dead||e.boss||e.kind=='hollow'||e.fly>.3||Math.hypot(e.x-q.x,e.z-q.z)>.7+e.r*.6)continue;q.t=0;const n=70+depth*18,hp0=e.hp;wake(e);e.stag=e.big?2.5:5;if(e.held){e.held.eaten=0;e.held.lostT=20;e.held=null;e.goal=null;e.act='';e.cd=4;}e.hp-=n;e.hit=.15;ev('snd','spikes',q.x,q.z,1);say(e.x,e.z,String(n),'#ffd060',eh(e));ev('sparks',q.x,q.z,.3,'#a01818',10,2);if(e.hp<=0){if(q.k=='snare')deed('trap');kill(e,null);}break;}}
+    else for(const e of enemies){if(e.dead||e.boss||e.kind=='hollow'||e.kind=='gunner'||e.fly>.3||Math.hypot(e.x-q.x,e.z-q.z)>.7+e.r*.6)continue;q.t=0;const n=70+depth*18,hp0=e.hp;wake(e);e.stag=e.big?2.5:5;if(e.held){e.held.eaten=0;e.held.lostT=20;e.held=null;e.goal=null;e.act='';e.cd=4;}e.hp-=n;e.hit=.15;ev('snd','spikes',q.x,q.z,1);say(e.x,e.z,String(n),'#ffd060',eh(e));ev('sparks',q.x,q.z,.3,'#a01818',10,2);if(e.hp<=0){if(q.k=='snare')deed('trap');kill(e,null);}break;}}
   sets=sets.filter(q=>q.t>0);
   // a head set down in the middle of the circle begins it
   if(L.ritual&&!rites.some(r=>r.k=='head')){const i=items.find(o=>o.t=='head'&&Math.hypot(o.x-L.ritual.x,o.z-L.ritual.z)<1.5);if(i){const h=party[i.wi];if(h&&h.out&&!h.sold&&h.wid===CW.id){items=items.filter(o=>o!==i);rites.push({k:'head',who:i.wi,wi:1,x:L.ritual.x,z:L.ritual.z,t:5,T:5});ev('snd','chant',L.ritual.x,L.ritual.z,1.6);}}}
@@ -4099,12 +4168,12 @@ function botThink(h,dt,idx){
   const c=h.cls,w=wep(h),Ld=leaderOf(h);if(h.eaten)return;
   // revive duty first
   let dn=null,dd=1e9;for(const o of heroes){if(o===h||o.out||o.downed<=0)continue;const d=dist(o,h);if(d<dd&&d<18){dd=d;dn=o;}}
-  let near=1e9;for(const e of enemies)if(e.aggro&&!(e.mim>0))near=Math.min(near,dist(e,h));
+  let near=1e9;for(const e of enemies)if(e.aggro&&!(e.mim>0)&&e.kind!='gunner')near=Math.min(near,dist(e,h));
   const reviving=dn&&(h.key=='healer'||near>2.5||dd<4);
   // pick a target it can see on its own level, preferring enemies this class pays off; leave sleepers alone unless close
   h.tgT=(h.tgT||0)-dt;
   if(h.tgT<=0){h.tgT=.25;let tgt=null,bs=1e9;
-    for(const e of enemies){const d0=dist(e,h);if(e.mim>0||d0>16||Math.abs(e.y-h.y)>2.5)continue;if(!e.aggro&&d0>6)continue;if(!los(h.x,h.z,e.x,e.z))continue;let s=d0;
+    for(const e of enemies){const d0=dist(e,h);if(e.mim>0||e.kind=='gunner'||d0>16||Math.abs(e.y-h.y)>2.5)continue;if(!e.aggro&&d0>6)continue;if(!los(h.x,h.z,e.x,e.z))continue;let s=d0;
       if(e.boss)s-=3;
       if(h.key=='ranger'){if(e.stag>0)s-=5;if(e.kind=='arch')s-=4;}
       if(h.key=='wizard'){if(e.mark>0)s-=5;if(e.kind=='shield')s-=2;}
@@ -4137,6 +4206,7 @@ function botThink(h,dt,idx){
   // open a door that stands between it and where it's needed
   for(let i=0;i<L.doors.length;i++){const d=L.doors[i];if(d.want||d.lock)continue;const cx=(d.i%L.w+.5)*TS,cz=((d.i/L.w|0)+.5)*TS;if(Math.hypot(cx-h.x,cz-h.z)<2.6&&(tgt||quest||Ld&&dist(Ld,h)>4.5))ev('door',i,1);}
   // step out of telegraphed areas, poison clouds and lit fuses (but stay put to finish a revive)
+  if(!reviving)for(const e of enemies)if(e.kind=='gunner'){const d=dist(e,h);if(d<13&&los(h.x,h.z,e.x,e.z)){mx=(h.x-e.x)/d*1.6;mz=(h.z-e.z)/d*1.6;face=false;}}
   if(!reviving)for(const q of [...teles.filter(q=>!q.len),...gas,...bombs]){const qd=Math.hypot(h.x-q.x,h.z-q.z);if(qd<q.r+.5){mx=(h.x-q.x)/(qd||1)*2;mz=(h.z-q.z)/(qd||1)*2;face=false;}}
   for(const o of heroes){if(o===h||o.out)continue;const dx=h.x-o.x,dz=h.z-o.z,d=Math.hypot(dx,dz);if(d<1.1&&d>0&&!(reviving&&o===dn)){mx+=dx/d*1.2;mz+=dz/d*1.2;}}
   const ml=Math.hypot(mx,mz),ox=h.x,oz=h.z;if(ml>.1)moveHero(h,mx/ml,mz/ml,1,dt,face);
@@ -4197,7 +4267,7 @@ function update(dt){
   for(const h of heroes){if(h.bot)continue;const i=h===P?localInput():h.inp&&t-h.inpT<.6?h.inp:null;if(!i)continue;
     if(up(h))applyInput(h,i,dt);}
   updateDoors(dt);
-  for(const h of heroes){const idx=hidx(h);
+  for(const h of heroes){const idx=hidx(h);if(h.shot&&up(h))h.shot=0;
     if(h.eaten&&!enemies.some(e=>e.id===h.eaten&&e.held===h&&!e.dead)){h.eaten=0;h.lostT=10;}
     if(!h.eaten)h.y=floorH(h.x,h.z);
     if(h.out){h.loose=null;continue;}tickBow(h,dt);
@@ -4207,7 +4277,7 @@ function update(dt){
     if(h.downed>0){
       h.downed-=dt;if(h.bot&&h.downed<DOWN_TIME-3)riseAgain(h);
       // nobody at all to help them up: once on each journey they find their own feet. A healer has a way of their own
-      if(!h.bot&&!h.w2&&h.key!='healer'&&place=='dungeon'&&h.downed<DOWN_TIME-3&&company()==1){h.w2=1;h.downed=0;h.rev=0;h.hp=h.maxHp*.4;h.hurt=0;h.ward=4;ev('mend',r2(h.x),r2(h.z),idx,0);ev('snd','risen',r2(h.x),r2(h.z),1.2);ev('banner','Second wind',idx);continue;}if(!(h.downed>0)&&!h.out&&h.hp>0)continue;
+      if(!h.bot&&!h.w2&&h.key!='healer'&&!h.shot&&place=='dungeon'&&h.downed<DOWN_TIME-3&&company()==1){h.w2=1;h.downed=0;h.rev=0;h.hp=h.maxHp*.4;h.hurt=0;h.ward=4;ev('mend',r2(h.x),r2(h.z),idx,0);ev('snd','risen',r2(h.x),r2(h.z),1.2);ev('banner','Second wind',idx);continue;}if(!(h.downed>0)&&!h.out&&h.hp>0)continue;
       let rt=0;for(const o of heroes){if(o===h||!up(o))continue;if(dist(o,h)<1.8){const r=reviveTime(o);rt=rt?Math.min(rt,r):r;}}
       if(rt){h.rev+=dt/rt;if(h.rev>=1){h.downed=0;h.rev=0;h.hp=h.maxHp*.3;h.hurt=0;ev('mend',r2(h.x),r2(h.z),idx,0);continue;}}
       else h.rev=Math.max(0,h.rev-dt*.5);
@@ -4225,7 +4295,7 @@ function update(dt){
   }
   if(place=='castle'){updateNpcs(dt);
     for(const h of heroes)if(h.out&&!h.ghost){h.outT=(h.outT||0)+dt;if(h.outT>5){h.out=0;h.downed=0;h.rev=0;h.outT=0;h.wizKO=0;h.hp=h.maxHp;h.x=L.start.x+(Math.random()-.5)*2;h.z=L.start.z;h.lx=undefined;unstick(h,.34,3);h.y=floorH(h.x,h.z);if(h===P)fade=1;}}}
-  if(L.portal&&L.portal.on)L.portal.t+=dt;mimicComes(dt);
+  if(L.portal&&L.portal.on)L.portal.t+=dt;mimicComes(dt);gunComes(dt);
   for(const e of enemies)sizeUp(e);updateEnemies(dt);
   updateHazards(dt);if(place=='dungeon')updateTraps(dt);updateRites(dt);
   updateShots(dt);
@@ -4336,7 +4406,7 @@ function updateEnemies(dt){
   for(const e of enemies)if(e.boss&&!e.aggro&&hu.some(h=>inRoom(e.arena,h.x,h.z,.4)||dist(h,e)<6)){wakeBoss();break;}
   const burnDps=5+(depth-1)*3;
   for(const e of enemies){
-    if(e.dead)continue;if(e.kind=='hollow'){hollowThink(e,dt);continue;}if(e.mim>0){mimicThink(e,dt);continue;}let nd=1e9;for(const h of hu)nd=Math.min(nd,dist(e,h));
+    if(e.dead)continue;if(e.kind=='hollow'){hollowThink(e,dt);continue;}if(e.kind=='gunner'){gunThink(e,dt);continue;}if(e.mim>0){mimicThink(e,dt);continue;}let nd=1e9;for(const h of hu)nd=Math.min(nd,dist(e,h));
     e.on=nd<46||e.aggro;if(e.nap>0)e.nap-=dt;if(!e.on)continue;
     e.cd-=dt;e.hit-=dt;e.stag-=dt;e.mark-=dt;e.lunge-=dt;
     if(e.boss){e.poiseImm-=dt;e.poise=Math.max(0,e.poise-dt*.4);}
@@ -4483,7 +4553,7 @@ function onNet(m){
   // the room is open, and the host is in it: the game begins there and then
   if(m.t=='hosted'){mode='host';lobby={code:m.code,players:[]};const o=pending;pending=null;if(o)startRun({...o,host:1});return;}
   if(m.t=='joined'){const o=sess(),srv=$('srv').value.trim(),tok=o&&o.code==m.code&&o.srv==srv?o.tok:newTok();store.set('wz_sess',JSON.stringify({code:m.code,srv,tok,at:Date.now()}));
-    mode='client';lobby={code:m.code,players:[]};send({k:'hello',name:myName(),tok});if(!rj)msg('Joining…');return;}
+    mode='client';lobby={code:m.code,players:[]};send({k:'hello',b:BUILD,name:myName(),tok});if(!rj)msg('Joining…');return;}
   if(m.t=='nocode'&&rj){store.del('wz_sess');dropToMenu('That game has ended');return;}if(m.t=='full'&&rj){dropSock();rejoinSoon();return;}
   if(m.t=='nocode'){msg('No game with that code');dropNet();return;}
   if(m.t=='full'){msg('That game is full');dropNet();return;}
@@ -4498,6 +4568,7 @@ function dropNet(){endRejoin();mode='solo';if(net){const n=net;net=null;try{n.cl
 // ----- host side -----
 function hostRecv(id,d){
   const p=lobby&&lobby.players.find(o=>o.id===id);
+  if(d.k=='hello'&&p&&d.b!==BUILD){sendTo(id,{k:'build',b:BUILD});return;}
   if(d.k=='hello'&&p){p.name=String(d.name||'Player').slice(0,12);p.tok=String(d.tok||'').slice(0,40);p.hi=1;if(state=='play')welcome(p);else sendTo(id,{k:'wait'});return;}
   if(d.k=='chat'){if(p&&p.hi&&performance.now()-(p.ct||0)>400){p.ct=performance.now();const s=String(d.s||'').slice(0,90).trim();if(s){chatAdd(p.name,s);sendAll({k:'chat',n:p.name,s});}}return;}
 
@@ -4551,11 +4622,12 @@ function sendSnap(){
 // ----- client side -----
 function clientRecv(d){
   if(d.k=='hb')return;
+  if(d.k=='build'){dropToMenu('The host hath build '+d.b+', and this is build '+BUILD+'. Refresh both pages');return;}
   if(d.k=='chat'){chatAdd(String(d.n||''),String(d.s||''));return;}if(d.k=='note'){chatAdd('',String(d.s||''));return;}
   // the host's run is over: hold on for the next
   if(d.k=='wait'){endRejoin();if(state=='select')msg('Waiting for the host');return;}
   if(d.k=='seat'){if(state!='play'||d.i===myIdx)return;const h=party[d.i];if(!h)party[d.i]=mkHero(d.key,'remote',d.name);else h.name=d.name;who();return;}
-  if(d.k=='busy'&&rj&&performance.now()-rj.t0<25000){const n=net,o=sess();setTimeout(()=>{if(rj&&net===n&&o)send({k:'hello',name:myName(),tok:o.tok});},1500);return;}
+  if(d.k=='busy'&&rj&&performance.now()-rj.t0<25000){const n=net,o=sess();setTimeout(()=>{if(rj&&net===n&&o)send({k:'hello',b:BUILD,name:myName(),tok:o.tok});},1500);return;}
   if(d.k=='busy'){dropToMenu('That game is full');return;}
   if(d.k=='start'){endRejoin();eco=d.eco||newEco();dropScene();beginPlay(d.roster,d.idx);visitor=null;specI=inkS=-1;CS={jump:true};return;}
   if(d.k=='scene'){if(state=='play'&&Array.isArray(d.a))FXF.scene(...d.a);return;}
@@ -4673,7 +4745,7 @@ function animTick(h,dt){
 function ghostTick(e,dt){const h=e._h||(e._h={key:e.cls,cls:CLASSES[e.cls],a:-1,al:0,w:0,wl:0,downed:0,out:0});h.x=e.x;h.z=e.z;h.fx=e.fx;h.fz=e.fz;h.hurt=e.hit>0?.2:0;
   if(e.gt&&e.gt!==h.gt){h.gt=e.gt;h.os={k:'attack',t0:t,d:PX.ATK_T[e.cls]};}animTick(h,dt);return h;}
 // which poses of a creature's model to blend right now: [name, animation, i, j, k]
-const STRIDE={ghoul:2.1,rat:3.1,spider:1.5,ratling:.8,brute:1.7,wraith:2.4,hollow:2.6,wailer:1.7};
+const STRIDE={ghoul:2.1,rat:3.1,spider:1.5,ratling:.8,brute:1.7,wraith:2.4,hollow:2.6,wailer:1.7,gunner:2.3};
 function enemyPose(e){let nm=e.kind=='shield'&&e.stag>0?'shieldDown':e.kind,an='w',i=0,hold=true;
   if(e._pw>0&&e.wind<=0)e._st=t;e._pw=e.wind;
   if(e.kind=='wyrm'&&e.fly>0){const f=t*8;return[nm,'f',Math.floor(f)%6,'f',(Math.floor(f)+1)%6,f%1];}
@@ -4681,7 +4753,8 @@ function enemyPose(e){let nm=e.kind=='shield'&&e.stag>0?'shieldDown':e.kind,an='
   if(e.kind=='dread'){if(e.act=='rush'){const f=e.anim,k=f%1;return[nm,'r',Math.floor(f)%8,'r',(Math.floor(f)+1)%8,k];}if(e.lunge>0)return[nm,'a',1,'a',1,0];if(e.act=='still')return[nm,'a',0,'a',0,0];const f=e.anim,i=Math.floor(f)%8,k=Math.pow(f%1,5);return k>.5?[nm,'w',(i+1)%8,'w',i,1-k]:[nm,'w',i,'w',(i+1)%8,k];}
   if(e.kind=='mourner'){if(e._q===undefined||!inView(e.x,e.y+1,e.z,.9)){const d=P?Math.hypot(e.x-CXp,e.z-CZp):9;e._q=d>10?0:d>6?1:d>3.3?2:3;}return[nm,'w',e._q,'w',e._q,0];}
   if(e.kind=='wailer'){if(!e.aggro)return[nm,'s',0,'s',1,.5+.5*Math.sin(t*2.1+e.id)];if(e.act=='scream')return[nm,'a',0,'a',1,.5+.5*Math.sin(t*46)];}
-  if(e.kind=='ghoul'&&e.act=='leap')an='l';
+  if(e.kind=='gunner'&&e.act&&e.act!='go'){an='a';i=e.act=='aim'?0:e.act=='fire'?1:2;}
+  else if(e.kind=='ghoul'&&e.act=='leap')an='l';
   else if(e.act=='cast'){an='a';i=(t*2.4|0)&1;}
   else if(e.kind=='rat'&&(e.act=='drag'||e.act=='flee'||e.act=='charge'))hold=false;
   else if(e.kind=='hollow'&&e.act=='rush'&&e.lunge>0){an='a';i=(t*6|0)&1;}
@@ -4734,7 +4807,8 @@ function drawEnemy(e){
   const y=e.y+enemyLift(e);e._lift=y-e.y;
   if(e.kind=='spirit'){const h=e._h,w=party[e.who];if(h){h.fuel=w?w.fuel:1;drawHero(h,e.cls,e.lk||0,y,{lit:w&&w.lit});}return;}
   const[nm,a,i,b,j,k]=enemyPose(e),wy=e.kind=='wyrm',yw=turnTo(e,wy?Math.atan2(-e.fz,e.fx):Math.atan2(e.fx,e.fz),e.kind=='mourner'?1:.25),rot=e.stag>0?Math.sin(t*14)*.07:0;
-  GL.model(nm,a,i,b,j,k,mtx(e.x,y,e.z,yw,e.elite?1.22:1,0,rot),{tint:e.hit>0?[1,.9,.85,e.boss||e.big?.25:.6]:e.burn>0?[1,.45,.1,.35]:e.elite?[.7,.05,.05,.22]:null});}
+  GL.model(nm,a,i,b,j,k,mtx(e.x,y,e.z,yw,e.elite?1.22:1,0,rot),{tint:e.hit>0?[1,.9,.85,e.boss||e.big?.25:.6]:e.burn>0?[1,.45,.1,.35]:e.elite?[.7,.05,.05,.22]:null});
+  if(e.kind=='gunner'){const f=[Math.sin(yw),Math.cos(yw)],dx=CXp-e.x,dz=CZp-e.z,l=Math.hypot(dx,dz)||1,k=(f[0]*dx+f[1]*dz)/l,ln=e.act=='aim'?.16:.2;if(k>.15){GL.additive(true);for(const s of[-1,1])GL.glow(e.x+f[0]*ln+f[1]*s*.062,y+2.12,e.z+f[1]*ln-f[0]*s*.062,.1+l*.006,[1,.86,.55],Math.min(1,k*1.4)*.9);GL.additive(false);}}}
 function skyTint(){const h=clockH(),k=h<5?1.16:h<9.5?1.16-(h-5)*.11:.66;return[k*1.05,k*1.02,k*1.05];}
 let inkL=null;const INKC=INKS.map(q=>({c:hexRGB(q.c),g:q.glow}));
 const NIGHT=[.25,.31,.3]; // a ranger's eyes find what light there is
@@ -4742,7 +4816,7 @@ function draw3D(){
   const playing=P&&state=='play',me=playing&&!scene?eyes():null,castle=place=='castle';
   chooseLights();
   // no lantern, no light: the hero gives off none of their own. A lit one fades with its oil, and gutters near the end
-  const lit=me&&me.lit&&up(me),lk0=lit?.16+.84*lampK(me.fuel):0,gut=lit&&me.fuel<.14?(Math.sin(t*19)+Math.sin(t*31.7)+Math.sin(t*7.3)>1.1?.25:.55+.45*Math.random()):1,fk=flick(2)*gut,lum=lk0*fk,day=castle?skyTint()[0]:1,night=me&&me.key=='ranger'&&!castle&&!L.bright;const amb0=L.bright?[.42,.38,.32]:night?NIGHT:L.amb;
+  const lit=me&&me.lit&&up(me),lk0=lit?.16+.84*lampK(me.fuel):0,gut=lit&&(me.fuel<.14||gunNear())?(Math.sin(t*19)+Math.sin(t*31.7)+Math.sin(t*7.3)>1.1?.25:.55+.45*Math.random()):1,fk=flick(2)*gut,lum=lk0*fk,day=castle?skyTint()[0]:1,night=me&&me.key=='ranger'&&!castle&&!L.bright;const amb0=L.bright?[.42,.38,.32]:night?NIGHT:L.amb;
   GL.frame({m:cam.m,x:CXp,y:CYp,z:CZp,cy:CY,sy:SY,sa:SA,ca:CA,fx:CXp,fy:CYp,fz:CZp,amb:castle?L.amb.map(v=>v*day):amb0,fogC:castle?L.fogC.map(v=>v*day):L.fogC,fog:L.bright?L.fog*.45:night?L.fog*.5:lit?L.fog*(1-.3*lk0):L.fog,
     pl:playing?[CXp+cam.R[0]*-.25+cam.D[0]*.2,CYp+.1,CZp+cam.R[2]*-.25+cam.D[2]*.2,lit?(5.5+14.5*lk0)*(.6+.4*gut):.01]:[0,0,0,.01],pc:lit?[1.5*lum,1.12*lum,.7*lum]:[0,0,0],lights:lightList});
   if(castle){GL.sky(skyTint());const h=clockH();GL.skyPic(SPR.moon(h>9&&t%9>.16?1:0),[.33,.56,-1],14);}
@@ -4835,7 +4909,7 @@ function drawTraps(near){for(const q of L.traps){if(!near(q.x,q.z,26))continue;
   if(q.k=='spike'&&q.s){if(q._s!==q.s){q._s=q.s;q._t=t;}const v=t-q._t,y=q.s==1?-.85:q.t<.25?-1*(1-Math.max(0,q.t)/.25):-.05-.8*Math.max(0,1-v/.06);GL.model('spikes','w',0,'w',0,0,mtx(q.x,q.y+y,q.z,0,1));}else q._s=0;}}
 // eyes, out past where the light stops. They are gone if you walk toward them
 let eyesA=[],eyeT=9,snuffT=30;
-function drawEyes(){const dt=1/60;eyeT-=dt;snuffT-=dt;
+function drawEyes(){const dt=1/60;gunDark();eyeT-=dt;snuffT-=dt;
   if(eyeT<=0){eyeT=6+Math.random()*16;for(let k=0;k<30;k++){const a=yaw+(Math.random()-.5)*1.7,d=9+Math.random()*9,x=CXp+Math.sin(a)*d,z=CZp+Math.cos(a)*d,i=tileOf(x,z);if(i<0||L.T[i]!=FLOOR||!los(CXp,CZp,x,z)||L.torches.some(q=>Math.hypot(q.x-x,q.z-z)<6))continue;const n=Math.random()<.25?3:1;for(let j=0;j<n;j++)eyesA.push({x:x+j*.7*Math.random(),z:z+j*.7*Math.random(),y:gy(x,z)+(Math.random()<.4?.4:1.7),t:3+Math.random()*4,w:.05+Math.random()*.05,c:Math.random()<.5?[1,.15,.08]:[1,.85,.5]});if(Math.random()<.3)SFX.play('whisper',x,z,1.6);break;}}
   for(const e of eyesA){e.t-=dt;if(Math.hypot(e.x-CXp,e.z-CZp)<6.5)e.t=Math.min(e.t,.15);const bl=Math.sin(t*2.1+e.x*9)>.97?0:Math.min(1,e.t*3);for(const s of[-1,1])GL.glow(e.x+cam.R[0]*s*e.w,e.y,e.z+cam.R[2]*s*e.w,.05,e.c,bl);}eyesA=eyesA.filter(e=>e.t>0);
   // now and then a torch goes out just ahead of you
@@ -4912,7 +4986,7 @@ function overlayHero(h){
   tag(h.x,h.y,h.z,nameOf(h),h.hp/h.maxHp,h.bot?'#4f8a3a':'#3a9a8a');
 }
 function overlayEnemy(e){
-  if(e===eyes()||e.kind=='hollow'||!seen(e.x,e.z))return;
+  if(e===eyes()||e.kind=='hollow'||e.kind=='gunner'||!seen(e.x,e.z))return;
   if(e.kind=='spirit'){const w=party[e.who];if(w)tag(e.x,e.y,e.z,nameOf(w),e.hp/e.max,w.bot?'#4f8a3a':'#3a9a8a');return;}
   const lift=e._lift||0,hgt=eh(e)-(e.boss?(e.fly||0)*1.8:0),p=pr(e.x,e.y+lift,e.z),q=pr(e.x,e.y+lift+hgt,e.z);if(p.d<.8||q.d<.5)return;
   const hh=p.y-q.y,bw=Math.min(110,(e.big?1.3:.75)*p.s),top=Math.max(26,q.y-4),s=Math.max(3,Math.min(9,bw*.1));
@@ -5278,7 +5352,7 @@ const DOTH={
  tome:[RD+'It beareth them home to the castle.','It raiseth the nearest dead friend, and any who lie in the circle, with 60% of their health.',RD+'+15% harm dealt, for ever.',RD+'+25 health, for ever.',RD+'+8% swiftness, for ever.',RD+'−10% harm taken, for ever.','It burneth every foe within 14 metres.','Every foe within 20 metres sleepeth 25 seconds, save great bosses and spirits.','It lighteth the whole of this depth, for all.'],
  hp:'Drink, and it mendeth 60 of thy health at once. Whilst a boss\'s wound festereth, but 30.',mp:'Drink, and it giveth back 60 mana at once.',swift:'Drink, and thou runnest 35% faster for 25 seconds.',fury:'Drink, and thou smitest 50% harder for 20 seconds.',shade:'Drink, and no foe seeth thee beyond 1.6 metres for 12 seconds. To strike endeth it.',
  oil:'It filleth thy emptiest lantern to the brim.',bomb:d=>`Cast it, and 1 second later it bursteth: up to ${120+15*d} harm to all within 3.8 metres. Thee also.`,snare:d=>`Set it down. The first foe to tread there taketh ${70+18*d} harm, and is held fast 5 seconds.`,music:'Set it down, and it playeth 12 seconds. The dead within 22 metres come to hearken.',
- torch:'It lighteth thy way. A full lantern burneth 5 minutes.',watch:'It showeth thee the hour, that thou mayest know when midnight is nigh.',key:'It openeth one locked room, and is spent.',gold:'Coin, for the shops and the King\'s taxes.',head:'Lay it in the ritual circle, and thy friend shall rise again. Or sell it for 50 gold, and then none can raise him till the night is over.',ink:'Draw therewith upon wall or floor. Thy sight is held still, and thy finger is the brush. A full bottle runneth 60 metres, and the marks stay for ever.',
+ torch:'It lighteth thy way. A full lantern burneth 5 minutes.',watch:'It showeth thee the hour, that thou mayest know when midnight is nigh.',key:'It openeth one locked room, and is spent.',gold:'Coin, for the shops and the King\'s taxes.',head:'Lay it in the ritual circle, and thy friend shall rise again. Or sell it for 50 gold, and then none can raise him till the night is over.',ink:'Draw therewith upon wall or floor. Thy sight is held still, and thy finger is the brush. A full bottle runneth 150 metres, and the marks stay for ever.',
  r:'It doth nothing for thee. Sell it at the pawn man\'s stall.'};
 const SPX=[()=>'It smiteth all within 3.3 metres and casteth them back, reeling.',()=>'Thou slippest up to 5 metres the way thou movest, in a blink.',()=>'It forketh from foe to foe and holdeth them reeling, taking 40% of each one\'s health: 15% from the great, 10% from bosses. If it catch three or more it bursteth: 9% again from each for every foe caught, up to 60%. The great feel a quarter of that, and bosses none.',()=>'A circle 3.5 metres wide, for 4 seconds. All friends within take but half harm.',
  ()=>'All foes within 10 metres sleep 9 seconds, or till they are struck. Not bosses.',()=>'For 7 seconds none seeth thee, and thou runnest 35% faster. A phantom tune draweth the dead away.',d=>`It dealeth ${70+24*d} harm to all within 5.5 metres, casteth them back, and burneth them 5 seconds.`,d=>`It dealeth ${38+14*d} harm to all within 7.5 metres, and holdeth them fast 4 seconds.`,()=>'It striketh the mightiest foe thou seest within 16 metres. A common foe doth all but perish; the great lose 40%, bosses 9%.',d=>`Thou ridest 8.5 metres through thy foes: ${60+20*d} harm to each, and they reel above a second.`,d=>`Ten stars fall within 13 metres, each dealing ${46+16*d} harm.`,d=>`A hound hunteth beside thee 16 seconds. Each bite dealeth ${26+10*d} harm.`,()=>'For 15 seconds every foe thou slayest letteth fall 4 to 10 gold more, and richer still the deeper thou goest.'];
@@ -5425,7 +5499,7 @@ function loop(now){
 setInterval(()=>{if(document.hidden&&mode=='host'&&state=='play'){const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;step(dt);}},50);
 // the phone rings, the tab is closed: the run is put away as it stands
 for(const n of['pagehide','visibilitychange'])addEventListener(n,()=>{if(n=='pagehide'||document.hidden)try{saveGame();}catch(e){}},true);
-menu('');if(!GL)msg('No 3D in this browser');requestAnimationFrame(loop);
+$('build').textContent='Build '+BUILD+' · '+BUILT;menu('');if(!GL)msg('No 3D in this browser');requestAnimationFrame(loop);
 }
 </script>
 </body>
