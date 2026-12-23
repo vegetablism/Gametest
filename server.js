@@ -1,132 +1,152 @@
-const http = require("node:http");
-const { WebSocketServer, WebSocket } = require("ws");
-const { randomInt } = require("node:crypto");
+// Wizardo online server.
+//
+// The host's device runs the game itself. This server only does three things:
+//   1. gives each game a 4-letter room code
+//   2. lets up to 8 players into a room
+//   3. passes messages between the host and everybody else
+//
+// If index.html sits next to this file, the server also shows the game at its own address.
 
-const PORT = Number(process.env.PORT || 8080);
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+const { WebSocketServer } = require('ws');
+
+// ---------- settings ----------
+const PORT = process.env.PORT || 3000; // hosting companies choose the port and pass it in here
+const MAX_PLAYERS = 8;                 // players in one room, counting the host
+const MAX_ROOMS = 100;                 // games going on at once
+const CHECK_EVERY = 10000;             // how often to check that each player is still there (ms)
+const MAX_WAITING = 4 * 1024 * 1024;   // a player this many bytes behind is cut off, and their game rejoins by itself
+
+// ---------- web page ----------
+const PAGE = path.join(__dirname, 'index.html');
+let page = null;
+try { page = zlib.gzipSync(fs.readFileSync(PAGE)); } catch (e) { /* no index.html here: that is fine */ }
+
 const server = http.createServer((req, res) => {
-  if (req.url === "/health" || req.url === "/") {
-    res.writeHead(200, { "content-type": "text/plain" });
-    res.end("Bone Crypt multiplayer server is running\n");
-    return;
+  const url = req.url.split('?')[0];
+  if (page && (url === '/' || url === '/index.html')) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Encoding': 'gzip', 'Cache-Control': 'no-cache' });
+    res.end(page);
+  } else if (url === '/' || url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Wizardo server is running. Games: ' + rooms.size);
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not found');
   }
-  res.writeHead(404);
-  res.end("Not found\n");
 });
-const MAX_PLAYERS = 4; // includes the host
-const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const rooms = new Map();
-const peers = new Map();
-const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
 
-function send(ws, data) {
-  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data));
-}
-function makeCode() {
+// ---------- rooms ----------
+const rooms = new Map(); // code -> { code, host, players: Map(id -> connection), nextId }
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O: they look like 1 and 0
+
+function newCode() {
   let code;
   do {
-    code = Array.from({ length: 4 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join("");
+    code = '';
+    for (let i = 0; i < 4; i++) code += LETTERS[Math.floor(Math.random() * LETTERS.length)];
   } while (rooms.has(code));
   return code;
 }
-function safeClose(ws, code = 1008, reason = "Invalid request") {
-  try { ws.close(code, reason); } catch {}
-}
-function removePeer(ws) {
-  const peer = peers.get(ws);
-  if (!peer) return;
-  peers.delete(ws);
-  const room = rooms.get(peer.code);
-  if (!room) return;
 
-  if (peer.role === "host") {
-    rooms.delete(peer.code);
-    for (const client of room.clients) {
-      peers.delete(client);
-      send(client, { t: "hostgone" });
-      safeClose(client, 1000, "Host disconnected");
+function sendText(ws, text) {
+  if (!ws || ws.readyState !== 1) return;
+  if (ws.bufferedAmount > MAX_WAITING) { ws.terminate(); return; }
+  ws.send(text);
+}
+const send = (ws, message) => sendText(ws, JSON.stringify(message));
+
+function hostRoom(ws) {
+  if (rooms.size >= MAX_ROOMS) { send(ws, { t: 'full' }); return; }
+  const room = { code: newCode(), host: ws, players: new Map(), nextId: 1 };
+  rooms.set(room.code, room);
+  ws.room = room;
+  ws.isHost = true;
+  send(ws, { t: 'hosted', code: room.code });
+  console.log(room.code, 'opened');
+}
+
+function joinRoom(ws, code) {
+  const room = rooms.get(String(code || '').trim().toUpperCase());
+  if (!room) { send(ws, { t: 'nocode' }); return; }
+  if (room.players.size + 1 >= MAX_PLAYERS) { send(ws, { t: 'full' }); return; }
+  ws.room = room;
+  ws.id = room.nextId++;
+  room.players.set(ws.id, ws);
+  send(room.host, { t: 'peer', id: ws.id }); // the host must hear of them before their first message
+  send(ws, { t: 'joined', code: room.code });
+  console.log(room.code, 'players:', room.players.size + 1);
+}
+
+function leave(ws) {
+  const room = ws.room;
+  if (!room) return;
+  ws.room = null;
+  if (ws.isHost) {
+    // the game lived on the host's device, so it ends with them
+    rooms.delete(room.code);
+    for (const player of room.players.values()) {
+      player.room = null;
+      send(player, { t: 'hostgone' });
+      player.close();
+    }
+    console.log(room.code, 'closed');
+  } else {
+    room.players.delete(ws.id);
+    send(room.host, { t: 'left', id: ws.id });
+    console.log(room.code, 'players:', room.players.size + 1);
+  }
+}
+
+// ---------- messages ----------
+function onMessage(ws, raw) {
+  let m;
+  try { m = JSON.parse(raw); } catch (e) { return; }
+  if (!m || typeof m !== 'object') return;
+
+  // not in a room yet: they can only open one or join one
+  if (!ws.room) {
+    if (m.t === 'host') hostRoom(ws);
+    else if (m.t === 'join') joinRoom(ws, m.code);
+    return;
+  }
+
+  if (ws.isHost) {
+    if (m.t === 'to') send(ws.room.players.get(m.id), { t: 'msg', d: m.d });
+    else if (m.t === 'all') {
+      const text = JSON.stringify({ t: 'msg', d: m.d });
+      for (const player of ws.room.players.values()) sendText(player, text);
     }
   } else {
-    room.clients.delete(ws);
-    send(room.host, { t: "left", id: peer.id });
+    send(ws.room.host, { t: 'from', id: ws.id, d: m }); // players only ever talk to the host
   }
 }
 
-wss.on("connection", (ws) => {
-  ws.on("message", (raw) => {
-    let msg;
-    try { msg = JSON.parse(raw.toString()); } catch { return; }
-    if (!msg || typeof msg !== "object") return;
-
-    const peer = peers.get(ws);
-
-    // First message must create or join a room.
-    if (!peer) {
-      if (msg.t === "host") {
-        const code = makeCode();
-        rooms.set(code, { host: ws, clients: new Set() });
-        peers.set(ws, { role: "host", code });
-        send(ws, { t: "hosted", code });
-        return;
-      }
-      if (msg.t === "join" && typeof msg.code === "string") {
-        const code = msg.code.trim().toUpperCase();
-        const room = rooms.get(code);
-        if (!room) { send(ws, { t: "nocode" }); safeClose(ws, 1000, "Room not found"); return; }
-        if (room.clients.size + 1 >= MAX_PLAYERS) {
-          send(ws, { t: "full" }); safeClose(ws, 1000, "Room full"); return;
-        }
-        const id = `${Date.now().toString(36)}-${randomInt(0x1000000).toString(36)}`;
-        room.clients.add(ws);
-        peers.set(ws, { role: "client", code, id });
-        send(ws, { t: "joined", code });
-        send(room.host, { t: "peer", id });
-        return;
-      }
-      safeClose(ws);
-      return;
-    }
-
-    const room = rooms.get(peer.code);
-    if (!room) { safeClose(ws, 1001, "Room closed"); return; }
-
-    if (peer.role === "client") {
-      // Clients can only send game/lobby messages to their room host.
-      if (msg.t) return;
-      send(room.host, { t: "from", id: peer.id, d: msg });
-      return;
-    }
-
-    // Host can broadcast to all clients or send to one client.
-    if (msg.t === "all" && msg.d && typeof msg.d === "object") {
-      for (const client of room.clients) send(client, { t: "msg", d: msg.d });
-    } else if (msg.t === "to" && typeof msg.id === "string" && msg.d && typeof msg.d === "object") {
-      for (const client of room.clients) {
-        const target = peers.get(client);
-        if (target && target.id === msg.id) {
-          send(client, { t: "msg", d: msg.d });
-          break;
-        }
-      }
-    }
-  });
-
-  ws.on("close", () => removePeer(ws));
-  ws.on("error", () => removePeer(ws));
+// ---------- connections ----------
+const wss = new WebSocketServer({
+  server,
+  maxPayload: 1024 * 1024,
+  perMessageDeflate: { threshold: 256, zlibDeflateOptions: { level: 1 } }, // squeezes messages, saves a lot of data
 });
 
-const heartbeat = setInterval(() => {
+wss.on('connection', ws => {
+  ws.alive = true;
+  ws.on('pong', () => { ws.alive = true; });
+  ws.on('message', raw => { ws.alive = true; onMessage(ws, raw); });
+  ws.on('close', () => leave(ws));
+  ws.on('error', () => {}); // 'close' always follows
+});
+
+// a phone that loses signal does not say goodbye: whoever stops answering is let go
+setInterval(() => {
   for (const ws of wss.clients) {
-    if (ws.isAlive === false) { ws.terminate(); continue; }
-    ws.isAlive = false;
+    if (!ws.alive) { ws.terminate(); continue; }
+    ws.alive = false;
     ws.ping();
   }
-}, 30000);
-wss.on("connection", (ws) => {
-  ws.isAlive = true;
-  ws.on("pong", () => { ws.isAlive = true; });
-});
-wss.on("close", () => clearInterval(heartbeat));
+}, CHECK_EVERY);
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Bone Crypt multiplayer server listening on port ${PORT}`);
-});
+server.listen(PORT, '0.0.0.0', () => console.log('Wizardo server is running on port ' + PORT));
